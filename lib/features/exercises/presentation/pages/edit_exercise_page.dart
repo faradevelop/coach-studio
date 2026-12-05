@@ -45,7 +45,7 @@ class EditExercisePage extends StatelessWidget {
             final isLoading = state is ExerciseLoaded && state.isSubmitting;
             return ExerciseForm(
               initialExercise: exercise,
-              muscles: context.read<ExerciseCubit>().muscles,
+              muscleGroups: context.read<ExerciseCubit>().muscleGroups,
               isLoading: isLoading,
               onSubmit: (updatedExercise) async {
                 final success = await context

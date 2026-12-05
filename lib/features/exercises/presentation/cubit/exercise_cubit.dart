@@ -2,7 +2,7 @@ import 'package:coach_studio/core/error/app_exception.dart';
 import 'package:coach_studio/core/logger/app_logger.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise_filter.dart';
-import 'package:coach_studio/features/exercises/domain/entities/muscle.dart';
+import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
 import 'package:coach_studio/features/exercises/domain/repositories/exercise_repository.dart';
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,7 +14,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   final ExerciseRepository repository;
   final AppLogger _logger;
 
-  List<Muscle> _muscles = [];
+  List<MuscleGroup> _muscleGroups = [];
   bool _metaLoaded = false;
   Future<bool>? _metaFuture;
   ExerciseFilter _filter = const ExerciseFilter();
@@ -27,7 +27,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   /// correct even if a mutation happens while a filter is active.
   int? _totalExercises;
 
-  List<Muscle> get muscles => _muscles;
+  /// The muscle catalog, grouped and in catalog order.
+  List<MuscleGroup> get muscleGroups => _muscleGroups;
   bool get isMetaLoaded => _metaLoaded;
   ExerciseFilter get filter => _filter;
   int? get totalExercises => _totalExercises;
@@ -37,7 +38,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     ensureMetaLoaded();
   }
 
-  /// Loads stable metadata (muscles). Retryable; never throws.
+  /// Loads stable metadata (muscle groups). Retryable; never throws.
   Future<bool> ensureMetaLoaded() {
     if (_metaLoaded) return Future.value(true);
     return _metaFuture ??= _loadMeta();
@@ -45,7 +46,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   Future<bool> _loadMeta() async {
     try {
-      _muscles = await repository.getMuscles();
+      _muscleGroups = await repository.getMuscleGroups();
       _metaLoaded = true;
       return true;
     } catch (e) {

@@ -6,11 +6,13 @@ import 'package:coach_studio/core/widgets/buttons/app_mini_button.dart';
 import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
+import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class ExerciseCard extends StatelessWidget {
   final Exercise exercise;
+  final List<MuscleGroup> muscleGroups;
   final VoidCallback? onTap;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
@@ -23,6 +25,7 @@ class ExerciseCard extends StatelessWidget {
     required this.onDelete,
     this.onTap,
     this.showActions = true,
+    required this.muscleGroups,
   });
 
   @override
@@ -125,12 +128,12 @@ class ExerciseCard extends StatelessWidget {
                             children: [
                               for (
                                 var index = 0;
-                                index < exercise.targetMuscles.length;
+                                index < exercise.primaryMuscles.length;
                                 index++
                               ) ...[
                                 if (index > 0) const SizedBox(width: 6),
                                 AppInfoChip.plain(
-                                  text: exercise.targetMuscles[index].name,
+                                  text: exercise.primaryMuscles[index].name,
                                 ),
                               ],
                             ],

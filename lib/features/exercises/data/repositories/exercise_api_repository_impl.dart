@@ -3,7 +3,7 @@ import 'package:coach_studio/core/network/api_exception.dart';
 import 'package:coach_studio/features/exercises/data/datasources/exercise_api_datasource.dart';
 import 'package:coach_studio/features/exercises/data/models/exercise_model.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
-import 'package:coach_studio/features/exercises/domain/entities/muscle.dart';
+import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
 import 'package:coach_studio/features/exercises/domain/repositories/exercise_repository.dart';
 
 class ExerciseApiRepositoryImpl implements ExerciseRepository {
@@ -54,10 +54,11 @@ class ExerciseApiRepositoryImpl implements ExerciseRepository {
       });
 
   @override
-  Future<List<Muscle>> getMuscles() => _guard('load muscles', () async {
-    final models = await datasource.getMuscles();
-    return models.map((m) => m.toEntity()).toList();
-  });
+  Future<List<MuscleGroup>> getMuscleGroups() =>
+      _guard('load muscle groups', () async {
+        final models = await datasource.getMuscleGroups();
+        return models.map((m) => m.toEntity()).toList();
+      });
 
   Future<T> _guard<T>(String action, Future<T> Function() run) async {
     try {

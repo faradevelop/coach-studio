@@ -1,10 +1,11 @@
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
-import 'package:coach_studio/features/exercises/domain/entities/muscle.dart';
+import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
 
 /// Every method either completes or throws an [AppException].
 abstract class ExerciseRepository {
   /// Server-side search/filter. All parameters are optional; [muscleSlugs]
-  /// is sent as a single comma-separated `muscles` parameter.
+  /// is sent as a single comma-separated `muscles` parameter and matches the
+  /// exercise's primary muscles.
   Future<List<Exercise>> searchExercises({
     String? search,
     String? type,
@@ -21,5 +22,6 @@ abstract class ExerciseRepository {
 
   Future<Exercise?> getExerciseById(String id);
 
-  Future<List<Muscle>> getMuscles();
+  /// The muscle catalog, grouped (read-only reference data).
+  Future<List<MuscleGroup>> getMuscleGroups();
 }

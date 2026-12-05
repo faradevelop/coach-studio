@@ -3,23 +3,25 @@ import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/widgets/display/app_filter_chip.dart';
 import 'package:coach_studio/core/widgets/sheets/multi_select_bottom_sheet.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise_filter.dart';
-import 'package:coach_studio/features/exercises/domain/entities/muscle.dart';
+import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
 import 'package:coach_studio/features/exercises/domain/enums/difficulty.dart';
 import 'package:coach_studio/features/exercises/domain/enums/equipment.dart';
 import 'package:coach_studio/features/exercises/domain/enums/exercise_type.dart';
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_filter_cubit.dart';
+import 'package:coach_studio/features/exercises/presentation/widgets/grouped_muscle_bottom_sheet.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Horizontal, RTL-safe, scrollable row of filter chips shown under the
-/// exercise search field. Each chip opens [MultiSelectBottomSheet] for one
-/// filter dimension and reflects the APPLIED [ExerciseFilter] held by
-/// [ExerciseFilterCubit].
+/// exercise search field. Each chip opens a bottom sheet for one filter
+/// dimension and reflects the APPLIED [ExerciseFilter] held by
+/// [ExerciseFilterCubit]. The muscle filter matches an exercise's PRIMARY
+/// muscles (same rule as the Backend).
 class ExerciseFilterBar extends StatelessWidget {
-  final List<Muscle> availableMuscles;
+  final List<MuscleGroup> availableGroups;
 
-  const ExerciseFilterBar({super.key, required this.availableMuscles});
+  const ExerciseFilterBar({super.key, required this.availableGroups});
 
   String? _summaryLabel(List<String> values) {
     if (values.isEmpty) return null;
@@ -51,11 +53,10 @@ class ExerciseFilterBar extends StatelessWidget {
                   filter.muscles.map((m) => m.name).toList(),
                 ),
                 isActive: filter.muscles.isNotEmpty,
-                onTap: () => MultiSelectBottomSheet.show<Muscle>(
+                onTap: () => GroupedMuscleBottomSheet.show(
                   context: context,
                   title: 'فیلتر بر اساس عضله',
-                  options: availableMuscles,
-                  labelBuilder: (m) => m.name,
+                  groups: availableGroups,
                   initialSelected: filter.muscles,
                   onApply: cubit.applyMuscles,
                   confirmText: 'اعمال فیلتر',

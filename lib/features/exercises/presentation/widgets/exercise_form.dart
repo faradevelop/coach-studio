@@ -7,6 +7,7 @@ import 'package:coach_studio/core/widgets/navigation/custom_app_bar.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
 import 'package:coach_studio/features/exercises/domain/entities/muscle.dart';
+import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
 import 'package:coach_studio/features/exercises/domain/enums/difficulty.dart';
 import 'package:coach_studio/features/exercises/domain/enums/equipment.dart';
 import 'package:coach_studio/features/exercises/domain/enums/exercise_type.dart';
@@ -16,14 +17,14 @@ import 'package:material_ui/material_ui.dart';
 /// Page background is provided by the hosting Scaffold
 /// (see AddExercisePage / EditExercisePage).
 class ExerciseForm extends StatefulWidget {
-  final List<Muscle> muscles;
+  final List<MuscleGroup> muscleGroups;
   final Exercise? initialExercise;
   final bool isLoading;
   final Function(Exercise exercise) onSubmit;
 
   const ExerciseForm({
     super.key,
-    required this.muscles,
+    required this.muscleGroups,
     this.initialExercise,
     required this.onSubmit,
     this.isLoading = false,
@@ -39,7 +40,8 @@ class _ExerciseFormState extends State<ExerciseForm> {
   late final TextEditingController _nameController;
   late final TextEditingController _descriptionController;
   ExerciseType? _selectedType;
-  List<Muscle> _selectedMuscles = [];
+  List<Muscle> _primaryMuscles = [];
+  List<Muscle> _secondaryMuscles = [];
   Difficulty? _selectedDifficulty;
   Equipment? _selectedEquipment;
 
@@ -53,7 +55,10 @@ class _ExerciseFormState extends State<ExerciseForm> {
 
     _nameController = TextEditingController(text: exercise?.name ?? '');
     _selectedType = exercise?.type;
-    _selectedMuscles = List<Muscle>.from(exercise?.targetMuscles ?? const []);
+    _primaryMuscles = List<Muscle>.from(exercise?.primaryMuscles ?? const []);
+    _secondaryMuscles = List<Muscle>.from(
+      exercise?.secondaryMuscles ?? const [],
+    );
     _selectedDifficulty = exercise?.difficulty;
     _selectedEquipment = exercise?.equipment;
     _descriptionController = TextEditingController(
@@ -71,8 +76,8 @@ class _ExerciseFormState extends State<ExerciseForm> {
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
 
-    if (_selectedMuscles.isEmpty) {
-      setState(() => _musclesError = 'حداقل یک عضله را انتخاب کنید');
+    if (_primaryMuscles.isEmpty) {
+      setState(() => _musclesError = 'حداقل یک عضله اصلی را انتخاب کنید');
       return;
     }
 
@@ -84,7 +89,8 @@ class _ExerciseFormState extends State<ExerciseForm> {
       id: oldExercise?.id ?? '',
       name: _nameController.text.trim(),
       type: type,
-      targetMuscles: _selectedMuscles,
+      primaryMuscles: _primaryMuscles,
+      secondaryMuscles: _secondaryMuscles,
       difficulty: _selectedDifficulty ?? Difficulty.values.first,
       equipment: _selectedEquipment ?? Equipment.values.first,
       imageUrl: oldExercise?.imageUrl ?? '',
@@ -146,14 +152,32 @@ class _ExerciseFormState extends State<ExerciseForm> {
                             ),
                             const SizedBox(height: 20),
                             MuscleSelectorField(
-                              allMuscles: widget.muscles,
-                              selected: _selectedMuscles,
+                              label: 'عضلات اصلی',
+                              sheetTitle: 'انتخاب عضلات اصلی',
+                              groups: widget.muscleGroups,
+                              selected: _primaryMuscles,
+                              // A muscle can't be primary AND secondary.
+                              disabled: _secondaryMuscles,
                               errorText: _musclesError,
                               onChanged: (muscles) {
                                 setState(() {
-                                  _selectedMuscles = muscles;
+                                  _primaryMuscles = muscles;
+                                  _secondaryMuscles = _secondaryMuscles
+                                      .where((m) => !muscles.contains(m))
+                                      .toList();
                                   _musclesError = null;
                                 });
+                              },
+                            ),
+                            const SizedBox(height: 20),
+                            MuscleSelectorField(
+                              label: 'عضلات کمکی (اختیاری)',
+                              sheetTitle: 'انتخاب عضلات کمکی',
+                              groups: widget.muscleGroups,
+                              selected: _secondaryMuscles,
+                              disabled: _primaryMuscles,
+                              onChanged: (muscles) {
+                                setState(() => _secondaryMuscles = muscles);
                               },
                             ),
                           ],

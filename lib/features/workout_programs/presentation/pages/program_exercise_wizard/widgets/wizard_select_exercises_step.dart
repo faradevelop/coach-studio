@@ -12,7 +12,7 @@ import 'package:coach_studio/core/widgets/inputs/custom_search_bar.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise_filter.dart';
-import 'package:coach_studio/features/exercises/domain/entities/muscle.dart';
+import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_cubit.dart';
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_filter_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_wizard_cubit.dart';
@@ -44,7 +44,7 @@ class _WizardSelectExercisesStepState extends State<WizardSelectExercisesStep> {
   final _searchController = TextEditingController();
   final _filterCubit = ExerciseFilterCubit();
 
-  List<Muscle> _muscles = const [];
+  List<MuscleGroup> _muscleGroups = const [];
 
   static const _searchDebounce = Duration(milliseconds: 400);
   Timer? _debounce;
@@ -89,7 +89,7 @@ class _WizardSelectExercisesStepState extends State<WizardSelectExercisesStep> {
       sl<AppNotification>().warning('بارگذاری فیلتر عضلات ناموفق بود.');
       return;
     }
-    setState(() => _muscles = cubit.muscles);
+    setState(() => _muscleGroups = cubit.muscleGroups);
   }
 
   Future<void> _fetch(ExerciseFilter filter) async {
@@ -215,7 +215,7 @@ class _WizardSelectExercisesStepState extends State<WizardSelectExercisesStep> {
               onChanged: _filterCubit.applySearch,
             ),
           ),
-          ExerciseFilterBar(availableMuscles: _muscles),
+          ExerciseFilterBar(availableGroups: _muscleGroups),
         ],
       ),
     );

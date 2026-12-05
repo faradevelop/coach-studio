@@ -129,6 +129,9 @@ class _ExerciseListPageState extends State<ExerciseListPage> {
                                 final exercise = exercises[index];
                                 return ExerciseCard(
                                   exercise: exercise,
+                                  muscleGroups: context
+                                      .read<ExerciseCubit>()
+                                      .muscleGroups,
                                   showActions: isAdmin,
                                   onEdit: () {
                                     context.pushNamed(

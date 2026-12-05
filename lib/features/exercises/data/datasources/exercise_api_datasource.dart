@@ -2,7 +2,7 @@ import 'package:coach_studio/core/logger/app_logger.dart';
 import 'package:coach_studio/core/network/api_client.dart';
 import 'package:coach_studio/core/network/api_exception.dart';
 import 'package:coach_studio/features/exercises/data/models/exercise_model.dart';
-import 'package:coach_studio/features/exercises/data/models/muscle_model.dart';
+import 'package:coach_studio/features/exercises/data/models/muscle_group_model.dart';
 
 class ExerciseApiDatasource {
   final ApiClient client;
@@ -11,7 +11,7 @@ class ExerciseApiDatasource {
   ExerciseApiDatasource({required this.client, required this._logger});
 
   /// Server-side search/filter on `/exercises`. Only parameters with a value
-  /// are sent.
+  /// are sent. [muscleSlugs] filters on the exercise's PRIMARY muscles.
   Future<List<ExerciseModel>> searchExercises({
     String? search,
     String? type,
@@ -73,12 +73,13 @@ class ExerciseApiDatasource {
     await client.delete('/exercises/$id');
   }
 
-  Future<List<MuscleModel>> getMuscles() async {
-    final data = await client.get('/muscles') as List<dynamic>;
-    final muscles = data
-        .map((json) => MuscleModel.fromJson(json as Map<String, dynamic>))
+  /// Muscle catalog: groups with their muscles nested, in catalog order.
+  Future<List<MuscleGroupModel>> getMuscleGroups() async {
+    final data = await client.get('/muscle-groups') as List<dynamic>;
+    final groups = data
+        .map((json) => MuscleGroupModel.fromJson(json as Map<String, dynamic>))
         .toList();
-    _logger.debug('ExerciseDataSource: loaded ${muscles.length} muscles');
-    return muscles;
+    _logger.debug('ExerciseDataSource: loaded ${groups.length} muscle groups');
+    return groups;
   }
 }

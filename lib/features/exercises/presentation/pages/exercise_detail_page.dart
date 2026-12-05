@@ -149,16 +149,28 @@ class _ExerciseDetailViewState extends State<_ExerciseDetailView> {
                             ),
                             const SizedBox(height: 16),
                             _Section(
-                              title: 'عضلات هدف',
+                              title: 'عضلات اصلی',
                               child: Wrap(
                                 spacing: 6,
                                 runSpacing: 6,
                                 children: [
-                                  for (final m in e.targetMuscles)
+                                  for (final m in e.primaryMuscles)
                                     AppInfoChip.plain(text: m.name),
                                 ],
                               ),
                             ),
+                            if (e.secondaryMuscles.isNotEmpty)
+                              _Section(
+                                title: 'عضلات کمکی',
+                                child: Wrap(
+                                  spacing: 6,
+                                  runSpacing: 6,
+                                  children: [
+                                    for (final m in e.secondaryMuscles)
+                                      AppInfoChip.plain(text: m.name),
+                                  ],
+                                ),
+                              ),
                             _TextSection('توضیح', e.description),
                             _TextSection('نحوه اجرا', e.instructions),
                             _TextSection('اشتباهات رایج', e.mistakes),

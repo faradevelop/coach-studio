@@ -9,7 +9,8 @@ class ExerciseModel {
   final String id;
   final String name;
   final ExerciseType? type;
-  final List<MuscleModel> targetMuscles;
+  final List<MuscleModel> primaryMuscles;
+  final List<MuscleModel> secondaryMuscles;
   final Difficulty difficulty;
   final Equipment equipment;
   final String? imageUrl;
@@ -25,7 +26,8 @@ class ExerciseModel {
     required this.id,
     required this.name,
     this.type,
-    this.targetMuscles = const [],
+    this.primaryMuscles = const [],
+    this.secondaryMuscles = const [],
     required this.difficulty,
     required this.equipment,
     this.imageUrl,
@@ -41,7 +43,8 @@ class ExerciseModel {
   ExerciseModel copyWith({
     String? name,
     ExerciseType? type,
-    List<MuscleModel>? targetMuscles,
+    List<MuscleModel>? primaryMuscles,
+    List<MuscleModel>? secondaryMuscles,
     Difficulty? difficulty,
     Equipment? equipment,
     String? description,
@@ -56,7 +59,8 @@ class ExerciseModel {
       id: id,
       name: name ?? this.name,
       type: type ?? this.type,
-      targetMuscles: targetMuscles ?? this.targetMuscles,
+      primaryMuscles: primaryMuscles ?? this.primaryMuscles,
+      secondaryMuscles: secondaryMuscles ?? this.secondaryMuscles,
       difficulty: difficulty ?? this.difficulty,
       equipment: equipment ?? this.equipment,
       imageUrl: imageUrl ?? this.imageUrl,
@@ -75,7 +79,10 @@ class ExerciseModel {
       id: entity.id,
       name: entity.name,
       type: entity.type,
-      targetMuscles: entity.targetMuscles
+      primaryMuscles: entity.primaryMuscles
+          .map((muscle) => MuscleModel.fromEntity(muscle))
+          .toList(),
+      secondaryMuscles: entity.secondaryMuscles
           .map((muscle) => MuscleModel.fromEntity(muscle))
           .toList(),
       difficulty: entity.difficulty,
@@ -96,7 +103,8 @@ class ExerciseModel {
       id: id,
       name: name,
       type: type,
-      targetMuscles: targetMuscles.map((muscle) => muscle.toEntity()).toList(),
+      primaryMuscles: primaryMuscles.map((m) => m.toEntity()).toList(),
+      secondaryMuscles: secondaryMuscles.map((m) => m.toEntity()).toList(),
       difficulty: difficulty,
       equipment: equipment,
       imageUrl: imageUrl,
@@ -110,14 +118,19 @@ class ExerciseModel {
     );
   }
 
+  static List<MuscleModel> _muscles(Object? raw) => (raw as List<dynamic>? ?? [])
+      .map((muscle) => MuscleModel.fromJson(muscle as Map<String, dynamic>))
+      .toList();
+
   factory ExerciseModel.fromJson(Map<String, dynamic> json) {
     return ExerciseModel(
       id: json['id'] as String,
       name: json['name'] as String,
       type: tryEnumByName(ExerciseType.values, json['type']),
-      targetMuscles: (json['muscles'] as List<dynamic>? ?? [])
-          .map((muscle) => MuscleModel.fromJson(muscle as Map<String, dynamic>))
-          .toList(),
+      // Absent when the Backend did not eager-load muscles (e.g. inside
+      // program-exercise details), hence the null-safe defaults.
+      primaryMuscles: _muscles(json['primaryMuscles']),
+      secondaryMuscles: _muscles(json['secondaryMuscles']),
       difficulty:
           tryEnumByName(Difficulty.values, json['difficulty']) ??
           Difficulty.intermediate,
@@ -142,7 +155,8 @@ class ExerciseModel {
     return {
       'name': name,
       'type': type?.name,
-      'muscleSlugs': targetMuscles.map((muscle) => muscle.slug).toList(),
+      'primaryMuscleSlugs': primaryMuscles.map((m) => m.slug).toList(),
+      'secondaryMuscleSlugs': secondaryMuscles.map((m) => m.slug).toList(),
       'difficulty': difficulty.name,
       'equipment': equipment.name,
       'imageUrl': imageUrl,

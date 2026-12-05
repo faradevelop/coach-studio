@@ -89,7 +89,7 @@ class _ExerciseInfo extends StatelessWidget {
               child: Wrap(
                 spacing: 6,
                 runSpacing: 4,
-                children: exercise.targetMuscles.map((muscle) {
+                children: exercise.primaryMuscles.map((muscle) {
                   return AppInfoChip.plain(text: muscle.name);
                 }).toList(),
               ),
