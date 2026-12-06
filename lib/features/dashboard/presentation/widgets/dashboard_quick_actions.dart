@@ -30,7 +30,7 @@ class DashboardQuickActions extends StatelessWidget {
           child: _QuickActionButton(
             label: 'افزودن ورزشکار',
             icon: HugeIcons.strokeRoundedUserAdd02,
-            gradient: AppColors.accentGradient,
+            //gradient: AppColors.accentGradient,
             shadow: AppShadows.accentGlow,
             onTap: () => context.pushNamed(AppRouteNames.createAthlete),
           ),
@@ -43,13 +43,13 @@ class DashboardQuickActions extends StatelessWidget {
 class _QuickActionButton extends StatelessWidget {
   final String label;
   final List<List<dynamic>> icon;
-  final Gradient gradient;
+  final Gradient? gradient;
   final List<BoxShadow> shadow;
   final VoidCallback onTap;
 
   const _QuickActionButton({
     required this.label,
-    required this.gradient,
+    this.gradient,
     required this.shadow,
     required this.onTap,
     required this.icon,
@@ -64,6 +64,8 @@ class _QuickActionButton extends StatelessWidget {
         gradient: gradient,
         borderRadius: radius,
         boxShadow: shadow,
+        color: gradient == null ? AppColors.surface : null,
+        border: gradient == null ? Border.all(color: AppColors.accent) : null,
       ),
       child: Material(
         color: Colors.transparent,
@@ -82,7 +84,9 @@ class _QuickActionButton extends StatelessWidget {
                   HugeIcon(
                     icon: icon,
                     size: 20,
-                    color: AppColors.onPrimary,
+                    color: gradient == null
+                        ? AppColors.accent
+                        : AppColors.onPrimary,
                     strokeWidth: 2,
                   ),
                   const SizedBox(width: 8),
@@ -92,6 +96,9 @@ class _QuickActionButton extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.button.copyWith(
+                        color: gradient == null
+                            ? AppColors.accent
+                            : AppColors.onPrimary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

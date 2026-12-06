@@ -29,11 +29,12 @@ class DashboardPage extends StatelessWidget {
                 children: [
                   SizedBox(height: safeTop),
                   DashboardHeader(),
+                  SizedBox(height: AppSpacing.md),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 14),
                     child: DashboardQuickActions(),
                   ),
-                  SizedBox(height: AppSpacing.lg),
+                  SizedBox(height: AppSpacing.md),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 14),
                     child: DashboardStatsSection(),
