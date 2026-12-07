@@ -1,5 +1,3 @@
-import 'dart:ui' show PointMode;
-
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,7 +24,7 @@ class AppDotGridBackground extends StatelessWidget {
         painter: _DotGridPainter(
           spacing: spacing,
           color: color ?? AppColors.background,
-          dotColor: dotColor ?? AppColors.textPrimary.withValues(alpha: 0.065),
+          dotColor: dotColor ?? AppColors.textPrimary.withValues(alpha: 0.12),
         ),
         child: const SizedBox.expand(),
       ),
@@ -49,22 +47,15 @@ class _DotGridPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.drawRect(Offset.zero & size, Paint()..color = color);
 
-    final points = <Offset>[];
+    final paint = Paint()
+      ..color = dotColor
+      ..isAntiAlias = true;
     final half = spacing / 2;
     for (var y = half; y < size.height; y += spacing) {
       for (var x = half; x < size.width; x += spacing) {
-        points.add(Offset(x, y));
+        canvas.drawCircle(Offset(x, y), 1.1, paint);
       }
     }
-
-    canvas.drawPoints(
-      PointMode.points,
-      points,
-      Paint()
-        ..color = dotColor
-        ..strokeWidth = 2
-        ..strokeCap = StrokeCap.round,
-    );
   }
 
   @override

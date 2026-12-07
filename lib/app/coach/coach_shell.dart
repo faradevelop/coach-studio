@@ -4,6 +4,7 @@ import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
+import 'package:coach_studio/core/widgets/display/app_dot_grid_background.dart';
 import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,8 +20,8 @@ class ScaffoldWithBottomNav extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        // Flat page background (design system `background`).
-        const ColoredBox(color: AppColors.background, child: SizedBox.expand()),
+        // Shared canvas of every tab: flat background + subtle dot grid.
+        const SizedBox.expand(child: AppDotGridBackground()),
 
         Scaffold(backgroundColor: Colors.transparent, body: navigationShell),
 
