@@ -40,6 +40,26 @@ class AppShadows {
     ),
   ];
 
+  /// Soft, wide shadow under the dashboard hero card.
+  static final List<BoxShadow> hero = [
+    BoxShadow(
+      color: AppColors.textPrimary.withValues(alpha: 0.08),
+      blurRadius: 40,
+      spreadRadius: -12,
+      offset: const Offset(0, 18),
+    ),
+  ];
+
+  /// Floating bottom-navigation "island".
+  static final List<BoxShadow> island = [
+    BoxShadow(
+      color: AppColors.textPrimary.withValues(alpha: 0.22),
+      blurRadius: 44,
+      spreadRadius: -10,
+      offset: const Offset(0, 20),
+    ),
+  ];
+
   // ---------------------------------------------------------------------------
   // Brand effects
   // ---------------------------------------------------------------------------
@@ -53,6 +73,17 @@ class AppShadows {
       blurRadius: 10,
       spreadRadius: -2,
       offset: const Offset(0, 4),
+    ),
+  ];
+
+  /// Strong orange "aura" for gradient CTAs (hero action, submit buttons,
+  /// active nav pill, brand badge).
+  static final List<BoxShadow> orangeAura = [
+    BoxShadow(
+      color: AppColors.primary.withValues(alpha: 0.45),
+      blurRadius: 28,
+      spreadRadius: -6,
+      offset: const Offset(0, 14),
     ),
   ];
 

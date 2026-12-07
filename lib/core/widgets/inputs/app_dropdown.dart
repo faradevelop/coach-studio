@@ -5,11 +5,15 @@ import 'package:coach_studio/core/theme/app_shadows.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Dropdown سفارشی: فیلد + پنل گزینه‌ها که کاملاً «زیر» فیلد باز می‌شود.
+/// Dropdown سفارشی: فیلد + پنل گزینه‌ها که «زیر» فیلد باز می‌شود
+/// (و اگر زیر فیلد جای کافی نباشد، «بالای» آن).
+///
+/// [filled] = ظاهر بدون border با پس‌زمینه خاکستری ملایم (شیت‌های فرم).
 class AppDropdown<T> extends StatelessWidget {
   final String label;
   final String hint;
   final bool searchable;
+  final bool filled;
   final T? value;
   final List<T> items;
   final String Function(T) itemLabel;
@@ -24,6 +28,7 @@ class AppDropdown<T> extends StatelessWidget {
     this.onChanged,
     this.value,
     this.searchable = true,
+    this.filled = false,
     this.validator,
     this.hint = 'انتخاب کنید',
   });
@@ -43,6 +48,7 @@ class AppDropdown<T> extends StatelessWidget {
           label: label,
           hint: hint,
           searchable: searchable,
+          filled: filled,
           items: items,
           itemLabel: itemLabel,
           value: current,
@@ -65,6 +71,7 @@ class _DropdownField<T> extends StatefulWidget {
   final String label;
   final String hint;
   final bool searchable;
+  final bool filled;
   final List<T> items;
   final String Function(T) itemLabel;
   final T? value;
@@ -76,6 +83,7 @@ class _DropdownField<T> extends StatefulWidget {
     required this.label,
     required this.hint,
     required this.searchable,
+    required this.filled,
     required this.items,
     required this.itemLabel,
     required this.value,
@@ -90,12 +98,20 @@ class _DropdownField<T> extends StatefulWidget {
 
 class _DropdownFieldState<T> extends State<_DropdownField<T>> {
   static const double _gap = 6;
+  static const double _screenMargin = 12;
+
+  /// Below this much free space under the field, the panel opens upwards
+  /// (when there is more room above).
+  static const double _preferredPanelHeight = 180;
+  static const double _maxPanelHeight = 340;
 
   final LayerLink _link = LayerLink();
   final GlobalKey _fieldKey = GlobalKey();
   OverlayEntry? _entry;
 
   bool get _isOpen => _entry != null;
+
+  double get _fieldHeight => widget.filled ? 48 : 52;
 
   @override
   void didUpdateWidget(covariant _DropdownField<T> oldWidget) {
@@ -124,12 +140,21 @@ class _DropdownFieldState<T> extends State<_DropdownField<T>> {
 
     final box = _fieldKey.currentContext!.findRenderObject() as RenderBox;
     final size = box.size;
-    final fieldBottom = box.localToGlobal(Offset.zero).dy + size.height;
+    final fieldTop = box.localToGlobal(Offset.zero).dy;
+    final fieldBottom = fieldTop + size.height;
 
     final media = MediaQuery.of(context);
-    final available =
-        media.size.height - media.viewInsets.bottom - fieldBottom - _gap - 12;
-    final maxHeight = available.clamp(180.0, 340.0);
+    final below =
+        media.size.height -
+        media.viewInsets.bottom -
+        fieldBottom -
+        _gap -
+        _screenMargin;
+    final above = fieldTop - media.padding.top - _gap - _screenMargin;
+
+    final openUp = below < _preferredPanelHeight && above > below;
+    final available = openUp ? above : below;
+    final maxHeight = available.clamp(140.0, _maxPanelHeight);
 
     _entry = OverlayEntry(
       builder: (_) => Stack(
@@ -147,10 +172,11 @@ class _DropdownFieldState<T> extends State<_DropdownField<T>> {
             child: CompositedTransformFollower(
               link: _link,
               showWhenUnlinked: false,
-              // لبه‌ی بالای پنل = لبه‌ی پایین فیلد  → پنل کاملاً زیر فیلد
-              targetAnchor: Alignment.bottomLeft,
-              followerAnchor: Alignment.topLeft,
-              offset: const Offset(0, _gap),
+              // پایین: لبه‌ی بالای پنل = لبه‌ی پایین فیلد
+              // بالا:  لبه‌ی پایین پنل = لبه‌ی بالای فیلد
+              targetAnchor: openUp ? Alignment.topLeft : Alignment.bottomLeft,
+              followerAnchor: openUp ? Alignment.bottomLeft : Alignment.topLeft,
+              offset: Offset(0, openUp ? -_gap : _gap),
               child: SizedBox(
                 width: size.width,
                 child: _DropdownPanel<T>(
@@ -159,6 +185,7 @@ class _DropdownFieldState<T> extends State<_DropdownField<T>> {
                   selected: widget.value,
                   searchable: widget.searchable,
                   maxHeight: maxHeight,
+                  openUp: openUp,
                   onSelected: (item) {
                     _close();
                     widget.onSelected(item);
@@ -192,7 +219,11 @@ class _DropdownFieldState<T> extends State<_DropdownField<T>> {
         ? AppColors.error
         : _isOpen
         ? AppColors.secondary
-        : AppColors.outline;
+        : (widget.filled ? Colors.transparent : AppColors.outline);
+
+    final fillColor = (widget.filled || !widget.enabled)
+        ? AppColors.surfaceVariant
+        : AppColors.surface;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -217,25 +248,15 @@ class _DropdownFieldState<T> extends State<_DropdownField<T>> {
             onTap: widget.enabled ? _toggle : null,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 160),
-              height: 52,
+              height: _fieldHeight,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                color: widget.enabled
-                    ? AppColors.surface
-                    : AppColors.surfaceVariant,
+                color: fillColor,
                 borderRadius: BorderRadius.circular(AppRadius.field),
                 border: Border.all(
                   color: borderColor,
                   width: _isOpen || hasError ? 1.5 : 1,
                 ),
-                // boxShadow: _isOpen
-                //     ? [
-                //         BoxShadow(
-                //           color: AppColors.primary.withValues(alpha: 0.12),
-                //           spreadRadius: 3,
-                //         ),
-                //       ]
-                //     : null,
               ),
               child: Row(
                 children: [
@@ -294,6 +315,7 @@ class _DropdownPanel<T> extends StatefulWidget {
   final T? selected;
   final bool searchable;
   final double maxHeight;
+  final bool openUp;
   final ValueChanged<T> onSelected;
 
   const _DropdownPanel({
@@ -302,6 +324,7 @@ class _DropdownPanel<T> extends StatefulWidget {
     required this.selected,
     required this.searchable,
     required this.maxHeight,
+    required this.openUp,
     required this.onSelected,
   });
 
@@ -332,6 +355,7 @@ class _DropdownPanelState<T> extends State<_DropdownPanel<T>> {
   @override
   Widget build(BuildContext context) {
     final filtered = _filtered;
+    final slide = widget.openUp ? 6.0 : -6.0;
 
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
@@ -340,7 +364,7 @@ class _DropdownPanelState<T> extends State<_DropdownPanel<T>> {
       builder: (context, t, child) => Opacity(
         opacity: t,
         child: Transform.translate(
-          offset: Offset(0, (1 - t) * -6),
+          offset: Offset(0, (1 - t) * slide),
           child: child,
         ),
       ),

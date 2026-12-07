@@ -115,6 +115,13 @@ abstract final class AppColors {
       AppPalette.orange300; // gradient start / glow
   static const Color primarySoft = AppPalette.orange50; // tinted fill
 
+  /// Deep end of the CTA gradient (darker than [primary], lighter than
+  /// [primaryDark]).
+  static const Color primaryDeep = AppPalette.orange600;
+
+  /// Bright end of the CTA gradient (lighter than [primary]).
+  static const Color primaryBright = AppPalette.orange400;
+
   /// Navy on orange = 5.1:1. White on #F47738 is only 2.8:1 (fails AA).
   /// To restore white labels (brand preference), set this to
   /// `AppPalette.gray0`.
@@ -194,6 +201,22 @@ abstract final class AppColors {
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
     colors: [secondaryLight, secondaryDark],
+  );
+
+  /// Primary call-to-action surface (hero action, submit buttons, active
+  /// nav pill). Runs right → left (physical), matching the RTL design:
+  /// deep orange on the right edge, bright orange on the left edge.
+  static const LinearGradient ctaGradient = LinearGradient(
+    begin: Alignment.centerRight,
+    end: Alignment.centerLeft,
+    colors: [primaryDeep, primary, primaryBright],
+  );
+
+  /// Brand badge (top-bar logo tile): bright → deep, top-left → bottom-right.
+  static const LinearGradient brandBadgeGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [primaryBright, primary, primaryDeep],
   );
 
   // ── Translucent tints ────────────────────────────────────
