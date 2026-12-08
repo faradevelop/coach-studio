@@ -49,8 +49,8 @@ class _CreateAthleteSheetState extends State<CreateAthleteSheet> {
   /// (same rule as the full athlete form).
   String? _validatePhone(String? v) {
     final value = AppNumberFormatter.toEnglish(v).trim();
-    if (value.isEmpty) return null;
-    if (value.length > 30 || !RegExp(r'^[0-9+\-\s()]+$').hasMatch(value)) {
+    if (value.isEmpty) return 'الزامی';
+    if (value.length > 11 || !RegExp(r'^[0-9+\-\s()]+$').hasMatch(value)) {
       return 'شماره موبایل معتبر نیست';
     }
     return null;
@@ -110,7 +110,8 @@ class _CreateAthleteSheetState extends State<CreateAthleteSheet> {
                     child: AppTextField(
                       controller: _firstName,
                       label: 'نام',
-                      hint: 'مثلاً: سارا',
+                      hint: 'نام ورزشکار',
+
                       filled: true,
                       textInputAction: TextInputAction.next,
                       validator: _required,
@@ -121,7 +122,8 @@ class _CreateAthleteSheetState extends State<CreateAthleteSheet> {
                     child: AppTextField(
                       controller: _lastName,
                       label: 'نام خانوادگی',
-                      hint: 'مثلاً: مرادی',
+                      hint: 'نام خانوادگی ورزشکار',
+
                       filled: true,
                       textInputAction: TextInputAction.next,
                       validator: _required,

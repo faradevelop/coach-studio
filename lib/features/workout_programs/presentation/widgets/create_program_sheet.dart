@@ -41,7 +41,7 @@ class _CreateProgramSheetState extends State<CreateProgramSheet> {
   final _notes = TextEditingController();
 
   int _days = 3;
-  ProgramGoal _goal = ProgramGoal.hypertrophy;
+  ProgramGoal _goal = ProgramGoal.strength;
   ProgramLevel _level = ProgramLevel.beginner;
   bool _isSubmitting = false;
 

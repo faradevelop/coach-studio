@@ -30,7 +30,7 @@ class AppInfoChip extends StatelessWidget {
   /// Text-only chip for dense cards (slim padding, digits left as-is).
   const AppInfoChip.plain({super.key, required this.text, this.backgroundColor})
     : icon = null,
-      textColor = AppColors.secondaryDark,
+      textColor = AppColors.primary,
       compact = true,
       persianDigits = false;
 
@@ -38,7 +38,7 @@ class AppInfoChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: compact
-          ? EdgeInsets.fromLTRB(6, 3, 6, 5)
+          ? EdgeInsets.fromLTRB(8, 2, 8, 4)
           : EdgeInsets.fromLTRB(10, 6, 8, 8),
       decoration: BoxDecoration(
         color: backgroundColor ?? AppColors.accentSoft,
@@ -56,7 +56,7 @@ class AppInfoChip extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: AppTextStyles.bodySmall.copyWith(
                 fontSize: compact ? 10 : 12,
-                fontWeight: compact ? FontWeight.w400 : FontWeight.w500,
+                fontWeight: compact ? FontWeight.w500 : FontWeight.w700,
                 color: textColor,
               ),
             ),

@@ -24,49 +24,49 @@ class DashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-          bottom: false,
-          child: Column(
-            children: [
-              const MaxWidthBox(
-                maxWidth: AppContentWidth.shell,
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    _horizontalPadding,
-                    14,
-                    _horizontalPadding,
-                    8,
-                  ),
-                  child: DashboardHeader(),
-                ),
+      bottom: false,
+      child: Column(
+        children: [
+          const MaxWidthBox(
+            maxWidth: AppContentWidth.shell,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                _horizontalPadding,
+                14,
+                _horizontalPadding,
+                8,
               ),
-              Expanded(
-                child: SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(
-                    _horizontalPadding,
-                    6,
-                    _horizontalPadding,
-                    _bottomNavClearance,
-                  ),
-                  child: const MaxWidthBox(
-                    maxWidth: AppContentWidth.shell,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        DashboardHeroCard(),
-                        SizedBox(height: _sectionGap),
-                        DashboardQuickActions(),
-                        SizedBox(height: _sectionGap),
-                        DashboardStatsSection(),
-                        SizedBox(height: _sectionGap),
-                        DashboardProgramsOverview(),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
+              child: DashboardHeader(),
+            ),
           ),
+          Expanded(
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(
+                _horizontalPadding,
+                6,
+                _horizontalPadding,
+                _bottomNavClearance,
+              ),
+              child: const MaxWidthBox(
+                maxWidth: AppContentWidth.shell,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    DashboardHeroCard(),
+                    SizedBox(height: _sectionGap),
+                    DashboardQuickActions(),
+                    SizedBox(height: _sectionGap),
+                    DashboardStatsSection(),
+                    SizedBox(height: _sectionGap),
+                    DashboardProgramsOverview(),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

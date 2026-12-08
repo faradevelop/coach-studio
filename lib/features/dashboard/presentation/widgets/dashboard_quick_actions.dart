@@ -37,7 +37,7 @@ class DashboardQuickActions extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
-            flex: 7,
+            flex: 6,
             child: _PrimaryAction(
               title: 'ساخت برنامه',
               subtitle: 'طراحی تمرین جدید',
@@ -166,7 +166,7 @@ class _SecondaryAction extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadius.xl),
           border: Border.all(
             color: AppColors.accent.withValues(alpha: 0.65),
-            width: 2,
+            width: 1.8,
           ),
           boxShadow: AppShadows.card,
         ),
@@ -179,7 +179,7 @@ class _SecondaryAction extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    maxLines: 2,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.titleMedium.copyWith(
                       fontSize: 13,
@@ -205,7 +205,7 @@ class _SecondaryAction extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: AppColors.accentSoft,
-                borderRadius: BorderRadius.circular(AppRadius.md),
+                borderRadius: BorderRadius.circular(AppRadius.md + 2),
               ),
               child: HugeIcon(
                 icon: icon,

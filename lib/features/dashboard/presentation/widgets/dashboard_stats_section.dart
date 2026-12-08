@@ -45,7 +45,7 @@ class DashboardStatsSection extends StatelessWidget {
           Expanded(
             child: _AthleteStatCard(
               label: 'ورزشکارها',
-              icon: HugeIcons.strokeRoundedActivity01,
+              icon: HugeIcons.strokeRoundedWorkoutRun,
               color: AppColors.accentDark,
               background: AppColors.accentSoft,
               select: (summary) => summary.total,
@@ -94,14 +94,14 @@ class _ProgramsStatCard extends StatelessWidget {
             label: label,
             hasError: true,
           ),
-          WorkoutProgramInitial() || WorkoutProgramLoading() =>
-            DashboardStatCard(
-              icon: _statIcon(icon, color),
-              iconBackground: background,
-              accentColor: color,
-              label: label,
-              isLoading: true,
-            ),
+          WorkoutProgramInitial() ||
+          WorkoutProgramLoading() => DashboardStatCard(
+            icon: _statIcon(icon, color),
+            iconBackground: background,
+            accentColor: color,
+            label: label,
+            isLoading: true,
+          ),
         };
       },
     );
