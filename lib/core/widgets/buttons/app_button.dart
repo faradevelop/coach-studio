@@ -17,6 +17,15 @@ enum AppButtonVariant {
 
   /// Destructive action (red, filled), e.g. delete / logout.
   destructive,
+
+  /// Strong neutral action (navy, filled), e.g. "update password".
+  dark,
+
+  /// Quiet neutral action (light gray, filled), e.g. "cancel" in sheets.
+  neutral,
+
+  /// Soft-danger action (rose, filled), e.g. confirming sign-out.
+  rose,
 }
 
 /// Height preset of an [AppButton].
@@ -35,6 +44,12 @@ enum AppButtonSize {
 /// (`onPressed == null`) and loading (`isLoading`). While loading the
 /// button keeps its own color (instead of turning grey) and ignores taps.
 class AppButton extends StatelessWidget {
+  /// Label style used by buttons inside bottom sheets (smaller + bolder).
+  static const TextStyle sheetLabel = TextStyle(
+    fontSize: 13,
+    fontWeight: FontWeight.w700,
+  );
+
   final String text;
   final VoidCallback? onPressed;
   final bool isLoading;
@@ -45,6 +60,10 @@ class AppButton extends StatelessWidget {
   /// Optional icon shown before [text].
   final Widget? icon;
 
+  /// Optional label style tweaks (size / weight). The color always comes
+  /// from the variant, whatever this style says.
+  final TextStyle? textStyle;
+
   const AppButton({
     super.key,
     required this.text,
@@ -53,6 +72,7 @@ class AppButton extends StatelessWidget {
     this.variant = AppButtonVariant.primary,
     this.size = AppButtonSize.regular,
     this.icon,
+    this.textStyle,
     this.width = double.infinity,
   });
 
@@ -61,6 +81,9 @@ class AppButton extends StatelessWidget {
     AppButtonVariant.secondary => AppColors.surface,
     AppButtonVariant.accent => AppColors.accent,
     AppButtonVariant.destructive => AppColors.error,
+    AppButtonVariant.dark => AppColors.secondary,
+    AppButtonVariant.neutral => AppColors.surfaceVariant,
+    AppButtonVariant.rose => AppColors.rose,
   };
 
   Color get _foreground => switch (variant) {
@@ -68,6 +91,9 @@ class AppButton extends StatelessWidget {
     AppButtonVariant.secondary => AppColors.accent,
     AppButtonVariant.accent => AppColors.onAccent,
     AppButtonVariant.destructive => AppColors.onError,
+    AppButtonVariant.dark => AppColors.onSecondary,
+    AppButtonVariant.neutral => AppColors.textPrimary,
+    AppButtonVariant.rose => AppColors.onRose,
   };
 
   bool get _isOutlined => variant == AppButtonVariant.secondary;
@@ -112,11 +138,13 @@ class AppButton extends StatelessWidget {
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       textAlign: TextAlign.center,
-      style: AppTextStyles.button.copyWith(
-        color: foreground,
-        height: 1.2,
-        leadingDistribution: TextLeadingDistribution.even,
-      ),
+      style: AppTextStyles.button
+          .merge(textStyle)
+          .copyWith(
+            color: foreground,
+            height: 1.2,
+            leadingDistribution: TextLeadingDistribution.even,
+          ),
     );
 
     return SizedBox(

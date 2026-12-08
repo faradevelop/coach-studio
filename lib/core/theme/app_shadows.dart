@@ -28,6 +28,33 @@ class AppShadows {
     ),
   ];
 
+  /// Two-layer "bento" elevation (wide soft layer + tight contact layer) for
+  /// large content cards such as the settings info card and action tiles.
+  static final List<BoxShadow> bento = [
+    BoxShadow(
+      color: AppColors.textPrimary.withValues(alpha: 0.06),
+      blurRadius: 32,
+      spreadRadius: -8,
+      offset: const Offset(0, 12),
+    ),
+    BoxShadow(
+      color: AppColors.textPrimary.withValues(alpha: 0.03),
+      blurRadius: 6,
+      spreadRadius: -1,
+      offset: const Offset(0, 2),
+    ),
+  ];
+
+  /// Soft, deep shadow under identity cards (settings profile card).
+  static final List<BoxShadow> identity = [
+    BoxShadow(
+      color: AppColors.textPrimary.withValues(alpha: 0.09),
+      blurRadius: 40,
+      spreadRadius: -12,
+      offset: const Offset(0, 18),
+    ),
+  ];
+
   /// Slightly stronger elevation for important floating surfaces.
   ///
   /// Used for floating navigation, dialogs and bottom sheets.

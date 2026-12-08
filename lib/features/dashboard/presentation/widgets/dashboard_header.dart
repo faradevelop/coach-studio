@@ -1,7 +1,7 @@
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
-import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
+import 'package:coach_studio/core/widgets/buttons/app_circle_icon_button.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,7 +23,7 @@ class DashboardHeader extends StatelessWidget {
         const SizedBox(width: 10),
         const _BrandTitle(),
         const Spacer(),
-        _CircleAction(
+        AppCircleIconButton(
           label: 'اعلان‌ها',
           onTap: onNotificationsTap,
           child: HugeIcon(
@@ -104,34 +104,5 @@ class _BrandTitle extends StatelessWidget {
         ),
       ],
     );
-  }
-}
-
-class _CircleAction extends StatelessWidget {
-  final Widget child;
-  final String label;
-  final VoidCallback? onTap;
-
-  const _CircleAction({required this.child, required this.label, this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final circle = Container(
-      width: 40,
-      height: 40,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        shape: BoxShape.circle,
-        border: Border.all(color: AppColors.outline, width: 0.7),
-        boxShadow: AppShadows.card,
-      ),
-      child: child,
-    );
-
-    if (onTap == null) {
-      return Semantics(label: label, child: circle);
-    }
-    return PressableScale(onTap: onTap, semanticLabel: label, child: circle);
   }
 }

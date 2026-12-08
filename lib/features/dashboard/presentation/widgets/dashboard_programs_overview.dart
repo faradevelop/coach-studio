@@ -272,19 +272,18 @@ class _ProgramTile extends StatelessWidget {
                   ],
                 ),
               ),
-
               Container(
-                width: 30,
-                height: 30,
-                padding: EdgeInsets.fromLTRB(6, 7, 7, 7),
+                width: 32,
+                height: 32,
+                alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.accentSoft.withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(AppRadius.full),
+                  color: AppColors.background,
+                  shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  Icons.arrow_forward_ios_rounded,
-                  size: 12,
-                  color: AppColors.accentDark.withValues(alpha: 0.5),
+                  Icons.chevron_right_rounded,
+                  size: 20,
+                  color: AppColors.textDisabled,
                 ),
               ),
             ],

@@ -11,6 +11,8 @@ import 'package:material_ui/material_ui.dart';
 ///  * flat        -> `elevated: false` (no shadow, e.g. nested rows)
 ///  * interactive -> pass [onTap] (ripple + pointer feedback)
 ///  * selected    -> `selected: true` (mint border + soft mint fill)
+///  * custom      -> [shadows] / [borderColor] override the defaults
+///                   (e.g. `AppShadows.bento` for large content cards)
 ///
 /// The surface does not force its width; wrap the child in
 /// `SizedBox(width: double.infinity)` (or put it in a stretched Column)
@@ -23,6 +25,12 @@ class AppSurface extends StatelessWidget {
   final bool selected;
   final VoidCallback? onTap;
 
+  /// Replaces the default [AppShadows.card] when [elevated] is true.
+  final List<BoxShadow>? shadows;
+
+  /// Replaces the default border color (outline / secondary when selected).
+  final Color? borderColor;
+
   const AppSurface({
     super.key,
     required this.child,
@@ -31,6 +39,8 @@ class AppSurface extends StatelessWidget {
     this.elevated = true,
     this.selected = false,
     this.onTap,
+    this.shadows,
+    this.borderColor,
   });
 
   @override
@@ -40,7 +50,7 @@ class AppSurface extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: borderRadius,
-        boxShadow: elevated ? AppShadows.card : AppShadows.none,
+        boxShadow: elevated ? (shadows ?? AppShadows.card) : AppShadows.none,
       ),
       child: Material(
         color: selected ? AppColors.secondarySoft : AppColors.surface,
@@ -48,7 +58,9 @@ class AppSurface extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: borderRadius,
           side: BorderSide(
-            color: selected ? AppColors.secondary : AppColors.outline,
+            color:
+                borderColor ??
+                (selected ? AppColors.secondary : AppColors.outline),
             width: selected ? 1 : 0.7,
           ),
         ),
