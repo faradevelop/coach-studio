@@ -9,7 +9,7 @@ import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/domain/enums/program_goal.dart';
 import 'package:coach_studio/features/workout_programs/domain/enums/program_level.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Page background is provided by the hosting Scaffold
 /// (see CreateWorkoutProgramPage).
@@ -104,7 +104,7 @@ class _WorkoutProgramFormState extends State<WorkoutProgramForm> {
                           label: 'نام برنامه',
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
-                              return 'Required';
+                              return 'الزامی';
                             }
                             return null;
                           },
@@ -116,6 +116,7 @@ class _WorkoutProgramFormState extends State<WorkoutProgramForm> {
                           value: _goal,
                           items: ProgramGoal.values,
                           itemLabel: (goal) => goal.label,
+                          validator: (v) => v == null ? 'الزامی' : null,
                           onChanged: widget.isLoading
                               ? null
                               : (value) {
@@ -125,10 +126,12 @@ class _WorkoutProgramFormState extends State<WorkoutProgramForm> {
                         const SizedBox(height: 24),
 
                         AppDropdown<ProgramLevel>(
+                          searchable: false,
                           label: 'سطح',
                           value: _level,
                           items: ProgramLevel.values,
                           itemLabel: (level) => level.label,
+                          validator: (v) => v == null ? 'الزامی' : null,
                           onChanged: widget.isLoading
                               ? null
                               : (value) {

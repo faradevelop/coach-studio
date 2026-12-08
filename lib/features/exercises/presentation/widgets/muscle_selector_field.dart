@@ -1,25 +1,33 @@
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
-import 'package:coach_studio/core/widgets/sheets/multi_select_bottom_sheet.dart';
 import 'package:coach_studio/features/exercises/domain/entities/muscle.dart';
-import 'package:flutter/material.dart';
+import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
+import 'package:coach_studio/features/exercises/presentation/widgets/grouped_muscle_bottom_sheet.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// Multi-select field for an exercise's target muscles. Shows the current
-/// selection as removable chips beneath a field that opens
-/// [MultiSelectBottomSheet] for editing. Used by [ExerciseForm] in both
-/// create and edit mode. Visually matches the shared input theme.
+/// Multi-select field for a list of muscles (an exercise's primary OR
+/// secondary muscles). Shows the current selection as removable chips
+/// beneath a field that opens [GroupedMuscleBottomSheet] for editing.
+/// Muscles in [disabled] can not be picked here (they belong to the other
+/// role). Visually matches the shared input theme.
 class MuscleSelectorField extends StatefulWidget {
-  final List<Muscle> allMuscles;
+  final String label;
+  final String sheetTitle;
+  final List<MuscleGroup> groups;
   final List<Muscle> selected;
+  final List<Muscle> disabled;
   final ValueChanged<List<Muscle>> onChanged;
   final String? errorText;
 
   const MuscleSelectorField({
     super.key,
-    required this.allMuscles,
+    required this.label,
+    required this.sheetTitle,
+    required this.groups,
     required this.selected,
     required this.onChanged,
+    this.disabled = const [],
     this.errorText,
   });
 
@@ -44,12 +52,12 @@ class _MuscleSelectorFieldState extends State<MuscleSelectorField> {
   }
 
   void _openPicker(BuildContext context) {
-    MultiSelectBottomSheet.show<Muscle>(
+    GroupedMuscleBottomSheet.show(
       context: context,
-      title: 'انتخاب عضلات هدف',
-      options: widget.allMuscles,
-      labelBuilder: (m) => m.name,
+      title: widget.sheetTitle,
+      groups: widget.groups,
       initialSelected: widget.selected,
+      disabledIds: widget.disabled.map((m) => m.id).toSet(),
       onApply: widget.onChanged,
       requestFocus: false,
     );
@@ -88,8 +96,8 @@ class _MuscleSelectorFieldState extends State<MuscleSelectorField> {
                   Expanded(
                     child: Text(
                       widget.selected.isEmpty
-                          ? 'عضلات هدف'
-                          : 'عضلات هدف (${widget.selected.length.persianNumber})',
+                          ? widget.label
+                          : '${widget.label} (${widget.selected.length.persianNumber})',
                       style: TextStyle(
                         color: widget.selected.isEmpty
                             ? AppColors.textSecondary

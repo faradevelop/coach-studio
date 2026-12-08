@@ -11,7 +11,7 @@ import 'package:coach_studio/features/workout_programs/domain/entities/workout_p
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'day_tabs_bar.dart';
@@ -205,6 +205,10 @@ class _DayExercisesTabsState extends State<DayExercisesTabs> {
   }
 
   Widget _buildExercisesColumn(List<ProgramExerciseDetails> exercises) {
+    final dayCounts = {
+      for (final e in widget.exercisesByDay.entries) e.key: e.value.length,
+    };
+
     return Listener(
       key: ValueKey(widget.selectedDay),
       onPointerDown: _autoScroller.updatePointer,
@@ -227,6 +231,8 @@ class _DayExercisesTabsState extends State<DayExercisesTabs> {
               key: ValueKey(details.programExercise.id),
               details: details,
               program: widget.program,
+              dayCounts: dayCounts,
+              onMoved: widget.onDayChanged,
             ),
         ],
       ),

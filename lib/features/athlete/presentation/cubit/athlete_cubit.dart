@@ -14,16 +14,15 @@ class AthleteCubit extends Cubit<AthleteState> {
   AthleteFilter _filter = const AthleteFilter();
   int _requestId = 0;
 
-  AthleteCubit({required this.repository, AppLogger? logger})
-    : _logger = logger ?? _createDefaultLogger(),
-      super(AthleteInitial());
-
-  static AppLogger _createDefaultLogger() =>
-      throw StateError('AppLogger must be provided to AthleteCubit');
+  AthleteCubit({required this.repository, required this._logger})
+    : super(AthleteInitial());
 
   AthleteFilter get filter => _filter;
 
   Future<void> loadAthletes() => _load(showLoading: true);
+
+  /// Single-athlete fetch for the edit form's deep-link path.
+  Future<Athlete> fetchAthlete(String id) => repository.getAthlete(id);
 
   /// Silent reload (keeps current content / the mounted search field).
   Future<void> refresh() => _load(showLoading: false);

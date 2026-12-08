@@ -16,11 +16,10 @@ import 'package:coach_studio/core/widgets/navigation/custom_app_bar.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:coach_studio/features/athlete/domain/entities/athlete.dart';
 import 'package:coach_studio/features/athlete/domain/enums/gender.dart';
-import 'package:coach_studio/features/athlete/domain/repositories/athlete_repository.dart';
 import 'package:coach_studio/features/athlete/presentation/cubit/athlete_cubit.dart';
 import 'package:coach_studio/features/workout_programs/domain/enums/program_goal.dart';
 import 'package:coach_studio/features/workout_programs/domain/enums/program_level.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -47,7 +46,7 @@ class _AthleteFormPageState extends State<AthleteFormPage> {
 
   void _load() {
     if (widget.athleteId != null && widget.seedAthlete == null) {
-      _future = sl<AthleteRepository>().getAthlete(widget.athleteId!);
+      _future = context.read<AthleteCubit>().fetchAthlete(widget.athleteId!);
     }
   }
 
@@ -390,7 +389,7 @@ class _AthleteFormState extends State<_AthleteForm> {
                             ).trim();
                             if (value.isEmpty) return null;
                             final n = int.tryParse(value);
-                            if (n == null || n < 100 || n > 250) {
+                            if (n == null || n < 50 || n > 300) {
                               return 'قد وارد شده معتبر نیست';
                             }
                             return null;
@@ -409,8 +408,8 @@ class _AthleteFormState extends State<_AthleteForm> {
                             ).trim().replaceAll(RegExp('[٫,]'), '.');
                             if (value.isEmpty) return null;
                             final n = double.tryParse(value);
-                            if (n == null || n < 40 || n > 300) {
-                              'وزن وارد شده معتبر نیست';
+                            if (n == null || n < 20 || n > 500) {
+                              return 'وزن وارد شده معتبر نیست';
                             }
                             return null;
                           },

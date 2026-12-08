@@ -5,7 +5,7 @@ import 'package:coach_studio/core/theme/app_spacing.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/features/authentication/presentation/cubit/auth_cubit.dart';
 import 'package:coach_studio/features/authentication/presentation/cubit/auth_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hugeicons/hugeicons.dart';
 
@@ -122,8 +122,14 @@ class _HeroGreeting extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final imageWidth = (constraints.maxWidth * 0.42).clamp(130.0, 280.0);
-        return SizedBox(
+        return Container(
+          margin: EdgeInsets.symmetric(horizontal: 14),
           height: _height,
+          decoration: BoxDecoration(
+            color: AppColors.accentSoft.withValues(alpha: 0.5),
+            borderRadius: BorderRadius.circular(AppRadius.lg + 8),
+            border: Border.all(color: AppColors.glassBorder),
+          ),
           child: Stack(
             children: [
               PositionedDirectional(
@@ -136,12 +142,12 @@ class _HeroGreeting extends StatelessWidget {
                     focal: Alignment(1.00, -0.76),
                     radius: 1.28,
                     colors: [
-                      const Color.fromARGB(255, 252, 143, 0),
-                      const Color.fromARGB(255, 253, 230, 199),
+                      AppColors.primary.withValues(alpha: 0.2),
+                      AppColors.primarySoft.withValues(alpha: 0.1),
                     ],
                     stops: [0.15, 0.69],
                     tileMode: TileMode.clamp,
-                  ).withOpacity(0.3),
+                  ),
                 ),
               ),
               PositionedDirectional(
@@ -149,7 +155,17 @@ class _HeroGreeting extends StatelessWidget {
                 bottom: 6,
                 child: _Blob(
                   size: imageWidth * 0.5,
-                  gradient: AppColors.secondaryGradient.withOpacity(0.2),
+                  gradient: RadialGradient(
+                    center: Alignment(0.62, 0.24),
+                    focal: Alignment(0.40, 0.56),
+                    radius: 2.00,
+                    colors: [
+                      AppColors.accent.withValues(alpha: 0.2),
+                      AppColors.accentSoft.withValues(alpha: 0.07),
+                    ],
+                    stops: [0.05, 0.59],
+                    tileMode: TileMode.clamp,
+                  ),
                 ),
               ),
               PositionedDirectional(
@@ -186,7 +202,7 @@ class _HeroGreeting extends StatelessWidget {
                       const SizedBox(height: AppSpacing.sm),
                       Text(
                         'خلاصه‌ای از وضعیت برنامه‌ها و تمرین‌های شما',
-                        style: AppTextStyles.subtitle,
+                        style: AppTextStyles.bodySmall,
                       ),
                     ],
                   ),

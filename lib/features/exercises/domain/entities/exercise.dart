@@ -7,7 +7,12 @@ class Exercise {
   final String id;
   final String name;
   final ExerciseType? type;
-  final List<Muscle> targetMuscles;
+  final List<Muscle> primaryMuscles;
+
+  /// Target muscles (at least one for a saved exercise).
+  final List<Muscle> secondaryMuscles;
+
+  /// Assisting muscles (optional, may be empty).
   final Difficulty difficulty;
   final Equipment equipment;
   final String? imageUrl;
@@ -23,7 +28,8 @@ class Exercise {
     required this.id,
     required this.name,
     this.type,
-    this.targetMuscles = const [],
+    this.primaryMuscles = const [],
+    this.secondaryMuscles = const [],
     required this.difficulty,
     required this.equipment,
     this.imageUrl,
@@ -40,24 +46,30 @@ class Exercise {
     String? id,
     String? name,
     ExerciseType? type,
-    List<Muscle>? targetMuscles,
+    List<Muscle>? primaryMuscles,
+    List<Muscle>? secondaryMuscles,
     Difficulty? difficulty,
     Equipment? equipment,
     String? imageUrl,
     String? videoUrl,
     String? description,
+    String? instructions,
+    String? mistakes,
     bool? isActive,
   }) {
     return Exercise(
       id: id ?? this.id,
       name: name ?? this.name,
       type: type ?? this.type,
-      targetMuscles: targetMuscles ?? this.targetMuscles,
+      primaryMuscles: primaryMuscles ?? this.primaryMuscles,
+      secondaryMuscles: secondaryMuscles ?? this.secondaryMuscles,
       difficulty: difficulty ?? this.difficulty,
       equipment: equipment ?? this.equipment,
       imageUrl: imageUrl ?? this.imageUrl,
       videoUrl: videoUrl ?? this.videoUrl,
       description: description ?? this.description,
+      instructions: instructions ?? this.instructions,
+      mistakes: mistakes ?? this.mistakes,
       isActive: isActive ?? this.isActive,
       createdAt: createdAt,
       updatedAt: updatedAt,

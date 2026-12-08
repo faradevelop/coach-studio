@@ -11,7 +11,7 @@ import 'package:coach_studio/features/dashboard/presentation/widgets/dashboard_s
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
@@ -103,11 +103,11 @@ class _OverviewContent extends StatelessWidget {
   const _OverviewContent({required this.programs, required this.previewCount});
 
   /// Icon tones cycle orange → indigo → teal, like the reference board.
-  static const List<Color> _tones = [
-    AppColors.primary,
-    AppColors.accent,
-    AppColors.secondary,
-  ];
+  // static const List<Color> _tones = [
+  //   AppColors.primary,
+  //   AppColors.accent,
+  //   AppColors.secondary,
+  // ];
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +125,7 @@ class _OverviewContent extends StatelessWidget {
               icon: HugeIcon(
                 icon: HugeIcons.strokeRounded24HoursClock,
                 color: AppColors.primary,
-                size: 22,
+                size: 24,
                 strokeWidth: 1.5,
               ),
               actionLabel: preview.isNotEmpty ? 'مشاهده همه' : null,
@@ -135,7 +135,8 @@ class _OverviewContent extends StatelessWidget {
           ),
           const Divider(height: 16),
           for (var i = 0; i < preview.length; i++) ...[
-            _ProgramTile(program: preview[i], tone: _tones[i % _tones.length]),
+            //_ProgramTile(program: preview[i], tone: _tones[i % _tones.length]),
+            _ProgramTile(program: preview[i], tone: AppColors.primary),
             if (i < preview.length - 1)
               const Divider(indent: 78, endIndent: 16, height: 1),
           ],
@@ -201,7 +202,7 @@ class _ProgramTile extends StatelessWidget {
                       HugeIcon(
                         icon: HugeIcons.strokeRoundedTarget02,
                         size: 15,
-                        color: AppColors.secondary,
+                        color: AppColors.accentDark,
                         strokeWidth: 2,
                       ),
                       SizedBox(width: 4),
@@ -215,7 +216,7 @@ class _ProgramTile extends StatelessWidget {
                       HugeIcon(
                         icon: HugeIcons.strokeRoundedCalendarDays,
                         size: 15,
-                        color: AppColors.secondary,
+                        color: AppColors.accentDark,
                         strokeWidth: 2,
                       ),
                       SizedBox(width: 4),

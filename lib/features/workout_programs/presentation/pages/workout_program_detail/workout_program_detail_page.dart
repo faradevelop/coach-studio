@@ -1,5 +1,6 @@
 import 'package:coach_studio/app/routing/app_route_names.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
+import 'package:coach_studio/core/logger/app_logger.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
@@ -8,11 +9,11 @@ import 'package:coach_studio/core/widgets/feedback/app_error_state.dart';
 import 'package:coach_studio/core/widgets/feedback/app_loading_indicator.dart';
 import 'package:coach_studio/core/widgets/navigation/custom_app_bar.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
-import 'package:coach_studio/features/workout_programs/data/services/workout_program_pdf_generator.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/athlete_info.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/program_exercise_details.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program_details.dart';
+import 'package:coach_studio/features/workout_programs/domain/services/workout_program_pdf_service.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_state.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
@@ -23,7 +24,7 @@ import 'package:coach_studio/features/workout_programs/presentation/pages/workou
 import 'package:coach_studio/features/workout_programs/presentation/pages/workout_program_detail/widgets/program_exercises_view.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/workout_program_detail/widgets/program_info_card.dart';
 import 'package:coach_studio/features/workout_programs/presentation/widgets/athlete_info_form_dialog.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:printing/printing.dart';
@@ -160,6 +161,7 @@ class _WorkoutProgramDetailViewState extends State<_WorkoutProgramDetailView> {
 
     setState(() => _isGeneratingPdf = true);
 
+    final rootNavigator = Navigator.of(context, rootNavigator: true);
     showDialog<void>(
       context: context,
       barrierDismissible: false,
@@ -167,20 +169,24 @@ class _WorkoutProgramDetailViewState extends State<_WorkoutProgramDetailView> {
       builder: (_) => const PdfLoadingDialog(),
     );
 
+    var succeeded = false;
     try {
       await _buildAndSharePdf(state.exercises, athlete);
+      succeeded = true;
+    } catch (e, st) {
+      sl<AppLogger>().error('PDF generation failed', error: e, stackTrace: st);
+    }
 
-      if (mounted) {
+    // Closes ONLY the loading dialog (never the page behind it).
+    rootNavigator.pop();
+
+    if (mounted) {
+      setState(() => _isGeneratingPdf = false);
+      if (succeeded) {
         sl<AppNotification>().success('PDF برنامه ایجاد شد!');
-        context.pop();
-      }
-    } catch (_) {
-      if (mounted) {
-        context.pop();
+      } else {
         sl<AppNotification>().error('ساخت PDF با خطا مواجه شد');
       }
-    } finally {
-      if (mounted) setState(() => _isGeneratingPdf = false);
     }
   }
 
@@ -193,7 +199,7 @@ class _WorkoutProgramDetailViewState extends State<_WorkoutProgramDetailView> {
       exercises: exercises,
     );
 
-    final bytes = await WorkoutProgramPdfGenerator().generate(
+    final bytes = await sl<WorkoutProgramPdfService>().generate(
       details: details,
       athlete: athlete,
     );

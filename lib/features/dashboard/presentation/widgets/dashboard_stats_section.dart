@@ -7,7 +7,7 @@ import 'package:coach_studio/features/dashboard/domain/entities/programs_summary
 import 'package:coach_studio/features/dashboard/presentation/widgets/dashboard_stat_card.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
@@ -33,7 +33,7 @@ class DashboardStatsSection extends StatelessWidget {
           child: _ProgramsStatCard(
             label: '‌برنامه‌ها پیش‌نویس',
             icon: HugeIcons.strokeRoundedCopy02,
-            color: AppColors.accent,
+            color: AppColors.secondaryDark,
             select: (summary) => summary.templates,
           ),
         ),
@@ -42,7 +42,7 @@ class DashboardStatsSection extends StatelessWidget {
           child: _AthleteStatCard(
             label: 'ورزشکارها',
             icon: HugeIcons.strokeRoundedWorkoutRun,
-            color: AppColors.secondary,
+            color: AppColors.accentDark,
             select: (summary) => summary.total,
           ),
         ),
@@ -124,11 +124,11 @@ class _AthleteStatCard extends StatelessWidget {
         final statIcon = _statIcon(icon, color);
 
         return switch (state) {
-          AthleteLoaded(:final athletes) => DashboardStatCard(
+          AthleteLoaded(:final summary, :final athletes) => DashboardStatCard(
             icon: statIcon,
             iconContainerColor: color,
             label: label,
-            value: select(AthleteSummary.fromAthletes(athletes)),
+            value: select(summary ?? AthleteSummary.fromAthletes(athletes)),
             onTap: () => context.goNamed(AppRouteNames.athletes),
           ),
           AthleteError() => DashboardStatCard(

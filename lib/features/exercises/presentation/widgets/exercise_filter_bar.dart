@@ -1,23 +1,27 @@
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
+import 'package:coach_studio/core/widgets/display/app_filter_chip.dart';
 import 'package:coach_studio/core/widgets/sheets/multi_select_bottom_sheet.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise_filter.dart';
-import 'package:coach_studio/features/exercises/domain/entities/muscle.dart';
+import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
 import 'package:coach_studio/features/exercises/domain/enums/difficulty.dart';
 import 'package:coach_studio/features/exercises/domain/enums/equipment.dart';
 import 'package:coach_studio/features/exercises/domain/enums/exercise_type.dart';
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_filter_cubit.dart';
-import 'package:flutter/material.dart';
+import 'package:coach_studio/features/exercises/presentation/widgets/grouped_muscle_bottom_sheet.dart';
+import 'package:hugeicons/hugeicons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Horizontal, RTL-safe, scrollable row of filter chips shown under the
-/// exercise search field. Each chip opens [MultiSelectBottomSheet] for one
-/// filter dimension and reflects the APPLIED [ExerciseFilter] held by
-/// [ExerciseFilterCubit].
+/// exercise search field. Each chip opens a bottom sheet for one filter
+/// dimension and reflects the APPLIED [ExerciseFilter] held by
+/// [ExerciseFilterCubit]. The muscle filter matches an exercise's PRIMARY
+/// muscles (same rule as the Backend).
 class ExerciseFilterBar extends StatelessWidget {
-  final List<Muscle> availableMuscles;
+  final List<MuscleGroup> availableGroups;
 
-  const ExerciseFilterBar({super.key, required this.availableMuscles});
+  const ExerciseFilterBar({super.key, required this.availableGroups});
 
   String? _summaryLabel(List<String> values) {
     if (values.isEmpty) return null;
@@ -32,22 +36,27 @@ class ExerciseFilterBar extends StatelessWidget {
     return BlocBuilder<ExerciseFilterCubit, ExerciseFilter>(
       builder: (context, filter) {
         return SizedBox(
-          height: 38,
+          height: 34,
           child: ListView(
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
             children: [
-              _FilterChip(
+              HugeIcon(
+                icon: HugeIcons.strokeRoundedFilterMailSquare,
+                color: AppColors.primary,
+                size: 26,
+              ),
+              SizedBox(width: 10),
+              AppFilterChip(
                 label: 'عضله',
                 activeLabel: _summaryLabel(
                   filter.muscles.map((m) => m.name).toList(),
                 ),
                 isActive: filter.muscles.isNotEmpty,
-                onTap: () => MultiSelectBottomSheet.show<Muscle>(
+                onTap: () => GroupedMuscleBottomSheet.show(
                   context: context,
                   title: 'فیلتر بر اساس عضله',
-                  options: availableMuscles,
-                  labelBuilder: (m) => m.name,
+                  groups: availableGroups,
                   initialSelected: filter.muscles,
                   onApply: cubit.applyMuscles,
                   confirmText: 'اعمال فیلتر',
@@ -55,7 +64,7 @@ class ExerciseFilterBar extends StatelessWidget {
                 onClear: cubit.clearMuscles,
               ),
               const SizedBox(width: 8),
-              _FilterChip(
+              AppFilterChip(
                 label: 'وسیله',
                 activeLabel: filter.equipment?.label,
                 isActive: filter.equipment != null,
@@ -74,7 +83,7 @@ class ExerciseFilterBar extends StatelessWidget {
                 onClear: cubit.clearEquipment,
               ),
               const SizedBox(width: 8),
-              _FilterChip(
+              AppFilterChip(
                 label: 'سطح',
                 activeLabel: filter.difficulty?.label,
                 isActive: filter.difficulty != null,
@@ -94,7 +103,7 @@ class ExerciseFilterBar extends StatelessWidget {
                 onClear: cubit.clearDifficulty,
               ),
               const SizedBox(width: 8),
-              _FilterChip(
+              AppFilterChip(
                 label: 'نوع تمرین',
                 activeLabel: filter.type?.label,
                 isActive: filter.type != null,
@@ -114,79 +123,6 @@ class ExerciseFilterBar extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-}
-
-class _FilterChip extends StatelessWidget {
-  final String label;
-  final String? activeLabel;
-  final bool isActive;
-  final VoidCallback onTap;
-  final VoidCallback onClear;
-
-  const _FilterChip({
-    required this.label,
-    required this.activeLabel,
-    required this.isActive,
-    required this.onTap,
-    required this.onClear,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: EdgeInsetsDirectional.only(
-          end: isActive ? 12 : 14,
-          start: isActive ? 12 : 14,
-          top: 8,
-          bottom: 8,
-        ),
-        decoration: BoxDecoration(
-          color: isActive ? AppColors.primarySoft : AppColors.surface,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: isActive ? AppColors.primary : AppColors.outline,
-            width: 1.2,
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              isActive ? '$label : $activeLabel' : label,
-              style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600,
-                color: isActive ? AppColors.primaryDark : AppColors.textPrimary,
-              ),
-            ),
-            if (isActive) ...[
-              const SizedBox(width: 8),
-              GestureDetector(
-                onTap: onClear,
-                child: Container(
-                  width: 18,
-                  height: 18,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: AppColors.primary,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.close_rounded,
-                    size: 12,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
     );
   }
 }

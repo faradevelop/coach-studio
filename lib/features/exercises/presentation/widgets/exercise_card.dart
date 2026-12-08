@@ -6,11 +6,13 @@ import 'package:coach_studio/core/widgets/buttons/app_mini_button.dart';
 import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
-import 'package:flutter/material.dart';
+import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class ExerciseCard extends StatelessWidget {
   final Exercise exercise;
+  final List<MuscleGroup> muscleGroups;
   final VoidCallback? onTap;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
@@ -23,6 +25,7 @@ class ExerciseCard extends StatelessWidget {
     required this.onDelete,
     this.onTap,
     this.showActions = true,
+    required this.muscleGroups,
   });
 
   @override
@@ -101,7 +104,7 @@ class ExerciseCard extends StatelessWidget {
                       HugeIcon(
                         icon: HugeIcons.strokeRoundedLowSignal,
                         size: 16,
-                        color: AppColors.secondary,
+                        color: AppColors.accentDark,
                         strokeWidth: 2,
                       ),
                       const SizedBox(width: 4),
@@ -114,7 +117,7 @@ class ExerciseCard extends StatelessWidget {
                       HugeIcon(
                         icon: HugeIcons.strokeRoundedFire02,
                         size: 16,
-                        color: AppColors.secondary,
+                        color: AppColors.accentDark,
                         strokeWidth: 2,
                       ),
                       const SizedBox(width: 4),
@@ -125,12 +128,12 @@ class ExerciseCard extends StatelessWidget {
                             children: [
                               for (
                                 var index = 0;
-                                index < exercise.targetMuscles.length;
+                                index < exercise.primaryMuscles.length;
                                 index++
                               ) ...[
                                 if (index > 0) const SizedBox(width: 6),
                                 AppInfoChip.plain(
-                                  text: exercise.targetMuscles[index].name,
+                                  text: exercise.primaryMuscles[index].name,
                                 ),
                               ],
                             ],
@@ -168,7 +171,7 @@ class _ExerciseImage extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: AppColors.surfaceVariant,
-        borderRadius: BorderRadius.circular(AppRadius.lg - 2),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.outline),
       ),
       child: imageUrl.isEmpty

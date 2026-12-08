@@ -1,7 +1,7 @@
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomTabBar extends StatelessWidget {
   const CustomTabBar({
@@ -35,6 +35,8 @@ class CustomTabBar extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final tabWidth = constraints.maxWidth / tabs.length;
+          final isRtl = Directionality.of(context) == TextDirection.rtl;
+          final offset = tabWidth * selectedIndex;
 
           return Stack(
             children: [
@@ -42,7 +44,8 @@ class CustomTabBar extends StatelessWidget {
               AnimatedPositioned(
                 duration: const Duration(milliseconds: 250),
                 curve: Curves.easeOutCubic,
-                right: tabWidth * selectedIndex,
+                right: isRtl ? offset : null,
+                left: isRtl ? null : offset,
                 top: 0,
                 bottom: 0,
                 width: tabWidth,

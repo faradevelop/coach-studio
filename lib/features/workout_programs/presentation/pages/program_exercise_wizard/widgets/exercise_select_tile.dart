@@ -4,7 +4,7 @@ import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
 import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class ExerciseSelectTile extends StatelessWidget {
@@ -81,7 +81,7 @@ class _ExerciseInfo extends StatelessWidget {
             HugeIcon(
               icon: HugeIcons.strokeRoundedFire02,
               size: 14,
-              color: AppColors.secondary,
+              color: AppColors.accentDark,
               strokeWidth: 2,
             ),
             const SizedBox(width: 4),
@@ -89,7 +89,7 @@ class _ExerciseInfo extends StatelessWidget {
               child: Wrap(
                 spacing: 6,
                 runSpacing: 4,
-                children: exercise.targetMuscles.map((muscle) {
+                children: exercise.primaryMuscles.map((muscle) {
                   return AppInfoChip.plain(text: muscle.name);
                 }).toList(),
               ),

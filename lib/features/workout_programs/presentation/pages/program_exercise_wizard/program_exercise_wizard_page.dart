@@ -1,5 +1,4 @@
 import 'package:coach_studio/core/di/injection_container.dart';
-import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_cubit.dart';
@@ -7,7 +6,8 @@ import 'package:coach_studio/features/workout_programs/presentation/cubit/progra
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_wizard_state.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_state.dart';
-import 'package:flutter/material.dart';
+import 'package:coach_studio/features/workout_programs/presentation/pages/program_exercise_wizard/widgets/wizard_stepper.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
@@ -83,16 +83,10 @@ class _WizardViewState extends State<_WizardView> {
           );
         }
 
-        return BlocConsumer<
+        return BlocBuilder<
           ProgramExerciseWizardCubit,
           ProgramExerciseWizardState
         >(
-          listenWhen: (previous, current) =>
-              previous.errorMessage != current.errorMessage &&
-              current.errorMessage != null,
-          listener: (context, state) {
-            sl<AppNotification>().error(state.errorMessage!);
-          },
           builder: (context, wizardState) {
             return PopScope(
               canPop: wizardState.step == WizardStep.day,
@@ -109,6 +103,8 @@ class _WizardViewState extends State<_WizardView> {
                   child: Column(
                     children: [
                       WizardAppBar(step: wizardState.step),
+                      WizardStepper(step: wizardState.step),
+                      const SizedBox(height: 8),
                       Expanded(
                         child: _buildCurrentStep(context, program, wizardState),
                       ),

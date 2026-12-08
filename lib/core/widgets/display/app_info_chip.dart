@@ -1,7 +1,7 @@
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Neutral informational pill (mint tint) with an optional leading icon.
 /// Single implementation behind both legacy `InfoChip` classes.
@@ -38,10 +38,10 @@ class AppInfoChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: compact
-          ? EdgeInsets.fromLTRB(6, 2, 6, 6)
+          ? EdgeInsets.fromLTRB(6, 3, 6, 5)
           : EdgeInsets.fromLTRB(10, 6, 8, 8),
       decoration: BoxDecoration(
-        color: backgroundColor ?? AppColors.secondary.withValues(alpha: 0.12),
+        color: backgroundColor ?? AppColors.accentSoft,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(

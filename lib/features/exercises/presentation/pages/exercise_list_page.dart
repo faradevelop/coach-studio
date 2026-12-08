@@ -15,7 +15,7 @@ import 'package:coach_studio/features/exercises/presentation/cubit/exercise_cubi
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_state.dart';
 import 'package:coach_studio/features/exercises/presentation/widgets/empty_exercises.dart';
 import 'package:coach_studio/features/exercises/presentation/widgets/exercise_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -46,6 +46,7 @@ class _ExerciseListPageState extends State<ExerciseListPage> {
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _searchController.dispose();
     super.dispose();
   }
@@ -71,7 +72,7 @@ class _ExerciseListPageState extends State<ExerciseListPage> {
                     onPressed: () {
                       context.pushNamed(AppRouteNames.createExercise);
                     },
-                    title: 'تمرین‌ها',
+                    title: 'حرکات',
                   ),
                 ),
                 const SizedBox(height: 28),
@@ -122,12 +123,15 @@ class _ExerciseListPageState extends State<ExerciseListPage> {
                               itemExtent:
                                   120, // ExerciseCard's content + its own 6+6 vertical margin
                               mainAxisSpacing: 4,
-                              padding: const EdgeInsets.fromLTRB(0, 12, 0, 90),
+                              padding: const EdgeInsets.fromLTRB(0, 12, 0, 100),
                               itemCount: exercises.length,
                               itemBuilder: (context, index) {
                                 final exercise = exercises[index];
                                 return ExerciseCard(
                                   exercise: exercise,
+                                  muscleGroups: context
+                                      .read<ExerciseCubit>()
+                                      .muscleGroups,
                                   showActions: isAdmin,
                                   onEdit: () {
                                     context.pushNamed(

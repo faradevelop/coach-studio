@@ -1,5 +1,5 @@
 import 'package:coach_studio/core/theme/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppTextStyles {
   AppTextStyles._();
@@ -90,6 +90,7 @@ class AppTextStyles {
     fontWeight: FontWeight.w400,
     color: AppColors.onPrimary,
     letterSpacing: 0.2,
-    height: 1.3,
+    height: 1.2,
+    leadingDistribution: TextLeadingDistribution.even,
   );
 }

@@ -14,7 +14,7 @@ import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_cubit.dart';
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -149,16 +149,28 @@ class _ExerciseDetailViewState extends State<_ExerciseDetailView> {
                             ),
                             const SizedBox(height: 16),
                             _Section(
-                              title: 'عضلات هدف',
+                              title: 'عضلات اصلی',
                               child: Wrap(
                                 spacing: 6,
                                 runSpacing: 6,
                                 children: [
-                                  for (final m in e.targetMuscles)
+                                  for (final m in e.primaryMuscles)
                                     AppInfoChip.plain(text: m.name),
                                 ],
                               ),
                             ),
+                            if (e.secondaryMuscles.isNotEmpty)
+                              _Section(
+                                title: 'عضلات کمکی',
+                                child: Wrap(
+                                  spacing: 6,
+                                  runSpacing: 6,
+                                  children: [
+                                    for (final m in e.secondaryMuscles)
+                                      AppInfoChip.plain(text: m.name),
+                                  ],
+                                ),
+                              ),
                             _TextSection('توضیح', e.description),
                             _TextSection('نحوه اجرا', e.instructions),
                             _TextSection('اشتباهات رایج', e.mistakes),

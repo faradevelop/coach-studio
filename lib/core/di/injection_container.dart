@@ -1,6 +1,7 @@
 import 'package:coach_studio/core/constants/api_config.dart';
 import 'package:coach_studio/core/logger/app_logger.dart';
 import 'package:coach_studio/core/logger/app_logger_impl.dart';
+import 'package:coach_studio/core/monitoring/crash_reporter.dart';
 import 'package:coach_studio/core/network/api_client.dart';
 import 'package:coach_studio/core/notifications/data/floating_snackbar_notification.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
@@ -9,6 +10,7 @@ import 'package:coach_studio/features/athlete/data/datasources/athlete_api_datas
 import 'package:coach_studio/features/athlete/data/repositories/athlete_api_repository_impl.dart';
 import 'package:coach_studio/features/athlete/domain/repositories/athlete_repository.dart';
 import 'package:coach_studio/features/athlete/presentation/cubit/athlete_cubit.dart';
+import 'package:coach_studio/features/athlete/presentation/cubit/athlete_detail_cubit.dart';
 import 'package:coach_studio/features/authentication/data/datasources/auth_api_datasource.dart';
 import 'package:coach_studio/features/authentication/data/repositories/auth_api_repository_impl.dart';
 import 'package:coach_studio/features/authentication/domain/repositories/auth_repository.dart';
@@ -21,8 +23,10 @@ import 'package:coach_studio/features/workout_programs/data/datasources/program_
 import 'package:coach_studio/features/workout_programs/data/datasources/workout_program_api_datasource.dart';
 import 'package:coach_studio/features/workout_programs/data/repositories/program_exercise_api_repository_impl.dart';
 import 'package:coach_studio/features/workout_programs/data/repositories/workout_program_api_repository_impl.dart';
+import 'package:coach_studio/features/workout_programs/data/services/workout_program_pdf_generator.dart';
 import 'package:coach_studio/features/workout_programs/domain/repositories/program_exercise_repository.dart';
 import 'package:coach_studio/features/workout_programs/domain/repositories/workout_program_repository.dart';
+import 'package:coach_studio/features/workout_programs/domain/services/workout_program_pdf_service.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:coach_studio/features/authentication/domain/enums/user_role.dart';
@@ -43,6 +47,7 @@ Future<void> initDependencies({
 
   // Logger must be registered first — used by other dependencies
   sl.registerLazySingleton<AppLogger>(() => AppLoggerImpl());
+  sl.registerLazySingleton<CrashReporter>(() => const NoopCrashReporter());
 
   sl.registerLazySingleton<TokenStorage>(
     () => TokenStorage(role: allowedRole.name),
@@ -111,6 +116,12 @@ Future<void> initDependencies({
     () => AthleteApiRepositoryImpl(datasource: sl(), logger: sl()),
   );
 
+  // Service
+
+  sl.registerLazySingleton<WorkoutProgramPdfService>(
+    () => WorkoutProgramPdfGenerator(),
+  );
+
   // Bloc / Cubit
   //
   sl.registerLazySingleton(
@@ -128,8 +139,6 @@ Future<void> initDependencies({
     () => WorkoutProgramCubit(repository: sl(), logger: sl()),
   );
 
-  sl.registerLazySingleton(() => AthleteCubit(repository: sl(), logger: sl()));
-
   // ProgramExerciseCubit remains a Factory: a new instance per Program Detail
   // flow, disposed on exit — no cross-tab persistence required.
   sl.registerFactory(
@@ -137,6 +146,17 @@ Future<void> initDependencies({
   );
 
   sl.registerLazySingleton(() => CoachCubit(repository: sl(), logger: sl()));
+
+  sl.registerLazySingleton(() => AthleteCubit(repository: sl(), logger: sl()));
+
+  sl.registerFactoryParam<AthleteDetailCubit, String, AthleteCubit>(
+    (athleteId, listCubit) => AthleteDetailCubit(
+      athleteId: athleteId,
+      repository: sl(),
+      listCubit: listCubit,
+      logger: sl(),
+    ),
+  );
 
   // Wire the network layer to the auth layer: any 401 response forces the
   // app back to the unauthenticated state (see ApiClient.onUnauthorized

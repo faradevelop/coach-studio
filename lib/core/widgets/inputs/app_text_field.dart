@@ -1,6 +1,6 @@
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 /// Shared text input. Borders, fill, label and focus colors come from
@@ -14,6 +14,9 @@ class AppTextField extends StatefulWidget {
   final bool obscureText;
   final Widget? prefixIcn;
   final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final ValueChanged<String>? onFieldSubmitted;
+  final Iterable<String>? autofillHints;
 
   const AppTextField({
     super.key,
@@ -25,6 +28,9 @@ class AppTextField extends StatefulWidget {
     this.obscureText = false,
     this.prefixIcn,
     this.keyboardType,
+    this.textInputAction,
+    this.onFieldSubmitted,
+    this.autofillHints,
   });
 
   @override
@@ -60,6 +66,9 @@ class _AppTextFieldState extends State<AppTextField> {
         TextFormField(
           controller: widget.controller,
           keyboardType: widget.keyboardType,
+          textInputAction: widget.textInputAction,
+          onFieldSubmitted: widget.onFieldSubmitted,
+          autofillHints: widget.autofillHints,
           maxLines: _isObscured ? 1 : widget.maxLines,
           obscureText: _isObscured,
           style: AppTextStyles.body,

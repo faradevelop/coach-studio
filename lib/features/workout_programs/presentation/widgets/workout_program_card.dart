@@ -6,7 +6,7 @@ import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
 import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class WorkoutProgramCard extends StatelessWidget {
@@ -39,14 +39,7 @@ class WorkoutProgramCard extends StatelessWidget {
                 width: double.infinity,
                 margin: EdgeInsets.all(3),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerRight,
-                    end: Alignment.centerLeft,
-                    colors: [
-                      AppColors.accent.withValues(alpha: 0.14),
-                      AppColors.accentDark.withValues(alpha: 0.2),
-                    ],
-                  ),
+                  color: AppColors.surfaceVariant.withValues(alpha: 0.7),
                   borderRadius: BorderRadius.circular(AppRadius.xl - 3),
                 ),
                 clipBehavior: Clip.antiAlias,
@@ -72,7 +65,9 @@ class WorkoutProgramCard extends StatelessWidget {
                   child: AppInfoChip(
                     compact: true,
                     text: 'پیش‌نویس',
-                    backgroundColor: AppColors.glassFill,
+                    backgroundColor: AppColors.primaryLight.withValues(
+                      alpha: 0.2,
+                    ),
                     textColor: AppColors.primary,
                   ),
                 ),
@@ -123,7 +118,7 @@ class WorkoutProgramCard extends StatelessWidget {
 
           // Stats row
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Row(
               children: [
                 Expanded(
@@ -131,7 +126,7 @@ class WorkoutProgramCard extends StatelessWidget {
                     icon: HugeIcon(
                       icon: HugeIcons.strokeRoundedTarget02,
                       size: 15,
-                      color: AppColors.secondary,
+                      color: AppColors.accentDark,
                       strokeWidth: 2,
                     ),
                     text: program.goal.label,
@@ -143,7 +138,7 @@ class WorkoutProgramCard extends StatelessWidget {
                     icon: HugeIcon(
                       icon: HugeIcons.strokeRoundedLowSignal,
                       size: 15,
-                      color: AppColors.secondary,
+                      color: AppColors.accentDark,
                       strokeWidth: 2,
                     ),
                     text: program.level.label,

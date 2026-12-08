@@ -8,12 +8,7 @@ class AthleteApiDatasource {
   final ApiClient client;
   final AppLogger _logger;
 
-  AthleteApiDatasource({required this.client, AppLogger? logger})
-    : _logger = logger ?? _createDefaultLogger();
-
-  static AppLogger _createDefaultLogger() {
-    throw StateError('AppLogger must be provided to AthleteApiDatasource');
-  }
+  AthleteApiDatasource({required this.client, required this._logger});
 
   /// GET /athletes — Backend max length for `search` is 100.
   Future<List<AthleteModel>> getAthletes({
@@ -41,7 +36,7 @@ class AthleteApiDatasource {
         )
         .join('&');
 
-    _logger.debug('AthleteDataSource: fetching athletes ($qs)');
+    _logger.debug('AthleteDataSource: fetching athletes');
     final data = await client.get('/athletes?$qs') as List<dynamic>;
     return data
         .map((j) => AthleteModel.fromJson(j as Map<String, dynamic>))
