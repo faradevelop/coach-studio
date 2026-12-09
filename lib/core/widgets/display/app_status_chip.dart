@@ -33,7 +33,7 @@ class AppStatusChip extends StatelessWidget {
 
   Color get _foreground => switch (type) {
     AppStatusType.success => AppColors.successDark,
-    AppStatusType.info => AppColors.primaryDark,
+    AppStatusType.info => AppColors.infoDark,
     AppStatusType.warning => AppColors.warningDark,
     AppStatusType.error => AppColors.errorDark,
   };
@@ -41,7 +41,7 @@ class AppStatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(
         color: _background,
         borderRadius: BorderRadius.circular(20),

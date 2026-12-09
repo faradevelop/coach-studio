@@ -50,7 +50,7 @@ class _CreateAthleteSheetState extends State<CreateAthleteSheet> {
   String? _validatePhone(String? v) {
     final value = AppNumberFormatter.toEnglish(v).trim();
     if (value.isEmpty) return 'الزامی';
-    if (value.length > 11 || !RegExp(r'^[0-9+\-\s()]+$').hasMatch(value)) {
+    if (value.length == 11 || !RegExp(r'^[0-9+\-\s()]+$').hasMatch(value)) {
       return 'شماره موبایل معتبر نیست';
     }
     return null;
