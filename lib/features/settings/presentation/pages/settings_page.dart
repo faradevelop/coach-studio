@@ -2,6 +2,8 @@ import 'package:coach_studio/core/localization/extensions/number_extensions.dart
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_spacing.dart';
+import 'package:coach_studio/core/widgets/buttons/app_circle_icon_button.dart';
+import 'package:coach_studio/core/widgets/display/app_header.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:coach_studio/features/authentication/domain/entities/auth_user.dart';
 import 'package:coach_studio/features/authentication/presentation/cubit/auth_cubit.dart';
@@ -9,7 +11,6 @@ import 'package:coach_studio/features/authentication/presentation/cubit/auth_sta
 import 'package:coach_studio/features/settings/presentation/widgets/change_password_sheet.dart';
 import 'package:coach_studio/features/settings/presentation/widgets/logout_confirmation_sheet.dart';
 import 'package:coach_studio/features/settings/presentation/widgets/settings_action_tile.dart';
-import 'package:coach_studio/features/settings/presentation/widgets/settings_header.dart';
 import 'package:coach_studio/features/settings/presentation/widgets/settings_info_card.dart';
 import 'package:coach_studio/features/settings/presentation/widgets/settings_info_row.dart';
 import 'package:coach_studio/features/settings/presentation/widgets/settings_profile_card.dart';
@@ -26,9 +27,6 @@ import 'package:material_ui/material_ui.dart';
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
-  static const double _horizontalPadding = 20;
-  static const double _bottomNavClearance = 112;
-
   Future<void> _confirmLogout(BuildContext context, AuthUser user) async {
     final cubit = context.read<AuthCubit>();
     final confirmed = await LogoutConfirmationSheet.show(
@@ -44,18 +42,29 @@ class SettingsPage extends StatelessWidget {
       bottom: false,
       child: Column(
         children: [
-          const MaxWidthBox(
+          MaxWidthBox(
             maxWidth: AppContentWidth.form,
-            child: SettingsHeader(),
+            child: AppHeader(
+              title: 'تنظیمات',
+              subTitle: 'مدیریت حساب و تنظیمات امنیتی',
+              action: AppCircleIconButton(
+                label: 'تغییر حالت نمایش',
+                child: Icon(
+                  Icons.dark_mode_outlined,
+                  size: 18,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+            ),
           ),
           Expanded(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(
-                _horizontalPadding,
-                6,
-                _horizontalPadding,
-                _bottomNavClearance,
+                AppSpacing.horizontalPadding,
+                AppSpacing.verticalPadding,
+                AppSpacing.horizontalPadding,
+                AppSpacing.bottomNavClearance,
               ),
               child: MaxWidthBox(
                 maxWidth: AppContentWidth.form,
