@@ -282,6 +282,7 @@ class _Footer extends StatelessWidget {
 
 class _EditButton extends StatelessWidget {
   final VoidCallback onTap;
+
   const _EditButton({required this.onTap});
 
   @override
@@ -290,26 +291,27 @@ class _EditButton extends StatelessWidget {
       onTap: onTap,
       semanticLabel: 'ویرایش',
       child: Container(
-        padding: const EdgeInsets.fromLTRB(15, 7, 12, 7),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         decoration: BoxDecoration(
           color: AppColors.primarySoft,
           borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             HugeIcon(
-              icon: HugeIcons.strokeRoundedEditUser02,
-              size: 18,
+              icon: HugeIcons.strokeRoundedEdit02,
+              size: 16,
               color: AppColors.primary,
               strokeWidth: 2,
             ),
-            SizedBox(width: 6),
+            const SizedBox(width: 6),
             Text(
               'ویرایش',
               style: AppTextStyles.body.copyWith(
-                color: AppColors.primary,
                 fontSize: 12.5,
                 fontWeight: FontWeight.w700,
+                color: AppColors.primary,
               ),
             ),
           ],

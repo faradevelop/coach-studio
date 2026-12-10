@@ -5,7 +5,7 @@ import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_spacing.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/display/app_glass_surface.dart';
-import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
+import 'package:coach_studio/core/widgets/display/app_status_chip.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
 import 'package:coach_studio/core/widgets/feedback/app_error_state.dart';
 import 'package:coach_studio/features/dashboard/presentation/widgets/dashboard_section_header.dart';
@@ -206,11 +206,11 @@ class _ProgramTile extends StatelessWidget {
                           ),
                         ),
                         SizedBox(width: AppSpacing.sm),
-                        AppInfoChip.plain(
-                          backgroundColor: AppColors.primarySoft,
-                          text: program.isTemplate
-                              ? 'پیش نویس'
-                              : program.athleteName ?? 'اختصاصی',
+                        AppStatusChip(
+                          label: program.isTemplate ? 'پیش نویس' : 'اختصاصی',
+                          type: program.isTemplate
+                              ? AppStatusType.warning
+                              : AppStatusType.info,
                         ),
                       ],
                     ),
@@ -231,7 +231,7 @@ class _ProgramTile extends StatelessWidget {
                           style: AppTextStyles.bodySmall.copyWith(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w500,
-                            color: AppColors.accentDark,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                         SizedBox(width: 14),
@@ -249,7 +249,7 @@ class _ProgramTile extends StatelessWidget {
                           style: AppTextStyles.bodySmall.copyWith(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w500,
-                            color: AppColors.accentDark,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ],
@@ -257,13 +257,15 @@ class _ProgramTile extends StatelessWidget {
                     const SizedBox(height: 11),
                     Row(
                       children: List<Widget>.generate(
-                        programLevelCount,
+                        3,
                         (index) => Container(
                           width: 18,
-                          height: 6,
+                          height: 3,
                           margin: EdgeInsets.only(left: 2),
                           decoration: BoxDecoration(
-                            color: AppColors.primary,
+                            color: index < programLevelCount
+                                ? AppColors.primary
+                                : AppColors.outline,
                             borderRadius: BorderRadius.circular(AppRadius.full),
                           ),
                         ),
