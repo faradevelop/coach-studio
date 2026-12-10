@@ -25,7 +25,7 @@ class AthleteCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: AppSurface(
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.all(20),
         radius: AppRadius.xxl,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -138,7 +138,7 @@ class _Avatar extends StatelessWidget {
                   stops: const [0.5, 1.5],
                 ),
                 borderRadius: BorderRadius.circular(AppRadius.lg),
-                border: Border.all(color: AppColors.primaryLight, width: 0.5),
+                border: Border.all(color: AppColors.primaryLight, width: 0.8),
               ),
               child: Text(
                 _initials(athlete),

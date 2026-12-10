@@ -141,7 +141,7 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surface,
-        hoverColor: AppColors.secondary.withValues(alpha: 0.05),
+        hoverColor: AppColors.surfaceVariant,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 16,

@@ -19,7 +19,7 @@ class CustomSearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 44,
+      height: 46,
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -33,10 +33,13 @@ class CustomSearchBar extends StatelessWidget {
         decoration: InputDecoration(
           hintText: hint,
           hintStyle: AppTextStyles.bodySmall,
-          suffixIcon: const Icon(
-            Icons.search_rounded,
-            color: AppColors.primary,
-            size: 24,
+          suffixIcon: Padding(
+            padding: const EdgeInsets.only(left: 12),
+            child: const Icon(
+              Icons.search_rounded,
+              color: AppColors.primary,
+              size: 24,
+            ),
           ),
           // The bar draws its own pill surface, so the shared input
           // theme's fill/borders are switched off here.
@@ -44,7 +47,7 @@ class CustomSearchBar extends StatelessWidget {
           border: InputBorder.none,
           enabledBorder: InputBorder.none,
           focusedBorder: InputBorder.none,
-          contentPadding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+          contentPadding: const EdgeInsetsGeometry.fromLTRB(2, 11, 18, 0),
         ),
         onChanged: onChanged,
       ),

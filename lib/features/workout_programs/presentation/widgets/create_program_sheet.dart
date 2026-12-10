@@ -2,7 +2,7 @@ import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
-import 'package:coach_studio/core/widgets/buttons/app_gradient_button.dart';
+import 'package:coach_studio/core/widgets/buttons/app_button.dart';
 import 'package:coach_studio/core/widgets/inputs/app_choice_chip_row.dart';
 import 'package:coach_studio/core/widgets/inputs/app_dropdown.dart';
 import 'package:coach_studio/core/widgets/inputs/app_text_field.dart';
@@ -166,8 +166,10 @@ class _CreateProgramSheetState extends State<CreateProgramSheet> {
                 maxLines: 3,
               ),
               const SizedBox(height: 24),
-              AppGradientButton(
+              AppButton(
                 text: 'ایجاد برنامه تمرینی',
+                variant: AppButtonVariant.dark,
+                textStyle: AppButton.sheetLabel,
                 isLoading: _isSubmitting,
                 onPressed: _submit,
               ),

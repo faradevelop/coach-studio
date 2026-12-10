@@ -2,7 +2,7 @@ import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/localization/formatters/app_number_formatter.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
-import 'package:coach_studio/core/widgets/buttons/app_gradient_button.dart';
+import 'package:coach_studio/core/widgets/buttons/app_button.dart';
 import 'package:coach_studio/core/widgets/inputs/app_text_field.dart';
 import 'package:coach_studio/core/widgets/sheets/app_form_bottom_sheet.dart';
 import 'package:coach_studio/features/athlete/domain/entities/athlete.dart';
@@ -145,8 +145,10 @@ class _CreateAthleteSheetState extends State<CreateAthleteSheet> {
                 validator: _validatePhone,
               ),
               const SizedBox(height: 24),
-              AppGradientButton(
+              AppButton(
                 text: 'ثبت و افزودن به لیست ورزشکاران',
+                variant: AppButtonVariant.dark,
+                textStyle: AppButton.sheetLabel,
                 isLoading: _isSubmitting,
                 onPressed: _submit,
               ),

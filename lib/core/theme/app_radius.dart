@@ -6,7 +6,7 @@ class AppRadius {
   static const md = 12.0;
 
   /// Inputs, dropdowns, pickers (was hard-coded as 14 everywhere).
-  static const field = 14.0;
+  static const field = 16.0;
   static const button = 16.0;
   static const lg = 20.0;
   static const xl = 24.0;

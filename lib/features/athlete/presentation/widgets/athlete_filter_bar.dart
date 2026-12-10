@@ -100,7 +100,7 @@ class AthleteFilterBar extends StatelessWidget {
               icon: HugeIcons.strokeRoundedSlidersHorizontal,
               size: 16,
               color: filter.status != AthleteStatus.all
-                  ? AppColors.primary
+                  ? AppColors.accentDark
                   : AppColors.textSecondary,
               strokeWidth: 2,
             ),
@@ -120,7 +120,7 @@ class AthleteFilterBar extends StatelessWidget {
               icon: HugeIcons.strokeRoundedTask01,
               size: 16,
               color: filter.hasProgram != null
-                  ? AppColors.primary
+                  ? AppColors.accentDark
                   : AppColors.textSecondary,
               strokeWidth: 2,
             ),
@@ -137,7 +137,7 @@ class AthleteFilterBar extends StatelessWidget {
               icon: HugeIcons.strokeRoundedArrowUpDown,
               size: 16,
               color: filter.order != AthleteOrder.nameAsc
-                  ? AppColors.primary
+                  ? AppColors.accentDark
                   : AppColors.textSecondary,
               strokeWidth: 2,
             ),

@@ -42,10 +42,10 @@ class AppFilterChip extends StatelessWidget {
           start: active ? 12 : 14,
         ),
         decoration: BoxDecoration(
-          color: active ? AppColors.primarySoft : AppColors.surface,
+          color: active ? AppColors.surface : AppColors.surface,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: active ? AppColors.primary : AppColors.outline,
+            color: active ? AppColors.accent : AppColors.outline,
             width: 0.7,
           ),
         ),
@@ -59,7 +59,7 @@ class AppFilterChip extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w500,
-                color: active ? AppColors.primary : AppColors.textPrimary,
+                color: active ? AppColors.accentDark : AppColors.textPrimary,
                 leadingDistribution: TextLeadingDistribution.even,
               ),
             ),
@@ -81,7 +81,7 @@ class AppFilterChip extends StatelessWidget {
                   height: 18,
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(
-                    color: AppColors.primary,
+                    color: AppColors.accentDark,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(

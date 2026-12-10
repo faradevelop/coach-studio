@@ -97,10 +97,13 @@ class _OptionRow extends StatelessWidget {
         height: 52,
         padding: const EdgeInsets.symmetric(horizontal: 18),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primarySoft : AppColors.surfaceVariant,
-          borderRadius: BorderRadius.circular(AppRadius.lg - 4),
+          color: isSelected
+              ? AppColors.accentSoft.withValues(alpha: 0.5)
+              : AppColors.surfaceVariant,
+          borderRadius: BorderRadius.circular(AppRadius.lg - 2),
           border: Border.all(
-            color: isSelected ? AppColors.primary : Colors.transparent,
+            color: isSelected ? AppColors.accent : Colors.transparent,
+            width: 1.6,
           ),
         ),
         child: Row(
@@ -111,17 +114,19 @@ class _OptionRow extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.body.copyWith(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: isSelected ? AppColors.primary : AppColors.textPrimary,
+                  fontSize: 14.5,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  color: isSelected
+                      ? AppColors.secondaryDark
+                      : AppColors.textPrimary,
                 ),
               ),
             ),
             if (isSelected)
               const Icon(
-                Icons.check_circle_outline_rounded,
-                size: 22,
-                color: AppColors.primary,
+                Icons.check_rounded,
+                size: 20,
+                color: AppColors.secondary,
               ),
           ],
         ),

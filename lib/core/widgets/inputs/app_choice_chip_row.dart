@@ -87,15 +87,15 @@ class _Chip extends StatelessWidget {
         height: height,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.surfaceVariant,
+          color: isSelected ? AppColors.accent : AppColors.surfaceVariant,
           borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Text(
           label,
           style: AppTextStyles.body.copyWith(
-            fontSize: 14,
-            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-            color: isSelected ? AppColors.onPrimary : AppColors.textPrimary,
+            fontSize: 15,
+            fontWeight: FontWeight.w500,
+            color: isSelected ? AppColors.onSecondary : AppColors.textPrimary,
             decoration: TextDecoration.none,
           ),
         ),
