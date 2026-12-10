@@ -23,7 +23,7 @@ class CustomSearchBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppRadius.pill),
-        border: Border.all(color: AppColors.outline, width: 0.25),
+        border: Border.all(color: AppColors.outline, width: 1),
         boxShadow: AppShadows.card,
       ),
       child: TextField(

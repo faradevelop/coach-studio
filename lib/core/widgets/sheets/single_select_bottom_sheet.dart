@@ -98,7 +98,7 @@ class _OptionRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 18),
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.accentSoft.withValues(alpha: 0.5)
+              ? AppColors.secondarySoft
               : AppColors.surfaceVariant,
           borderRadius: BorderRadius.circular(AppRadius.lg - 2),
           border: Border.all(
