@@ -133,23 +133,30 @@ class _StatusRow extends StatelessWidget {
     return Row(
       children: [
         AppStatusChip(
-          label: program.isTemplate ? 'پیش‌نویس' : 'اختصاصی',
+          label: program.isTemplate
+              ? 'پیش‌نویس'
+              : ((athleteName != null && athleteName.trim().isNotEmpty)
+                    ? athleteName
+                    : 'اختصاصی'),
           type: program.isTemplate ? AppStatusType.warning : AppStatusType.info,
+          icon: !(program.isTemplate)
+              ? Icon(Icons.person_rounded, size: 11, color: AppColors.accent)
+              : null,
         ),
-        if (athleteName != null && athleteName.trim().isNotEmpty) ...[
-          const SizedBox(width: 6),
-          Flexible(
-            child: AppStatusChip(
-              label: athleteName.trim(),
-              type: AppStatusType.info,
-              icon: Icon(
-                Icons.person_rounded,
-                size: 11,
-                color: AppColors.accent,
-              ),
-            ),
-          ),
-        ],
+        // if (athleteName != null && athleteName.trim().isNotEmpty) ...[
+        //   const SizedBox(width: 6),
+        //   Flexible(
+        //     child: AppStatusChip(
+        //       label: athleteName.trim(),
+        //       type: AppStatusType.info,
+        //       icon: Icon(
+        //         Icons.person_rounded,
+        //         size: 11,
+        //         color: AppColors.accent,
+        //       ),
+        //     ),
+        //   ),
+        // ],
       ],
     );
   }

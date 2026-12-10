@@ -4,9 +4,9 @@ import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_spacing.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
-import 'package:coach_studio/core/widgets/display/app_glass_surface.dart';
 import 'package:coach_studio/core/widgets/display/app_status_chip.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
+import 'package:coach_studio/core/widgets/display/empty_state.dart';
 import 'package:coach_studio/core/widgets/feedback/app_error_state.dart';
 import 'package:coach_studio/features/dashboard/presentation/widgets/dashboard_section_header.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
@@ -55,7 +55,17 @@ class DashboardProgramsOverview extends StatelessWidget {
                 ),
                 SizedBox(height: AppSpacing.xs),
                 programs.isEmpty
-                    ? const _OverviewEmpty()
+                    ? const EmptyState(
+                        isTransparent: false,
+                        icon: HugeIcon(
+                          icon: HugeIcons.strokeRoundedClipboard,
+                          size: 36,
+                          color: AppColors.primary,
+                        ),
+                        message: 'برنامه‌ای وجود ندارد!',
+                        caption:
+                            'با کلیک روی «ساخت برنامه» اولین برنامه را بسازید',
+                      )
                     : _OverviewContent(
                         programs: programs,
                         previewCount: _previewCount,
@@ -81,34 +91,6 @@ class _OverviewLoading extends StatelessWidget {
           color: AppColors.primary,
           size: 40,
         ),
-      ),
-    );
-  }
-}
-
-class _OverviewEmpty extends StatelessWidget {
-  const _OverviewEmpty();
-
-  @override
-  Widget build(BuildContext context) {
-    return AppGlassSurface(
-      padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 16),
-      child: Column(
-        children: [
-          HugeIcon(
-            icon: HugeIcons.strokeRoundedClipboard,
-            size: 36,
-            color: AppColors.primary,
-          ),
-          const SizedBox(height: 12),
-          Text('برنامه‌ای وجود ندارد!', style: AppTextStyles.titleMedium),
-          const SizedBox(height: 6),
-          Text(
-            'با کلیک روی «ساخت برنامه» اولین برنامه را بسازید',
-            textAlign: TextAlign.center,
-            style: AppTextStyles.subtitle,
-          ),
-        ],
       ),
     );
   }

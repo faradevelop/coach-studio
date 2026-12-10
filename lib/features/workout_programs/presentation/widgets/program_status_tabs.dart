@@ -79,7 +79,7 @@ class _Tab extends StatelessWidget {
         height: double.infinity,
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOutCubic,
-        //padding: const EdgeInsets.only(right: 4),
+        padding: const EdgeInsets.only(right: 4),
         decoration: BoxDecoration(
           color: isSelected ? AppColors.secondary : Colors.transparent,
           borderRadius: BorderRadius.circular(AppRadius.lg - 2),
@@ -93,6 +93,7 @@ class _Tab extends StatelessWidget {
               Text(
                 label,
                 maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.caption.copyWith(
                   fontSize: 11,
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,

@@ -67,17 +67,19 @@ class AppStatusChip extends StatelessWidget {
                 ),
 
           const SizedBox(width: 5),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.caption.copyWith(
-              fontSize: 10.5,
-              fontWeight: FontWeight.w700,
-              color: (type == AppStatusType.info && icon != null)
-                  ? AppColors.onSecondary
-                  : _foreground,
-              height: 1.4,
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.caption.copyWith(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w700,
+                color: (type == AppStatusType.info && icon != null)
+                    ? AppColors.onSecondary
+                    : _foreground,
+                height: 1.4,
+              ),
             ),
           ),
         ],

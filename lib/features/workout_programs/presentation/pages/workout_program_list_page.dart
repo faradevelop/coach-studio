@@ -6,8 +6,8 @@ import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
 import 'package:coach_studio/core/theme/app_spacing.dart';
-import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/display/app_header.dart';
+import 'package:coach_studio/core/widgets/display/empty_state.dart';
 import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/core/widgets/feedback/app_error_state.dart';
 import 'package:coach_studio/core/widgets/inputs/custom_search_bar.dart';
@@ -174,14 +174,33 @@ class _WorkoutProgramListViewState extends State<_WorkoutProgramListView> {
       ),
 
       WorkoutProgramLoaded(:final programs, :final visiblePrograms) =>
-        programs.isEmpty
-            ? const _EmptyProgramsState()
-            : visiblePrograms.isEmpty
-            ? Center(
-                child: Text(
-                  'برنامه‌ای یافت نشد!',
-                  style: AppTextStyles.subtitle.copyWith(fontSize: 15),
-                ),
+        (programs.isEmpty || visiblePrograms.isEmpty)
+            ? CustomScrollView(
+                physics: ClampingScrollPhysics(),
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 12,
+                      ),
+                      child: EmptyState(
+                        isTransparent: programs.isNotEmpty,
+                        icon: HugeIcon(
+                          icon: HugeIcons.strokeRoundedNote,
+                          size: 38,
+                          color: AppColors.primary,
+                        ),
+                        message: programs.isEmpty
+                            ? 'برنامه‌ای وجود ندارد!'
+                            : 'برنامه‌ای یافت نشد!',
+                        caption: programs.isEmpty
+                            ? 'با کلیک روی + اولین برنامه را بسازید'
+                            : '',
+                      ),
+                    ),
+                  ),
+                ],
               )
             : _buildGrid(visiblePrograms),
 
@@ -245,46 +264,6 @@ class _CreateProgramButton extends StatelessWidget {
           size: 24,
           color: AppColors.onPrimary,
           strokeWidth: 2.6,
-        ),
-      ),
-    );
-  }
-}
-
-class _EmptyProgramsState extends StatelessWidget {
-  const _EmptyProgramsState();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.xxl),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 88,
-              height: 88,
-              alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                color: AppColors.primarySoft,
-                shape: BoxShape.circle,
-              ),
-              child: HugeIcon(
-                icon: HugeIcons.strokeRoundedClipboard,
-                size: 40,
-                color: AppColors.primary,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            Text('برنامه‌ای وجود ندارد!', style: AppTextStyles.titleMedium),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              'با کلیک روی  +  اولین برنامه را ایجاد کنید',
-              style: AppTextStyles.subtitle,
-              textAlign: TextAlign.center,
-            ),
-          ],
         ),
       ),
     );

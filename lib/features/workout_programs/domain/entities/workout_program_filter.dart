@@ -10,7 +10,7 @@ enum ProgramStatusFilter {
   String get label => switch (this) {
     ProgramStatusFilter.all => 'همه',
     ProgramStatusFilter.template => 'پیش‌نویس',
-    ProgramStatusFilter.assigned => 'اختصاص‌یافته',
+    ProgramStatusFilter.assigned => 'اختصاصی',
   };
 }
 
