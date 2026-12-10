@@ -1,150 +1,71 @@
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
-import 'package:coach_studio/core/theme/app_spacing.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
+import 'package:coach_studio/core/widgets/display/app_status_chip.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
-import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
+import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:coach_studio/features/workout_programs/presentation/widgets/program_emblem.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:material_ui/material_ui.dart';
 
+/// Program card of the programs list.
+///
+/// The card itself is NOT tappable by design: the only actions are the
+/// "more" menu button ([onMenuTap]) and the "ویرایش" button ([onEditTap]).
 class WorkoutProgramCard extends StatelessWidget {
+  /// Fixed height the list grid should reserve for one card.
+  static const double extent = 216;
+
+  static const int _weekDays = 7;
+
   final WorkoutProgram program;
-  final VoidCallback onDelete;
-  final VoidCallback onCopy;
-  final VoidCallback onTap;
+  final VoidCallback onMenuTap;
+  final VoidCallback onEditTap;
 
   const WorkoutProgramCard({
     super.key,
     required this.program,
-    required this.onDelete,
-    required this.onTap,
-    required this.onCopy,
+    required this.onMenuTap,
+    required this.onEditTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return AppSurface(
       padding: EdgeInsets.zero,
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      radius: AppRadius.xxl,
+      child: Stack(
+        fit: StackFit.expand,
         children: [
-          // Image header
-          Stack(
-            children: [
-              Container(
-                height: 85,
-                width: double.infinity,
-                margin: EdgeInsets.all(3),
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceVariant.withValues(alpha: 0.7),
-                  borderRadius: BorderRadius.circular(AppRadius.xl - 3),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Image.asset(
-                    'assets/images/athlete_woman.png',
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, _, _) => Center(
-                      child: Icon(
-                        Icons.fitness_center_rounded,
-                        size: 36,
-                        color: AppColors.primaryLight,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              if (program.isTemplate)
-                Positioned(
-                  top: 9,
-                  left: 9,
-                  child: AppInfoChip(
-                    compact: true,
-                    text: 'پیش‌نویس',
-                    backgroundColor: AppColors.primaryLight.withValues(
-                      alpha: 0.2,
-                    ),
-                    textColor: AppColors.primary,
-                  ),
-                ),
-            ],
-          ),
-
-          const SizedBox(height: AppSpacing.md - 2),
-
-          // Title + menu
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
+            padding: const EdgeInsetsDirectional.fromSTEB(22, 16, 16, 16),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: Text(
-                    program.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.titleMedium.copyWith(
-                      fontSize: 15,
-                      height: 1.25,
-                    ),
-                  ),
-                ),
-                CustomPopupMenu(
-                  program: program,
-                  onDelete: onDelete,
-                  onCopy: onCopy,
-                ),
+                _Header(program: program, onMenuTap: onMenuTap),
+                _WeeklyRhythm(daysPerWeek: program.daysPerWeek),
+                _Footer(program: program, onEditTap: onEditTap),
               ],
             ),
           ),
-
-          // Days per week
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
-            child: Text(
-              '${program.daysPerWeek.persianNumber} روز در هفته',
-              style: AppTextStyles.bodySmall.copyWith(
-                fontSize: 11,
-                color: AppColors.textPrimary.withValues(alpha: 0.65),
+          // Slim status strip on the start edge (orange = draft).
+          PositionedDirectional(
+            start: 0,
+            top: 22,
+            bottom: 22,
+            width: 4,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: program.isTemplate
+                    ? AppColors.primary
+                    : AppColors.accentDark,
+                borderRadius: const BorderRadiusDirectional.horizontal(
+                  end: Radius.circular(AppRadius.full),
+                ),
               ),
-            ),
-          ),
-          const Divider(thickness: 0.7, indent: 10, endIndent: 8),
-
-          // Stats row
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: AppInfoChip(
-                    icon: HugeIcon(
-                      icon: HugeIcons.strokeRoundedTarget02,
-                      size: 15,
-                      color: AppColors.accentDark,
-                      strokeWidth: 2,
-                    ),
-                    text: program.goal.label,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: AppInfoChip(
-                    icon: HugeIcon(
-                      icon: HugeIcons.strokeRoundedLowSignal,
-                      size: 15,
-                      color: AppColors.accentDark,
-                      strokeWidth: 2,
-                    ),
-                    text: program.level.label,
-                  ),
-                ),
-              ],
             ),
           ),
         ],
@@ -153,82 +74,315 @@ class WorkoutProgramCard extends StatelessWidget {
   }
 }
 
-class CustomPopupMenu extends StatelessWidget {
-  final WorkoutProgram program;
-  final VoidCallback onDelete;
-  final VoidCallback onCopy;
+// ─────────────────────────────────────────────────────────────────────────
+// Header: emblem · status + title · menu
+// ─────────────────────────────────────────────────────────────────────────
 
-  const CustomPopupMenu({
-    super.key,
-    required this.program,
-    required this.onDelete,
-    required this.onCopy,
-  });
+class _Header extends StatelessWidget {
+  final WorkoutProgram program;
+  final VoidCallback onMenuTap;
+
+  const _Header({required this.program, required this.onMenuTap});
 
   @override
   Widget build(BuildContext context) {
-    // Color / shape / elevation come from AppTheme.popupMenuTheme.
-    return PopupMenuButton<String>(
-      padding: EdgeInsets.zero,
-      iconSize: 18,
-      position: PopupMenuPosition.under,
-      menuPadding: EdgeInsets.zero,
-      onSelected: (value) async {
-        switch (value) {
-          case 'copy':
-            onCopy();
-            break;
-          case 'delete':
-            onDelete();
-        }
-      },
-      itemBuilder: (_) => [
-        PopupMenuItem(
-          value: 'copy',
-          child: Row(
-            children: [
-              Padding(
-                padding: EdgeInsets.all(5),
-                child: HugeIcon(icon: HugeIcons.strokeRoundedCopy01, size: 16),
-              ),
-              SizedBox(width: 2),
-              Text('کپی'),
-            ],
-          ),
-        ),
-        if (program.athleteId == null) ...[
-          PopupMenuDivider(height: 0.8, indent: 10, endIndent: 10),
-          PopupMenuItem(
-            value: 'delete',
-            child: Row(
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const ProgramEmblem(),
+        const SizedBox(width: 12),
+        Expanded(
+          child: SizedBox(
+            height: 56,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: EdgeInsets.all(5),
-                  child: HugeIcon(
-                    icon: HugeIcons.strokeRoundedDelete02,
-                    size: 16,
-                    color: AppColors.error,
+                Text(
+                  program.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.titleMedium.copyWith(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    height: 1.25,
                   ),
                 ),
-                SizedBox(width: 2),
-                Text('حذف', style: TextStyle(color: AppColors.error)),
+                const SizedBox(height: 4),
+                _StatusRow(program: program),
               ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        _MenuButton(onTap: onMenuTap),
+      ],
+    );
+  }
+}
+
+class _StatusRow extends StatelessWidget {
+  final WorkoutProgram program;
+
+  const _StatusRow({required this.program});
+
+  @override
+  Widget build(BuildContext context) {
+    final athleteName = program.athleteName;
+
+    return Row(
+      children: [
+        AppStatusChip(
+          label: program.isTemplate ? 'پیش‌نویس' : 'اختصاصی',
+          type: program.isTemplate ? AppStatusType.warning : AppStatusType.info,
+        ),
+        if (athleteName != null && athleteName.trim().isNotEmpty) ...[
+          const SizedBox(width: 6),
+          Flexible(
+            child: AppStatusChip(
+              label: athleteName.trim(),
+              type: AppStatusType.info,
+              icon: Icon(
+                Icons.person_rounded,
+                size: 11,
+                color: AppColors.accent,
+              ),
             ),
           ),
         ],
       ],
+    );
+  }
+}
+
+class _MenuButton extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _MenuButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return PressableScale(
+      onTap: onTap,
+      semanticLabel: 'گزینه‌های برنامه',
       child: Container(
-        width: 24,
-        height: 24,
-        padding: EdgeInsets.all(2),
-        decoration: BoxDecoration(
-          color: AppColors.outline,
-          borderRadius: BorderRadius.circular(10),
+        width: 36,
+        height: 36,
+        alignment: Alignment.center,
+        decoration: const BoxDecoration(
+          color: AppColors.surfaceVariant,
+          shape: BoxShape.circle,
         ),
         child: HugeIcon(
           icon: HugeIcons.strokeRoundedMoreHorizontal,
-          size: 10,
+          size: 20,
           color: AppColors.primary,
+          strokeWidth: 2,
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Weekly rhythm: "N روز در هفته" + 7-slot bar
+// ─────────────────────────────────────────────────────────────────────────
+
+class _WeeklyRhythm extends StatelessWidget {
+  final int daysPerWeek;
+
+  const _WeeklyRhythm({required this.daysPerWeek});
+
+  @override
+  Widget build(BuildContext context) {
+    final activeDays = daysPerWeek.clamp(0, WorkoutProgramCard._weekDays);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            HugeIcon(
+              icon: HugeIcons.strokeRoundedCalendar03,
+              size: 15,
+              color: AppColors.primary,
+              strokeWidth: 2,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              '${daysPerWeek.persianNumber} روز در هفته',
+              style: AppTextStyles.bodySmall.copyWith(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        ExcludeSemantics(
+          child: Row(
+            children: [
+              for (var day = 0; day < WorkoutProgramCard._weekDays; day++) ...[
+                if (day > 0) const SizedBox(width: 6),
+                Expanded(
+                  child: Container(
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: day < activeDays
+                          ? AppColors.primary
+                          : AppColors.outline,
+                      borderRadius: BorderRadius.circular(AppRadius.full),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Footer: goal + level chips · edit button
+// ─────────────────────────────────────────────────────────────────────────
+
+class _Footer extends StatelessWidget {
+  final WorkoutProgram program;
+  final VoidCallback onEditTap;
+
+  const _Footer({required this.program, required this.onEditTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Divider(height: 1),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: _MetaChip(
+                        icon: HugeIcons.strokeRoundedTarget02,
+                        iconColor: AppColors.accentDark,
+                        background: AppColors.accentSoft.withValues(
+                          alpha: 0.85,
+                        ),
+                        label: program.goal.label,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: _MetaChip(
+                        icon: HugeIcons.strokeRoundedLowSignal,
+                        iconColor: AppColors.accentDark,
+                        background: AppColors.accentSoft.withValues(
+                          alpha: 0.85,
+                        ),
+                        label: program.level.label,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            _EditButton(onTap: onEditTap),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _MetaChip extends StatelessWidget {
+  final List<List<dynamic>> icon;
+  final Color iconColor;
+  final Color background;
+  final String label;
+
+  const _MetaChip({
+    required this.icon,
+    required this.iconColor,
+    required this.background,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          HugeIcon(icon: icon, size: 14, color: iconColor, strokeWidth: 2),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.caption.copyWith(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textPrimary,
+                height: 1.3,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EditButton extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _EditButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return PressableScale(
+      onTap: onTap,
+      semanticLabel: 'ویرایش',
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        decoration: BoxDecoration(
+          color: AppColors.primarySoft,
+          borderRadius: BorderRadius.circular(AppRadius.md),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            HugeIcon(
+              icon: HugeIcons.strokeRoundedEdit02,
+              size: 16,
+              color: AppColors.primary,
+              strokeWidth: 2,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              'ویرایش',
+              style: AppTextStyles.body.copyWith(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+              ),
+            ),
+          ],
         ),
       ),
     );

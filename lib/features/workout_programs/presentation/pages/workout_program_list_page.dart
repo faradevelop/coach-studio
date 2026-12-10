@@ -1,29 +1,29 @@
 import 'dart:async';
 
-import 'package:coach_studio/app/routing/app_route_names.dart';
+import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
-import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
+import 'package:coach_studio/core/theme/app_shadows.dart';
 import 'package:coach_studio/core/theme/app_spacing.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
-import 'package:coach_studio/core/widgets/dialogs/delete_dialog.dart';
+import 'package:coach_studio/core/widgets/display/app_header.dart';
+import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/core/widgets/feedback/app_error_state.dart';
 import 'package:coach_studio/core/widgets/inputs/custom_search_bar.dart';
-import 'package:coach_studio/core/widgets/navigation/custom_app_bar.dart';
-import 'package:coach_studio/core/widgets/navigation/custom_tab_bar.dart';
-import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:coach_studio/core/widgets/responsive/responsive_grid.dart';
+import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program_filter.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_state.dart';
-import 'package:coach_studio/features/workout_programs/presentation/widgets/info_dialog.dart';
+import 'package:coach_studio/features/workout_programs/presentation/widgets/create_program_sheet.dart';
+import 'package:coach_studio/features/workout_programs/presentation/widgets/program_actions/workout_program_actions.dart';
+import 'package:coach_studio/features/workout_programs/presentation/widgets/program_status_tabs.dart';
 import 'package:coach_studio/features/workout_programs/presentation/widgets/workout_program_card.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class WorkoutProgramListPage extends StatelessWidget {
   const WorkoutProgramListPage({super.key});
@@ -43,6 +43,8 @@ class _WorkoutProgramListView extends StatefulWidget {
 }
 
 class _WorkoutProgramListViewState extends State<_WorkoutProgramListView> {
+  static const double _horizontalPadding = 20;
+
   late final TextEditingController _searchController;
   Timer? _debounce;
 
@@ -79,68 +81,78 @@ class _WorkoutProgramListViewState extends State<_WorkoutProgramListView> {
     });
   }
 
+  Future<void> _createProgram() async {
+    final created = await CreateProgramSheet.show(context);
+    if (created == null || !mounted) return;
+    WorkoutProgramActions.openDetail(context, created);
+  }
+
+  /// Counters are computed from the FULL list, so they don't change while a
+  /// server-side filter is applied.
+  static Map<ProgramStatusFilter, int> _counts(List<WorkoutProgram> programs) {
+    final drafts = programs.where((p) => p.isTemplate).length;
+    return {
+      ProgramStatusFilter.all: programs.length,
+      ProgramStatusFilter.template: drafts,
+      ProgramStatusFilter.assigned: programs.length - drafts,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: BlocBuilder<WorkoutProgramCubit, WorkoutProgramState>(
         builder: (context, state) {
           final filter = context.read<WorkoutProgramCubit>().filter;
-
-          final showTools =
-              state is WorkoutProgramLoaded && state.programs.isNotEmpty;
+          final programs = state is WorkoutProgramLoaded
+              ? state.programs
+              : const <WorkoutProgram>[];
+          final showTools = programs.isNotEmpty;
 
           return Column(
             children: [
-              // Always visible AppBar
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                child: MaxWidthBox(
-                  maxWidth: AppContentWidth.shell,
-                  child: CustomAppBar(
-                    onPressed: () {
-                      context.pushNamed(AppRouteNames.createWorkoutProgram);
-                    },
-                    title: 'برنامه‌های تمرینی',
-                  ),
-                ),
+              AppHeader(
+                title: 'برنامه‌های تمرینی',
+                subTitle: state is WorkoutProgramLoaded
+                    ? '${programs.length.persianNumber} برنامه در استودیو'
+                    : 'مدیریت برنامه‌های استودیو',
+                action: _CreateProgramButton(onTap: _createProgram),
               ),
-
               Expanded(
                 child: NestedScrollView(
                   floatHeaderSlivers: false,
                   physics: const ClampingScrollPhysics(),
-
-                  headerSliverBuilder: (context, innerBoxIsScrolled) {
-                    return [
-                      if (showTools) ...[
-                        // SearchBar: collapses and fades out
-                        SliverPersistentHeader(
-                          pinned: false,
-                          delegate: _SearchBarDelegate(
-                            controller: _searchController,
-                            onChanged: _onSearchChanged,
+                  headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                    if (showTools) ...[
+                      // Search bar: collapses and fades out on scroll.
+                      SliverPersistentHeader(
+                        delegate: _SearchBarDelegate(
+                          controller: _searchController,
+                          onChanged: _onSearchChanged,
+                        ),
+                      ),
+                      // Status tabs: stay pinned at the top.
+                      SliverPersistentHeader(
+                        pinned: true,
+                        delegate: _PinnedHeaderDelegate(
+                          extent: 62,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: _horizontalPadding,
+                              vertical: 6,
+                            ),
+                            child: ProgramStatusTabs(
+                              selected: filter.status,
+                              counts: _counts(programs),
+                              onChanged: (status) =>
+                                  _apply(filter.copyWith(status: status)),
+                            ),
                           ),
                         ),
-
-                        // TabBar: stays at the top
-                        SliverPersistentHeader(
-                          pinned: true,
-                          delegate: _PinnedTabBarDelegate(
-                            filter: filter,
-                            onTabSelected: (index) {
-                              _apply(
-                                filter.copyWith(
-                                  status: ProgramStatusFilter.values[index],
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ],
-                    ];
-                  },
-
-                  body: _buildBody(context, state, filter),
+                      ),
+                    ],
+                  ],
+                  body: _buildBody(state),
                 ),
               ),
             ],
@@ -150,11 +162,7 @@ class _WorkoutProgramListViewState extends State<_WorkoutProgramListView> {
     );
   }
 
-  Widget _buildBody(
-    BuildContext context,
-    WorkoutProgramState state,
-    WorkoutProgramFilter filter,
-  ) {
+  Widget _buildBody(WorkoutProgramState state) {
     return switch (state) {
       WorkoutProgramInitial() => const SizedBox(),
 
@@ -175,7 +183,7 @@ class _WorkoutProgramListViewState extends State<_WorkoutProgramListView> {
                   style: AppTextStyles.subtitle.copyWith(fontSize: 15),
                 ),
               )
-            : _buildGrid(context, visiblePrograms),
+            : _buildGrid(visiblePrograms),
 
       WorkoutProgramError() => AppErrorState(
         onRetry: () => context.read<WorkoutProgramCubit>().loadPrograms(),
@@ -183,70 +191,62 @@ class _WorkoutProgramListViewState extends State<_WorkoutProgramListView> {
     };
   }
 
-  Widget _buildGrid(BuildContext context, List<dynamic> programs) {
+  Widget _buildGrid(List<WorkoutProgram> programs) {
     return ResponsiveGrid(
+      // A card needs ~300px: two columns only when the content is wide.
       breakpoints: const [
         ResponsiveGridBreakpoint(minWidth: 0, columns: 1),
-        ResponsiveGridBreakpoint(minWidth: 420, columns: 2),
-        ResponsiveGridBreakpoint(minWidth: 650, columns: 3),
-        ResponsiveGridBreakpoint(minWidth: 1000, columns: 4),
+        ResponsiveGridBreakpoint(minWidth: 720, columns: 2),
       ],
-      itemExtent: 210,
-      padding: const EdgeInsets.fromLTRB(14, 20, 14, 100),
+      itemExtent: WorkoutProgramCard.extent,
+      mainAxisSpacing: 12,
+      crossAxisSpacing: 12,
+      padding: const EdgeInsets.fromLTRB(
+        _horizontalPadding,
+        12,
+        _horizontalPadding,
+        AppSpacing.bottomNavClearance,
+      ),
       itemCount: programs.length,
-      itemBuilder: (context, index) {
+      itemBuilder: (_, index) {
         final program = programs[index];
+        // `context` is the page's (not the item's): it outlives the card.
         return WorkoutProgramCard(
           program: program,
-          onDelete: () async {
-            final result = await showDialog<bool>(
-              context: context,
-              builder: (_) =>
-                  DeleteDialog(itemName: program.title, title: 'برنامه'),
-            );
-
-            if (result == true && context.mounted) {
-              final success = await context
-                  .read<WorkoutProgramCubit>()
-                  .deleteProgram(program.id);
-
-              if (!success) {
-                sl<AppNotification>().error('حذف برنامه ناموفق بود.');
-                return;
-              }
-              sl<AppNotification>().success('برنامه با موفقیت حذف شد.');
-            }
-          },
-          onCopy: () async {
-            final result = await showDialog<bool>(
-              context: context,
-              builder: (_) => InfoDialog(
-                title: program.title,
-                message: 'یک کپی از برنامه "${program.title}" ساخته خواهد شد.',
-              ),
-            );
-
-            if (result == true && context.mounted) {
-              final success = await context
-                  .read<WorkoutProgramCubit>()
-                  .duplicateProgram(program.id, '');
-
-              if (!success) {
-                sl<AppNotification>().error('کپی برنامه ناموفق بود.');
-                return;
-              }
-              sl<AppNotification>().success('برنامه با موفقیت کپی شد.');
-            }
-          },
-          onTap: () async {
-            context.pushNamed(
-              AppRouteNames.workoutProgramDetail,
-              pathParameters: {'programId': program.id},
-              extra: program,
-            );
-          },
+          onMenuTap: () => WorkoutProgramActions.showMenu(context, program),
+          onEditTap: () => WorkoutProgramActions.openDetail(context, program),
         );
       },
+    );
+  }
+}
+
+class _CreateProgramButton extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _CreateProgramButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return PressableScale(
+      onTap: onTap,
+      semanticLabel: 'ساخت برنامه تمرینی جدید',
+      child: Container(
+        width: 48,
+        height: 48,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: AppColors.ctaGradient,
+          boxShadow: AppShadows.orangeAura,
+        ),
+        child: HugeIcon(
+          icon: HugeIcons.strokeRoundedAdd01,
+          size: 24,
+          color: AppColors.onPrimary,
+          strokeWidth: 2.6,
+        ),
+      ),
     );
   }
 }
@@ -318,7 +318,7 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
         child: Opacity(
           opacity: 1.0 - progress,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
             child: CustomSearchBar(
               hint: 'جستجوی برنامه یا ورزشکار...',
               controller: controller,
@@ -337,20 +337,19 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
   }
 }
 
-class _PinnedTabBarDelegate extends SliverPersistentHeaderDelegate {
-  final WorkoutProgramFilter filter;
-  final ValueChanged<int> onTabSelected;
+/// Fixed-height pinned header (the tabs change with the filter/counts, so it
+/// always rebuilds).
+class _PinnedHeaderDelegate extends SliverPersistentHeaderDelegate {
+  final double extent;
+  final Widget child;
 
-  const _PinnedTabBarDelegate({
-    required this.filter,
-    required this.onTabSelected,
-  });
-
-  @override
-  double get minExtent => 52;
+  const _PinnedHeaderDelegate({required this.extent, required this.child});
 
   @override
-  double get maxExtent => 52;
+  double get minExtent => extent;
+
+  @override
+  double get maxExtent => extent;
 
   @override
   Widget build(
@@ -358,22 +357,9 @@ class _PinnedTabBarDelegate extends SliverPersistentHeaderDelegate {
     double shrinkOffset,
     bool overlapsContent,
   ) {
-    return Container(
-      color: Theme.of(context).scaffoldBackgroundColor,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      alignment: Alignment.center,
-      child: CustomTabBar(
-        height: 40,
-        tabs: ProgramStatusFilter.values.map((s) => s.label).toList(),
-        selectedIndex: filter.status.index,
-        onTabSelected: onTabSelected,
-      ),
-    );
+    return SizedBox(height: extent, child: child);
   }
 
   @override
-  bool shouldRebuild(covariant _PinnedTabBarDelegate oldDelegate) {
-    return oldDelegate.filter != filter ||
-        oldDelegate.onTabSelected != onTabSelected;
-  }
+  bool shouldRebuild(covariant _PinnedHeaderDelegate oldDelegate) => true;
 }

@@ -24,6 +24,11 @@ class AthleteCubit extends Cubit<AthleteState> {
   /// Single-athlete fetch for the edit form's deep-link path.
   Future<Athlete> fetchAthlete(String id) => repository.getAthlete(id);
 
+  /// Active athletes for pickers (e.g. "assign program"). Stateless: it
+  /// never touches the shared list [filter] or [state].
+  Future<List<Athlete>> fetchAssignableAthletes() =>
+      repository.getAthletes(const AthleteFilter(status: AthleteStatus.active));
+
   /// Silent reload (keeps current content / the mounted search field).
   Future<void> refresh() => _load(showLoading: false);
 
@@ -44,6 +49,11 @@ class AthleteCubit extends Cubit<AthleteState> {
 
   Future<String?> updateAthlete(Athlete athlete) =>
       _mutate(() => repository.updateAthlete(athlete));
+
+  /// Assigns an independent copy of [sourceProgramId] to [athleteId].
+  /// Returns null on success, otherwise a user-presentable error message.
+  Future<String?> assignProgram(String athleteId, String sourceProgramId) =>
+      _mutate(() => repository.assignProgram(athleteId, sourceProgramId));
 
   Future<String?> _mutate(Future<Object?> Function() action) async {
     try {
