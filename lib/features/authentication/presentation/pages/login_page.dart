@@ -6,7 +6,8 @@ import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
-import 'package:coach_studio/core/widgets/buttons/app_button.dart';
+import 'package:coach_studio/core/widgets/buttons/app_gradient_button.dart';
+import 'package:coach_studio/core/widgets/display/app_dot_grid_background.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
 import 'package:coach_studio/core/widgets/inputs/app_text_field.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
@@ -78,71 +79,83 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 52),
-            child: MaxWidthBox(
-              maxWidth: AppContentWidth.form,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Column(
-                    children: [
-                      Container(
-                        width: 62,
-                        height: 62,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          gradient: AppColors.accentGradient,
-                          borderRadius: BorderRadius.circular(AppRadius.md),
-                          boxShadow: AppShadows.accentGlow,
-                        ),
-                        child: HugeIcon(
-                          icon: HugeIcons.strokeRoundedDumbbell01,
-                          size: 32,
-                          color: AppColors.onPrimary,
-                          strokeWidth: 2,
-                        ),
-                      ),
-                      // Image.asset(
-                      //   'assets/images/logo.png',
-                      //   width: 100,
-                      //   height: 100,
-                      //   fit: BoxFit.contain,
-                      //   errorBuilder: (_, _, _) => Center(
-                      //     child: HugeIcon(
-                      //       icon: HugeIcons.strokeRoundedLoginCircle01,
-                      //       size: 50,
-                      //       color: AppColors.primaryDark,
-                      //     ),
-                      //   ),
-                      // ),
-                      const SizedBox(height: 32),
-                      Text('ورود به حساب', style: AppTextStyles.display),
-                      const SizedBox(height: 8),
-                      Text(
-                        'برای مدیریت برنامه‌های تمرینی وارد شوید',
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.subtitle,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 32),
-                  _LoginFormCard(
-                    formKey: _formKey,
-                    identifierController: _identifierController,
-                    passwordController: _passwordController,
-                    isSubmitting: _isSubmitting,
-                    onSubmit: _submit,
-                  ),
-                ],
+      backgroundColor: Colors.transparent,
+      body: Stack(
+        children: [
+          const SizedBox.expand(child: AppDotGridBackground()),
+          SizedBox.expand(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    AppColors.primarySoft.withValues(alpha: 0.7),
+                    AppColors.accentSoft.withValues(alpha: 0.5),
+                  ],
+                  stops: const [0.5, 1.5],
+                ),
               ),
             ),
           ),
-        ),
+          SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 52,
+                ),
+                child: MaxWidthBox(
+                  maxWidth: AppContentWidth.form,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Column(
+                        children: [
+                          Container(
+                            width: 62,
+                            height: 62,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              gradient: AppColors.accentGradient,
+                              borderRadius: BorderRadius.circular(AppRadius.md),
+                              boxShadow: AppShadows.accentGlow,
+                            ),
+                            child: HugeIcon(
+                              icon: HugeIcons.strokeRoundedDumbbell01,
+                              size: 32,
+                              color: AppColors.onPrimary,
+                              strokeWidth: 2,
+                            ),
+                          ),
+                          const SizedBox(height: 32),
+                          Text('ورود به حساب', style: AppTextStyles.display),
+                          const SizedBox(height: 8),
+                          Text(
+                            'برای مدیریت برنامه‌های تمرینی وارد شوید',
+                            textAlign: TextAlign.center,
+                            style: AppTextStyles.subtitle.copyWith(
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 32),
+                      _LoginFormCard(
+                        formKey: _formKey,
+                        identifierController: _identifierController,
+                        passwordController: _passwordController,
+                        isSubmitting: _isSubmitting,
+                        onSubmit: _submit,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -167,6 +180,7 @@ class _LoginFormCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppSurface(
       padding: const EdgeInsets.all(22),
+      radius: AppRadius.sheet,
       child: AutofillGroup(
         child: Form(
           key: formKey,
@@ -175,6 +189,7 @@ class _LoginFormCard extends StatelessWidget {
             children: [
               AppTextField(
                 label: 'نام کاربری',
+                filled: true,
                 controller: identifierController,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.username],
@@ -194,6 +209,7 @@ class _LoginFormCard extends StatelessWidget {
               const SizedBox(height: 16),
               AppTextField(
                 label: 'رمز عبور',
+                filled: true,
                 controller: passwordController,
                 textInputAction: TextInputAction.done,
                 autofillHints: const [AutofillHints.password],
@@ -223,15 +239,16 @@ class _LoginFormCard extends StatelessWidget {
                       : () => context.pushNamed(AppRouteNames.forgotPassword),
                   child: Text(
                     'فراموشی رمز عبور؟',
-                    style: AppTextStyles.bodySmall.copyWith(
-                      color: AppColors.secondaryLight,
+                    style: AppTextStyles.caption.copyWith(
+                      color: AppColors.accentDark,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
               ),
               const SizedBox(height: 50),
-              AppButton(
-                text: 'ورود',
+              AppGradientButton(
+                text: 'ورود به پنل مربی',
                 isLoading: isSubmitting,
                 onPressed: isSubmitting ? null : onSubmit,
               ),
