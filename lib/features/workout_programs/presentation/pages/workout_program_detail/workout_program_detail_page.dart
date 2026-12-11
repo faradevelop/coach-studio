@@ -244,6 +244,7 @@ class _WorkoutProgramDetailViewState extends State<_WorkoutProgramDetailView> {
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 20),
                         child: ExercisesSectionHeader(
+                          selectedDay: _selectedDay,
                           onAddPressed: _addExercise,
                         ),
                       ),

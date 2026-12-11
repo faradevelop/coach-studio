@@ -15,17 +15,31 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Quick "new training program" sheet.
+/// "New training program" sheet; with [initialProgram] it becomes the
+/// "edit program" sheet (same fields, but without the days-per-week picker:
+/// days are managed from the day tabs of the details page).
 ///
-/// Pops the created [WorkoutProgram] on success (null when dismissed), so the
-/// caller decides what happens next (e.g. open the program's detail page).
+/// Pops the created / updated [WorkoutProgram] on success (null when
+/// dismissed), so the caller decides what happens next.
 class CreateProgramSheet extends StatefulWidget {
-  const CreateProgramSheet({super.key});
+  final WorkoutProgram? initialProgram;
+
+  const CreateProgramSheet({super.key, this.initialProgram});
 
   static Future<WorkoutProgram?> show(BuildContext context) {
     return AppFormBottomSheet.show<WorkoutProgram>(
       context: context,
       builder: (_) => const CreateProgramSheet(),
+    );
+  }
+
+  static Future<WorkoutProgram?> showEdit(
+    BuildContext context,
+    WorkoutProgram program,
+  ) {
+    return AppFormBottomSheet.show<WorkoutProgram>(
+      context: context,
+      builder: (_) => CreateProgramSheet(initialProgram: program),
     );
   }
 
@@ -37,13 +51,27 @@ class _CreateProgramSheetState extends State<CreateProgramSheet> {
   static const _daysOptions = [1, 2, 3, 4, 5, 6, 7];
 
   final _formKey = GlobalKey<FormState>();
-  final _title = TextEditingController();
-  final _notes = TextEditingController();
+  late final TextEditingController _title;
+  late final TextEditingController _notes;
 
-  int _days = 3;
-  ProgramGoal _goal = ProgramGoal.strength;
-  ProgramLevel _level = ProgramLevel.beginner;
+  late int _days;
+  late ProgramGoal _goal;
+  late ProgramLevel _level;
   bool _isSubmitting = false;
+
+  WorkoutProgram? get _initial => widget.initialProgram;
+  bool get _isEdit => _initial != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final program = _initial;
+    _title = TextEditingController(text: program?.title ?? '');
+    _notes = TextEditingController(text: program?.notes ?? '');
+    _days = program?.daysPerWeek ?? 3;
+    _goal = program?.goal ?? ProgramGoal.strength;
+    _level = program?.level ?? ProgramLevel.beginner;
+  }
 
   @override
   void dispose() {
@@ -57,30 +85,44 @@ class _CreateProgramSheetState extends State<CreateProgramSheet> {
     FocusScope.of(context).unfocus();
 
     final cubit = context.read<WorkoutProgramCubit>();
+    final navigator = Navigator.of(context);
     final notes = _notes.text.trim();
+    final old = _initial;
+
+    final program = WorkoutProgram(
+      id: old?.id ?? '',
+      title: _title.text.trim(),
+      goal: _goal,
+      level: _level,
+      daysPerWeek: old?.daysPerWeek ?? _days,
+      notes: notes.isEmpty ? null : notes,
+      isTemplate: old?.isTemplate ?? true,
+      athleteId: old?.athleteId,
+      athleteName: old?.athleteName,
+    );
 
     setState(() => _isSubmitting = true);
 
-    final created = await cubit.addProgram(
-      WorkoutProgram(
-        id: '',
-        title: _title.text.trim(),
-        goal: _goal,
-        level: _level,
-        daysPerWeek: _days,
-        notes: notes.isEmpty ? null : notes,
-        isTemplate: true,
-      ),
-    );
+    final WorkoutProgram? result;
+    if (_isEdit) {
+      final ok = await cubit.updateProgram(program);
+      result = ok ? program : null;
+    } else {
+      result = await cubit.addProgram(program);
+    }
 
-    if (created == null) {
-      sl<AppNotification>().error('افزودن برنامه ناموفق بود.');
+    if (result == null) {
+      sl<AppNotification>().error(
+        _isEdit ? 'ویرایش برنامه ناموفق بود.' : 'افزودن برنامه ناموفق بود.',
+      );
       if (mounted) setState(() => _isSubmitting = false);
       return;
     }
 
-    sl<AppNotification>().success('برنامه با موفقیت اضافه شد.');
-    if (mounted) Navigator.of(context).pop(created);
+    sl<AppNotification>().success(
+      _isEdit ? 'برنامه با موفقیت ویرایش شد.' : 'برنامه با موفقیت اضافه شد.',
+    );
+    if (mounted) navigator.pop(result);
   }
 
   @override
@@ -89,13 +131,17 @@ class _CreateProgramSheetState extends State<CreateProgramSheet> {
       canPop: !_isSubmitting,
       child: AppFormBottomSheet(
         icon: HugeIcon(
-          icon: HugeIcons.strokeRoundedMagicWand01,
+          icon: _isEdit
+              ? HugeIcons.strokeRoundedEdit02
+              : HugeIcons.strokeRoundedMagicWand01,
           size: 24,
           color: AppColors.primary,
           strokeWidth: 1.8,
         ),
-        title: 'ساخت برنامه تمرینی جدید',
-        subtitle: 'مشخصات پایه برنامه را تنظیم کنید',
+        title: _isEdit ? 'ویرایش برنامه تمرینی' : 'ساخت برنامه تمرینی جدید',
+        subtitle: _isEdit
+            ? 'مشخصات برنامه را ویرایش کنید'
+            : 'مشخصات پایه برنامه را تنظیم کنید',
         child: Form(
           key: _formKey,
           child: Column(
@@ -110,16 +156,18 @@ class _CreateProgramSheetState extends State<CreateProgramSheet> {
                 validator: (v) =>
                     (v == null || v.trim().isEmpty) ? 'الزامی' : null,
               ),
-              const SizedBox(height: 16),
-              AppChoiceChipRow<int>(
-                label: 'تعداد روز در هفته',
-                options: _daysOptions,
-                selected: _days,
-                labelBuilder: (d) => d.persianNumber,
-                onChanged: _isSubmitting
-                    ? (_) {}
-                    : (d) => setState(() => _days = d),
-              ),
+              if (!_isEdit) ...[
+                const SizedBox(height: 16),
+                AppChoiceChipRow<int>(
+                  label: 'تعداد روز در هفته',
+                  options: _daysOptions,
+                  selected: _days,
+                  labelBuilder: (d) => d.persianNumber,
+                  onChanged: _isSubmitting
+                      ? (_) {}
+                      : (d) => setState(() => _days = d),
+                ),
+              ],
               const SizedBox(height: 16),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,7 +215,7 @@ class _CreateProgramSheetState extends State<CreateProgramSheet> {
               ),
               const SizedBox(height: 24),
               AppButton(
-                text: 'ایجاد برنامه تمرینی',
+                text: _isEdit ? 'ذخیره تغییرات' : 'ایجاد برنامه تمرینی',
                 variant: AppButtonVariant.dark,
                 textStyle: AppButton.sheetLabel,
                 isLoading: _isSubmitting,

@@ -1,6 +1,7 @@
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
-import 'package:coach_studio/core/widgets/buttons/app_mini_button.dart';
+import 'package:coach_studio/core/theme/app_shadows.dart';
+import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 
@@ -18,17 +19,36 @@ class PdfActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IgnorePointer(
       ignoring: !enabled,
-      child: AppMiniButton(
-        radius: AppRadius.full,
-        color: AppColors.surface,
+      child: GestureDetector(
         onTap: onTap,
-        icon: Padding(
-          padding: const EdgeInsets.all(6.0),
-          child: HugeIcon(
-            icon: HugeIcons.strokeRoundedPdf02,
-            size: 16,
-            color: AppColors.textPrimary,
-            strokeWidth: 1.2,
+        child: Container(
+          width: 64,
+          height: 38,
+          padding: const EdgeInsets.fromLTRB(8, 10, 10, 8),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(AppRadius.full),
+            //border: Border.all(color: AppColors.outline),
+            boxShadow: AppShadows.card,
+          ),
+          child: Row(
+            children: [
+              HugeIcon(
+                icon: HugeIcons.strokeRoundedPdf02,
+                size: 16,
+                color: AppColors.primary,
+                strokeWidth: 2,
+              ),
+              SizedBox(width: 4),
+              Text(
+                'PDF',
+                style: AppTextStyles.caption.copyWith(
+                  color: AppColors.textPrimary,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ],
           ),
         ),
       ),
