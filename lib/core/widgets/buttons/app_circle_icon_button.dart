@@ -32,7 +32,6 @@ class AppCircleIconButton extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         shape: BoxShape.circle,
-        border: Border.all(color: AppColors.outline, width: 0.7),
         boxShadow: AppShadows.card,
       ),
       child: child,

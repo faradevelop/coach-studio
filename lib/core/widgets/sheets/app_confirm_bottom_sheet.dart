@@ -62,42 +62,45 @@ class AppConfirmBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppBottomSheetFrame(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Center(
-            child: Container(
-              width: 56,
-              height: 56,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: iconBackground,
-                borderRadius: BorderRadius.circular(AppRadius.button),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Container(
+                width: 46,
+                height: 46,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: iconBackground,
+                  borderRadius: BorderRadius.circular(AppRadius.button),
+                ),
+                child: icon,
               ),
-              child: icon,
-            ),
+              const SizedBox(width: 12),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 3),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.titleMedium.copyWith(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.titleMedium.copyWith(
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 20),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Text.rich(
               message,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.subtitle.copyWith(
-                fontSize: 12.5,
-                height: 1.75,
-              ),
+              //textAlign: TextAlign.center,
+              style: AppTextStyles.body.copyWith(fontSize: 13.5, height: 1.75),
             ),
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 38),
           // First child sits at the reading-start edge (right in RTL).
           Row(
             children: [
