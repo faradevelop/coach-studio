@@ -30,10 +30,14 @@ class ProgramExerciseWizardCubit extends Cubit<ProgramExerciseWizardState> {
   void setDay(int day) => emit(state.copyWith(day: day));
 
   void setTrainingSystem(TrainingSystem system) {
-    final trimmed = state.selectedExercises
-        .take(system == TrainingSystem.superSet ? 2 : 1)
-        .toList();
-    emit(state.copyWith(trainingSystem: system, selectedExercises: trimmed));
+    final next = state.copyWith(trainingSystem: system);
+    emit(
+      next.copyWith(
+        selectedExercises: state.selectedExercises
+            .take(next.maxSelection)
+            .toList(),
+      ),
+    );
   }
 
   void goToSelectExercises() =>

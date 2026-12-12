@@ -225,7 +225,7 @@ class _WizardSelectExercisesStepState extends State<WizardSelectExercisesStep> {
 
   Widget _buildSelectedBar(ProgramExerciseWizardState wizardState) {
     return Container(
-      color: AppColors.background,
+      color: AppColors.surface,
       alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: _hPadding),
       child: SizedBox(

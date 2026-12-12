@@ -18,6 +18,7 @@ import 'package:coach_studio/features/workout_programs/presentation/cubit/progra
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_state.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_state.dart';
+import 'package:coach_studio/features/workout_programs/presentation/pages/program_exercise_wizard/program_exercise_wizard_sheet.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/workout_program_detail/widgets/exercises_section_header.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/workout_program_detail/widgets/pdf_action_button.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/workout_program_detail/widgets/pdf_loading_dialog.dart';
@@ -135,13 +136,14 @@ class _WorkoutProgramDetailViewState extends State<_WorkoutProgramDetailView> {
     }
   }
 
-  void _addExercise() {
-    context.pushNamed(
-      AppRouteNames.createProgramExercise,
-      pathParameters: {'programId': widget.program.id},
-      queryParameters: {'day': _selectedDay.toString()},
-      extra: widget.program,
+  Future<void> _addExercise() async {
+    final day = await ProgramExerciseWizardSheet.show(
+      context,
+      program: widget.program,
+      initialDay: _selectedDay,
     );
+    if (day == null || !mounted) return;
+    setState(() => _selectedDay = day);
   }
 
   Future<void> _generatePdf() async {

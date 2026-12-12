@@ -9,11 +9,15 @@ import 'package:material_ui/material_ui.dart';
 /// Full-width primary CTA with the orange gradient and aura shadow
 /// (form-sheet submit buttons). While [isLoading] it keeps its colors,
 /// shows a wave animation and ignores taps.
+///
+/// [icon] is an optional trailing glyph shown after the label (e.g. a
+/// "next" arrow).
 class AppGradientButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
   final bool isLoading;
   final double height;
+  final Widget? icon;
 
   const AppGradientButton({
     super.key,
@@ -21,12 +25,25 @@ class AppGradientButton extends StatelessWidget {
     required this.onPressed,
     this.isLoading = false,
     this.height = 50,
+    this.icon,
   });
 
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null && !isLoading;
     final disabledLook = onPressed == null && !isLoading;
+
+    final label = Text(
+      text,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.center,
+      style: AppTextStyles.button.copyWith(
+        color: AppColors.onPrimary,
+        fontWeight: FontWeight.w700,
+        decoration: TextDecoration.none,
+      ),
+    );
 
     return PressableScale(
       onTap: enabled ? onPressed : null,
@@ -48,17 +65,16 @@ class AppGradientButton extends StatelessWidget {
                   color: AppColors.onPrimary,
                   size: 24,
                 )
-              : Text(
-                  text,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.button.copyWith(
-                    color: AppColors.onPrimary,
-                    fontWeight: FontWeight.w700,
-                    decoration: TextDecoration.none,
-                  ),
-                ),
+              : (icon == null
+                    ? label
+                    : Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(child: label),
+                          const SizedBox(width: 8),
+                          icon!,
+                        ],
+                      )),
         ),
       ),
     );
