@@ -18,6 +18,7 @@ import 'package:coach_studio/features/exercises/presentation/cubit/exercise_filt
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_wizard_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_wizard_state.dart';
 import 'package:coach_studio/features/exercises/presentation/widgets/exercise_filter_bar.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -185,10 +186,19 @@ class _WizardSelectExercisesStepState extends State<WizardSelectExercisesStep> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(_hPadding, 8, _hPadding, 20),
                 child: AppButton(
+                  variant: AppButtonVariant.dark,
                   text: 'تایید و مرحله بعد',
                   onPressed: wizardState.canProceedToConfigure
                       ? wizardCubit.goToConfigure
                       : null,
+                  leftIcon: HugeIcon(
+                    icon: HugeIcons.strokeRoundedArrowLeft01,
+                    size: 20,
+                    color: wizardState.canProceedToConfigure
+                        ? AppColors.onPrimary
+                        : AppColors.textDisabled,
+                    strokeWidth: 2.2,
+                  ),
                 ),
               ),
             ],
@@ -210,7 +220,7 @@ class _WizardSelectExercisesStepState extends State<WizardSelectExercisesStep> {
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: CustomSearchBar(
-              hint: 'جستجو ...',
+              hint: 'جستجو نام تمرین...',
               controller: _searchController,
               onChanged: _filterCubit.applySearch,
             ),
@@ -234,7 +244,7 @@ class _WizardSelectExercisesStepState extends State<WizardSelectExercisesStep> {
           children: [
             Container(
               height: 30,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
                 color: AppColors.secondarySoft,
                 borderRadius: BorderRadius.circular(20),
@@ -336,55 +346,48 @@ class _WizardSelectExercisesStepState extends State<WizardSelectExercisesStep> {
         separatorBuilder: (context, index) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
           final exercise = wizardState.selectedExercises[index];
-          return Container(
-            constraints: const BoxConstraints(maxWidth: 220),
-            padding: const EdgeInsetsDirectional.only(start: 12, end: 6),
-            decoration: BoxDecoration(
-              color: AppColors.secondarySoft,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: AppColors.secondary.withValues(alpha: 0.5),
+          return InkWell(
+            onTap: () => context
+                .read<ProgramExerciseWizardCubit>()
+                .toggleExerciseSelection(exercise),
+            child: Container(
+              constraints: const BoxConstraints(maxWidth: 220),
+              padding: const EdgeInsetsDirectional.only(start: 14, end: 12),
+              decoration: BoxDecoration(
+                color: AppColors.accentSoft,
+                borderRadius: BorderRadius.circular(20),
               ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: Text(
-                    exercise.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(
+                      exercise.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: AppColors.textPrimary,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 4),
-                Container(
-                  width: 18,
-                  height: 18,
-                  decoration: BoxDecoration(
-                    color: AppColors.secondary,
-                    borderRadius: BorderRadius.circular(50),
-                  ),
-                  child: IconButton(
-                    onPressed: () => context
-                        .read<ProgramExerciseWizardCubit>()
-                        .toggleExerciseSelection(exercise),
-                    tooltip: 'حذف',
-                    icon: const Icon(Icons.close_rounded, size: 12),
-                    color: AppColors.onSecondary,
-                    visualDensity: VisualDensity.compact,
-                    constraints: const BoxConstraints.tightFor(
-                      width: 26,
-                      height: 26,
+                  const SizedBox(width: 6),
+                  Container(
+                    width: 14,
+                    height: 14,
+                    decoration: BoxDecoration(
+                      color: AppColors.accentDark,
+                      borderRadius: BorderRadius.circular(50),
                     ),
-                    padding: EdgeInsets.zero,
+                    child: Icon(
+                      Icons.close_rounded,
+                      size: 10,
+                      color: AppColors.onSecondary,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },

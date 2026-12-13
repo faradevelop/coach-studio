@@ -61,7 +61,10 @@ class ProgramExerciseWizardSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final day = math.min(math.max(initialDay, 1), math.max(program.daysPerWeek, 1));
+    final day = math.min(
+      math.max(initialDay, 1),
+      math.max(program.daysPerWeek, 1),
+    );
 
     return BlocProvider(
       create: (ctx) => ProgramExerciseWizardCubit(
@@ -83,42 +86,43 @@ class _WizardBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppFullHeightSheetFrame(
-      child: BlocBuilder<ProgramExerciseWizardCubit, ProgramExerciseWizardState>(
-        builder: (context, state) {
-          final cubit = context.read<ProgramExerciseWizardCubit>();
+      child:
+          BlocBuilder<ProgramExerciseWizardCubit, ProgramExerciseWizardState>(
+            builder: (context, state) {
+              final cubit = context.read<ProgramExerciseWizardCubit>();
 
-          return PopScope(
-            canPop: state.step == WizardStep.day && !state.isSubmitting,
-            onPopInvokedWithResult: (didPop, _) {
-              if (didPop || state.isSubmitting) return;
-              cubit.goToPreviousStep();
+              return PopScope(
+                canPop: state.step == WizardStep.day && !state.isSubmitting,
+                onPopInvokedWithResult: (didPop, _) {
+                  if (didPop || state.isSubmitting) return;
+                  cubit.goToPreviousStep();
+                },
+                child: Column(
+                  children: [
+                    _WizardHeader(
+                      isFirstStep: state.step == WizardStep.day,
+                      onBack: state.isSubmitting
+                          ? null
+                          : () => cubit.goToPreviousStep(),
+                      onClose: state.isSubmitting
+                          ? null
+                          : () => Navigator.of(context).pop(),
+                    ),
+                    WizardStepper(step: state.step),
+                    const SizedBox(height: 4),
+                    Expanded(
+                      child: switch (state.step) {
+                        WizardStep.day => WizardDaySystemStep(program: program),
+                        WizardStep.selectExercises =>
+                          const WizardSelectExercisesStep(),
+                        WizardStep.configure => const WizardConfigureStep(),
+                      },
+                    ),
+                  ],
+                ),
+              );
             },
-            child: Column(
-              children: [
-                _WizardHeader(
-                  isFirstStep: state.step == WizardStep.day,
-                  onBack: state.isSubmitting
-                      ? null
-                      : () => cubit.goToPreviousStep(),
-                  onClose: state.isSubmitting
-                      ? null
-                      : () => Navigator.of(context).pop(),
-                ),
-                WizardStepper(step: state.step),
-                const SizedBox(height: 4),
-                Expanded(
-                  child: switch (state.step) {
-                    WizardStep.day => WizardDaySystemStep(program: program),
-                    WizardStep.selectExercises =>
-                      const WizardSelectExercisesStep(),
-                    WizardStep.configure => const WizardConfigureStep(),
-                  },
-                ),
-              ],
-            ),
-          );
-        },
-      ),
+          ),
     );
   }
 }
@@ -163,7 +167,7 @@ class _WizardHeader extends StatelessWidget {
               label: 'مرحله قبل',
               onTap: onBack,
               child: const Icon(
-                Icons.chevron_right_rounded,
+                Icons.chevron_left_rounded,
                 size: 24,
                 color: AppColors.textPrimary,
               ),

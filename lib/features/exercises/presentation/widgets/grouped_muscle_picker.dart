@@ -95,7 +95,7 @@ class _GroupedMusclePickerState extends State<GroupedMusclePicker> {
 
   Widget _buildGroup(MuscleGroup group) {
     final selectable = _selectable(group);
-    final selectedCount = group.muscles.where(_isSelected).length;
+    //final selectedCount = group.muscles.where(_isSelected).length;
     final allSelected = selectable.isNotEmpty && selectable.every(_isSelected);
 
     return Padding(
@@ -103,24 +103,37 @@ class _GroupedMusclePickerState extends State<GroupedMusclePicker> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Text(
-                group.name,
-                style: AppTextStyles.titleMedium.copyWith(fontSize: 14),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                '${selectedCount.persianNumber}/${group.muscles.length.persianNumber}',
-                style: AppTextStyles.caption,
-              ),
-              const Spacer(),
-              if (selectable.isNotEmpty)
-                _GroupToggle(
-                  allSelected: allSelected,
-                  onTap: () => _toggleGroup(group),
+          Container(
+            margin: EdgeInsets.only(top: 8, bottom: 2),
+            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: AppColors.accentSoft,
+              borderRadius: BorderRadius.circular(AppRadius.md),
+            ),
+            child: Row(
+              children: [
+                if (selectable.isNotEmpty)
+                  _GroupToggle(
+                    allSelected: allSelected,
+                    onTap: () => _toggleGroup(group),
+                  ),
+                SizedBox(width: 8),
+                Text(
+                  'عضلات ${group.name}',
+                  style: AppTextStyles.titleMedium.copyWith(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-            ],
+                const Spacer(),
+                Text(
+                  group.muscles.length.persianNumber,
+                  style: AppTextStyles.label.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 10),
           Wrap(
@@ -154,40 +167,10 @@ class _GroupToggle extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: allSelected ? AppColors.secondarySoft : AppColors.surface,
-          borderRadius: BorderRadius.circular(AppRadius.full),
-          border: Border.all(
-            color: allSelected ? AppColors.secondary : AppColors.outline,
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              allSelected
-                  ? Icons.check_circle_rounded
-                  : Icons.add_circle_outline,
-              size: 15,
-              color: allSelected
-                  ? AppColors.secondaryDark
-                  : AppColors.textSecondary,
-            ),
-            const SizedBox(width: 5),
-            Text(
-              allSelected ? 'لغو انتخاب گروه' : 'انتخاب کل گروه',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: allSelected
-                    ? AppColors.secondaryDark
-                    : AppColors.textSecondary,
-              ),
-            ),
-          ],
-        ),
+      child: Icon(
+        allSelected ? Icons.check_circle_rounded : Icons.add_circle_outline,
+        size: 22,
+        color: allSelected ? AppColors.secondaryDark : AppColors.textSecondary,
       ),
     );
   }
@@ -217,20 +200,20 @@ class _MuscleChip extends StatelessWidget {
       border = AppColors.outline;
       foreground = AppColors.textDisabled;
     } else if (isSelected) {
-      background = AppColors.secondarySoft;
-      border = AppColors.secondary;
-      foreground = AppColors.secondaryDark;
+      background = AppColors.surfaceVariant;
+      border = AppColors.accentLight;
+      foreground = AppColors.textPrimary;
     } else {
       background = AppColors.surface;
       border = AppColors.outline;
-      foreground = AppColors.textPrimary;
+      foreground = AppColors.textSecondary;
     }
 
     return GestureDetector(
       onTap: isDisabled ? null : onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
           color: background,
           borderRadius: BorderRadius.circular(20),
@@ -242,7 +225,7 @@ class _MuscleChip extends StatelessWidget {
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 13,
+            fontSize: 11.5,
             fontWeight: FontWeight.w600,
             color: foreground,
           ),

@@ -101,6 +101,7 @@ class ExerciseFilterBar extends StatelessWidget {
                         cubit.applyMuscles(muscles);
                         close();
                       },
+                      onCancel: () => close(),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -111,6 +112,8 @@ class ExerciseFilterBar extends StatelessWidget {
                     isActive: filter.equipment != null,
                     onClear: cubit.clearEquipment,
                     panel: (context, close) => _SingleSelectPanel<Equipment>(
+                      label: 'وسیله',
+
                       options: Equipment.values,
                       selected: filter.equipment,
                       labelBuilder: (e) => e.label,
@@ -128,6 +131,8 @@ class ExerciseFilterBar extends StatelessWidget {
                     isActive: filter.difficulty != null,
                     onClear: cubit.clearDifficulty,
                     panel: (context, close) => _SingleSelectPanel<Difficulty>(
+                      label: 'سطح',
+
                       options: Difficulty.values,
                       selected: filter.difficulty,
                       labelBuilder: (d) => d.label,
@@ -145,6 +150,8 @@ class ExerciseFilterBar extends StatelessWidget {
                     isActive: filter.type != null,
                     onClear: cubit.clearType,
                     panel: (context, close) => _SingleSelectPanel<ExerciseType>(
+                      label: 'نوع تمرین',
+
                       options: ExerciseType.values,
                       selected: filter.type,
                       labelBuilder: (t) => t.label,
@@ -177,14 +184,23 @@ class _ClearAllButton extends StatelessWidget {
     return PressableScale(
       onTap: active ? onTap : null,
       semanticLabel: 'حذف همه فیلترها',
-      child: SizedBox(
-        width: 34,
-        height: 34,
-        child: Center(
-          child: HugeIcon(
-            icon: HugeIcons.strokeRoundedFilterMailSquare,
-            color: active ? AppColors.secondary : AppColors.primary,
-            size: 26,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: Container(
+          width: 30,
+          height: 30,
+          padding: EdgeInsets.all(4),
+          decoration: BoxDecoration(
+            color: active ? AppColors.accentDark : AppColors.surfaceVariant,
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
+          child: Align(
+            alignment: Alignment.center,
+            child: HugeIcon(
+              icon: HugeIcons.strokeRoundedFilterMailSquare,
+              color: active ? AppColors.onSecondary : AppColors.textMuted,
+              size: 20,
+            ),
           ),
         ),
       ),
@@ -203,39 +219,57 @@ class _SingleSelectPanel<T> extends StatelessWidget {
   final T? selected;
   final String Function(T) labelBuilder;
   final ValueChanged<T?> onSelected;
+  final String label;
 
   const _SingleSelectPanel({
     required this.options,
     required this.selected,
     required this.labelBuilder,
     required this.onSelected,
+    required this.label,
   });
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      shrinkWrap: true,
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
-      itemCount: options.length,
-      itemBuilder: (_, index) {
-        final option = options[index];
-        final isSelected = option == selected;
-        return _OptionRow(
-          label: labelBuilder(option),
-          isSelected: isSelected,
-          onTap: () => onSelected(isSelected ? null : option),
-        );
-      },
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 22),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'فیلتر بر اساس $label',
+            style: AppTextStyles.caption.copyWith(
+              fontWeight: FontWeight.w500,
+              color: AppColors.textPrimary,
+            ),
+          ),
+          Divider(color: AppColors.disabled),
+          SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final option in options)
+                _ItemChip(
+                  label: labelBuilder(option),
+                  isSelected: option == selected,
+                  onTap: () => onSelected(option == selected ? null : option),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
 
-class _OptionRow extends StatelessWidget {
+class _ItemChip extends StatelessWidget {
   final String label;
   final bool isSelected;
   final VoidCallback onTap;
 
-  const _OptionRow({
+  const _ItemChip({
     required this.label,
     required this.isSelected,
     required this.onTap,
@@ -243,56 +277,36 @@ class _OptionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Material(
-        color: isSelected ? AppColors.secondarySoft : Colors.transparent,
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
-            child: Row(
-              children: [
-                Container(
-                  width: 11,
-                  height: 11,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      width: 3,
-                      color: isSelected
-                          ? AppColors.secondary
-                          : AppColors.textSecondary.withValues(alpha: 0.7),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.body.copyWith(
-                      fontSize: 14.5,
-                      fontWeight: isSelected
-                          ? FontWeight.w700
-                          : FontWeight.w500,
-                      color: isSelected
-                          ? AppColors.secondaryDark
-                          : AppColors.textPrimary,
-                    ),
-                  ),
-                ),
-                if (isSelected)
-                  const Icon(
-                    Icons.check_rounded,
-                    size: 20,
-                    color: AppColors.secondary,
-                  ),
-              ],
-            ),
+    final Color background;
+    final Color border;
+    final Color foreground;
+
+    if (isSelected) {
+      background = AppColors.surfaceVariant;
+      border = AppColors.accentLight;
+      foreground = AppColors.textPrimary;
+    } else {
+      background = AppColors.surface;
+      border = AppColors.outline;
+      foreground = AppColors.textSecondary;
+    }
+
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: background,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: border, width: isSelected ? 1.5 : 1.2),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w600,
+            color: foreground,
           ),
         ),
       ),
@@ -307,11 +321,13 @@ class _MuscleFilterPanel extends StatefulWidget {
   final List<MuscleGroup> groups;
   final List<Muscle> initialSelected;
   final ValueChanged<List<Muscle>> onApply;
+  final VoidCallback onCancel;
 
   const _MuscleFilterPanel({
     required this.groups,
     required this.initialSelected,
     required this.onApply,
+    required this.onCancel,
   });
 
   @override
@@ -342,9 +358,19 @@ class _MuscleFilterPanelState extends State<_MuscleFilterPanel> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+          child: Text(
+            'فیلتر بر اساس عضله‌',
+            style: AppTextStyles.caption.copyWith(
+              fontWeight: FontWeight.w500,
+              color: AppColors.textPrimary,
+            ),
+          ),
+        ),
         Flexible(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
             child: GroupedMusclePicker(
               groups: widget.groups,
               initialSelected: widget.initialSelected,
@@ -354,10 +380,26 @@ class _MuscleFilterPanelState extends State<_MuscleFilterPanel> {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
-          child: AppButton(
-            text: 'اعمال فیلتر',
-            size: AppButtonSize.compact,
-            onPressed: () => widget.onApply(List<Muscle>.from(_selected)),
+          child: Row(
+            children: [
+              Expanded(
+                child: AppButton(
+                  variant: AppButtonVariant.secondary,
+                  text: 'لغو',
+                  size: AppButtonSize.compact,
+                  onPressed: widget.onCancel,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: AppButton(
+                  variant: AppButtonVariant.accent,
+                  text: 'اعمال فیلتر',
+                  size: AppButtonSize.compact,
+                  onPressed: () => widget.onApply(List<Muscle>.from(_selected)),
+                ),
+              ),
+            ],
           ),
         ),
       ],

@@ -30,7 +30,7 @@ class TrainingSystemStyle {
 extension TrainingSystemUi on TrainingSystem {
   List<List<dynamic>> get icon => switch (this) {
     TrainingSystem.normal => HugeIcons.strokeRoundedLayers01,
-    TrainingSystem.superSet => HugeIcons.strokeRoundedFire02,
+    TrainingSystem.superSet => HugeIcons.strokeRoundedFlash,
   };
 
   String get description => switch (this) {

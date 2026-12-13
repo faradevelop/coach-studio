@@ -2,7 +2,7 @@ import 'package:coach_studio/core/localization/extensions/number_extensions.dart
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
-import 'package:coach_studio/core/widgets/buttons/app_gradient_button.dart';
+import 'package:coach_studio/core/widgets/buttons/app_button.dart';
 import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/core/widgets/inputs/app_choice_chip_row.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
@@ -67,11 +67,11 @@ class WizardDaySystemStep extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-          child: AppGradientButton(
+          child: AppButton(
             text: 'تایید و مرحله بعد',
-            height: 56,
+            variant: AppButtonVariant.dark,
             onPressed: cubit.goToSelectExercises,
-            icon: HugeIcon(
+            leftIcon: HugeIcon(
               icon: HugeIcons.strokeRoundedArrowLeft01,
               size: 20,
               color: AppColors.onPrimary,

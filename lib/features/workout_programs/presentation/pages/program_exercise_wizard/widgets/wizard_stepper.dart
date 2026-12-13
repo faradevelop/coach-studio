@@ -34,7 +34,7 @@ class WizardStepper extends StatelessWidget {
       maxWidth: AppContentWidth.form,
       child: Container(
         height: 110,
-        padding: EdgeInsets.symmetric(horizontal: 6),
+        //padding: EdgeInsets.symmetric(horizontal: 6),
         child: Theme(
           data: theme.copyWith(
             canvasColor: Colors.transparent,

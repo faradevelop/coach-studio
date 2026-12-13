@@ -137,11 +137,7 @@ class _AnchoredDropdownState extends State<AnchoredDropdown>
     final keyboard = MediaQuery.viewInsetsOf(overlayContext).bottom;
 
     final below =
-        overlaySize.height -
-        keyboard -
-        hole.bottom -
-        _gap -
-        _screenMargin;
+        overlaySize.height - keyboard - hole.bottom - _gap - _screenMargin;
     final maxHeight = below.clamp(_minPanelHeight, widget.maxPanelHeight);
 
     Widget barrier(double l, double t, double r, double b) => Positioned(
@@ -225,14 +221,14 @@ class _PanelShell extends StatelessWidget {
       ),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppRadius.lg + 2),
           boxShadow: AppShadows.overlay,
         ),
         child: Material(
           color: AppColors.surface,
           clipBehavior: Clip.antiAlias,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.lg),
+            borderRadius: BorderRadius.circular(AppRadius.lg + 2),
             side: const BorderSide(color: AppColors.outline),
           ),
           child: ConstrainedBox(
