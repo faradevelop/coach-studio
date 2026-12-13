@@ -30,7 +30,7 @@ class AppInfoChip extends StatelessWidget {
   /// Text-only chip for dense cards (slim padding, digits left as-is).
   const AppInfoChip.plain({super.key, required this.text, this.backgroundColor})
     : icon = null,
-      textColor = AppColors.primary,
+      textColor = AppColors.secondary,
       compact = true,
       persianDigits = false;
 

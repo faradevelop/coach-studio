@@ -52,7 +52,7 @@ class AppFilterChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: highlighted ? AppColors.accent : AppColors.outline,
-            width: isOpen ? 1.2 : 0.7,
+            width: 1.2,
           ),
         ),
         child: Row(
@@ -64,8 +64,10 @@ class AppFilterChip extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 12.5,
-                fontWeight: FontWeight.w500,
-                color: highlighted ? AppColors.accentDark : AppColors.textPrimary,
+                fontWeight: highlighted ? FontWeight.w700 : FontWeight.w500,
+                color: highlighted
+                    ? AppColors.accentDark
+                    : AppColors.textSecondary,
                 leadingDistribution: TextLeadingDistribution.even,
               ),
             ),

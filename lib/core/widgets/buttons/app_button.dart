@@ -58,7 +58,10 @@ class AppButton extends StatelessWidget {
   final double? width;
 
   /// Optional icon shown before [text].
-  final Widget? icon;
+  final Widget? rightIcon;
+
+  /// Optional icon shown after [text].
+  final Widget? leftIcon;
 
   /// Optional label style tweaks (size / weight). The color always comes
   /// from the variant, whatever this style says.
@@ -71,9 +74,10 @@ class AppButton extends StatelessWidget {
     this.isLoading = false,
     this.variant = AppButtonVariant.primary,
     this.size = AppButtonSize.regular,
-    this.icon,
     this.textStyle,
     this.width = double.infinity,
+    this.rightIcon,
+    this.leftIcon,
   });
 
   Color get _background => switch (variant) {
@@ -89,7 +93,7 @@ class AppButton extends StatelessWidget {
   Color get _foreground => switch (variant) {
     AppButtonVariant.primary => AppColors.onPrimary,
     AppButtonVariant.secondary => AppColors.accent,
-    AppButtonVariant.accent => AppColors.onAccent,
+    AppButtonVariant.accent => AppColors.onPrimary,
     AppButtonVariant.destructive => AppColors.onError,
     AppButtonVariant.dark => AppColors.onSecondary,
     AppButtonVariant.neutral => AppColors.textPrimary,
@@ -155,12 +159,22 @@ class AppButton extends StatelessWidget {
         style: style,
         child: isLoading
             ? LoadingAnimationWidget.waveDots(color: foreground, size: 24)
-            : (icon == null
+            : ((rightIcon == null && leftIcon == null)
                   ? label
                   : Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
-                      children: [icon!, const SizedBox(width: 8), label],
+                      children: [
+                        if (rightIcon != null) ...[
+                          rightIcon!,
+                          const SizedBox(width: 8),
+                        ],
+                        label,
+                        if (leftIcon != null) ...[
+                          const SizedBox(width: 8),
+                          leftIcon!,
+                        ],
+                      ],
                     )),
       ),
     );
