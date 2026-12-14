@@ -212,7 +212,7 @@ class _WeeklyRhythm extends StatelessWidget {
             HugeIcon(
               icon: HugeIcons.strokeRoundedCalendar03,
               size: 15,
-              color: AppColors.primary,
+              color: AppColors.accentDark,
               strokeWidth: 2,
             ),
             const SizedBox(width: 6),
@@ -233,10 +233,10 @@ class _WeeklyRhythm extends StatelessWidget {
                 if (day > 0) const SizedBox(width: 6),
                 Expanded(
                   child: Container(
-                    height: 4,
+                    height: 3,
                     decoration: BoxDecoration(
                       color: day < activeDays
-                          ? AppColors.primary
+                          ? AppColors.accent
                           : AppColors.outline,
                       borderRadius: BorderRadius.circular(AppRadius.full),
                     ),
@@ -368,7 +368,7 @@ class _EditButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         decoration: BoxDecoration(
-          color: AppColors.primarySoft,
+          color: AppColors.accentSoft,
           borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Row(
@@ -376,8 +376,8 @@ class _EditButton extends StatelessWidget {
           children: [
             HugeIcon(
               icon: HugeIcons.strokeRoundedEdit02,
-              size: 16,
-              color: AppColors.primary,
+              size: 15,
+              color: AppColors.accentDark,
               strokeWidth: 2,
             ),
             const SizedBox(width: 6),
@@ -386,7 +386,7 @@ class _EditButton extends StatelessWidget {
               style: AppTextStyles.body.copyWith(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w700,
-                color: AppColors.primary,
+                color: AppColors.accentDark,
               ),
             ),
           ],

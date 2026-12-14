@@ -86,6 +86,7 @@ class _WizardBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppFullHeightSheetFrame(
+      heightFactor: 1,
       child:
           BlocBuilder<ProgramExerciseWizardCubit, ProgramExerciseWizardState>(
             builder: (context, state) {
