@@ -1,6 +1,7 @@
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
+import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/core/widgets/sheets/app_bottom_sheet_frame.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,12 +12,17 @@ import 'package:material_ui/material_ui.dart';
 /// the floating bottom navigation, lifts above the keyboard and scrolls when
 /// the content is taller than the screen (all provided by
 /// [AppBottomSheetFrame]).
+///
+/// With [showCloseButton] the header ends with a round ✕ that calls
+/// `Navigator.maybePop` (so a surrounding `PopScope` can still block it).
 class AppFormBottomSheet extends StatelessWidget {
   final Widget icon;
   final Color iconBackground;
   final String title;
   final String subtitle;
   final Widget child;
+  final bool showCloseButton;
+  final bool hasHeighFactor;
 
   const AppFormBottomSheet({
     super.key,
@@ -25,6 +31,8 @@ class AppFormBottomSheet extends StatelessWidget {
     required this.subtitle,
     required this.child,
     this.iconBackground = AppColors.primarySoft,
+    this.showCloseButton = false,
+    this.hasHeighFactor = false,
   });
 
   static Future<T?> show<T>({
@@ -35,6 +43,7 @@ class AppFormBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppBottomSheetFrame(
+      hasHeightFactor: hasHeighFactor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -43,6 +52,7 @@ class AppFormBottomSheet extends StatelessWidget {
             iconBackground: iconBackground,
             title: title,
             subtitle: subtitle,
+            showCloseButton: showCloseButton,
           ),
           const SizedBox(height: 20),
           child,
@@ -57,12 +67,14 @@ class _Header extends StatelessWidget {
   final Color iconBackground;
   final String title;
   final String subtitle;
+  final bool showCloseButton;
 
   const _Header({
     required this.icon,
     required this.iconBackground,
     required this.title,
     required this.subtitle,
+    required this.showCloseButton,
   });
 
   @override
@@ -92,10 +104,34 @@ class _Header extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 2),
-              Text(subtitle, style: AppTextStyles.subtitle.copyWith(fontSize: 12)),
+              Text(
+                subtitle,
+                style: AppTextStyles.subtitle.copyWith(fontSize: 12),
+              ),
             ],
           ),
         ),
+        if (showCloseButton) ...[
+          const SizedBox(width: 8),
+          PressableScale(
+            onTap: () => Navigator.of(context).maybePop(),
+            semanticLabel: 'بستن',
+            child: Container(
+              width: 40,
+              height: 40,
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                color: AppColors.surfaceVariant,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.close_rounded,
+                size: 20,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }

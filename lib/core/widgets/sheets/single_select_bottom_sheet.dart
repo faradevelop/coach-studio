@@ -3,6 +3,7 @@ import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/core/widgets/sheets/app_bottom_sheet_frame.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Bottom sheet for picking exactly ONE value from a short list.
@@ -19,6 +20,7 @@ class SingleSelectBottomSheet<T> extends StatelessWidget {
   final List<T> options;
   final T? selected;
   final String Function(T) labelBuilder;
+  final List<List<dynamic>> Function(T)? iconBuilder;
 
   const SingleSelectBottomSheet({
     super.key,
@@ -26,6 +28,7 @@ class SingleSelectBottomSheet<T> extends StatelessWidget {
     required this.options,
     required this.labelBuilder,
     this.selected,
+    this.iconBuilder,
   });
 
   static Future<T?> show<T>({
@@ -34,6 +37,7 @@ class SingleSelectBottomSheet<T> extends StatelessWidget {
     required List<T> options,
     required String Function(T) labelBuilder,
     T? selected,
+    List<List<dynamic>> Function(T)? iconBuilder,
   }) {
     return AppBottomSheetFrame.show<T>(
       context: context,
@@ -42,6 +46,7 @@ class SingleSelectBottomSheet<T> extends StatelessWidget {
         options: options,
         selected: selected,
         labelBuilder: labelBuilder,
+        iconBuilder: iconBuilder,
       ),
     );
   }
@@ -64,6 +69,7 @@ class SingleSelectBottomSheet<T> extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: _OptionRow(
+                icon: iconBuilder != null ? iconBuilder!(option) : null,
                 label: labelBuilder(option),
                 isSelected: option == selected,
                 onTap: () => Navigator.of(context).pop(option),
@@ -76,6 +82,7 @@ class SingleSelectBottomSheet<T> extends StatelessWidget {
 }
 
 class _OptionRow extends StatelessWidget {
+  final List<List<dynamic>>? icon;
   final String label;
   final bool isSelected;
   final VoidCallback onTap;
@@ -84,6 +91,7 @@ class _OptionRow extends StatelessWidget {
     required this.label,
     required this.isSelected,
     required this.onTap,
+    this.icon,
   });
 
   @override
@@ -97,9 +105,7 @@ class _OptionRow extends StatelessWidget {
         height: 52,
         padding: const EdgeInsets.symmetric(horizontal: 18),
         decoration: BoxDecoration(
-          color: isSelected
-              ? AppColors.secondarySoft
-              : AppColors.surfaceVariant,
+          color: isSelected ? AppColors.secondarySoft : AppColors.secondarySoft,
           borderRadius: BorderRadius.circular(AppRadius.lg - 2),
           border: Border.all(
             color: isSelected ? AppColors.accent : Colors.transparent,
@@ -108,6 +114,15 @@ class _OptionRow extends StatelessWidget {
         ),
         child: Row(
           children: [
+            if (icon != null) ...[
+              HugeIcon(
+                icon: icon!,
+                size: 20,
+                color: AppColors.accentDark,
+                strokeWidth: 1.8,
+              ),
+              const SizedBox(width: 12),
+            ],
             Expanded(
               child: Text(
                 label,
@@ -126,7 +141,7 @@ class _OptionRow extends StatelessWidget {
               const Icon(
                 Icons.check_rounded,
                 size: 20,
-                color: AppColors.secondary,
+                color: AppColors.accentDark,
               ),
           ],
         ),
