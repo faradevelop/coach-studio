@@ -26,7 +26,7 @@ abstract final class ExerciseConfigParser {
       (_tryParse(value) ?? minRest).clamp(minRest, maxRest);
 
   static int parseRep(String value) =>
-      (_tryParse(value) ?? initialRep).clamp(initialRep, maxReps);
+      (_tryParse(value) ?? initialRep).clamp(minReps, maxReps);
 
   /// Builds one rep value per set.
   ///
@@ -43,7 +43,7 @@ abstract final class ExerciseConfigParser {
   /// Grows (with [minReps]) or shrinks [reps] in place to [setsCount].
   static void resizeReps(List<int> reps, int setsCount) {
     if (reps.length < setsCount) {
-      reps.addAll(List<int>.filled(setsCount - reps.length, minReps));
+      reps.addAll(List<int>.filled(setsCount - reps.length, initialRep));
     } else if (reps.length > setsCount) {
       reps.removeRange(setsCount, reps.length);
     }
