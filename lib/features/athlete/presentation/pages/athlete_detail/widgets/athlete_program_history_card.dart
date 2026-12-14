@@ -159,7 +159,7 @@ class _HistoryTile extends StatelessWidget {
                       height: 1.3,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 8),
                   Row(
                     children: [
                       const Icon(
@@ -170,7 +170,7 @@ class _HistoryTile extends StatelessWidget {
                       const SizedBox(width: 5),
                       Flexible(
                         child: Text(
-                          'از $from تا $to'.persianNumber,
+                          'از   $from   تا   $to'.persianNumber,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.caption.copyWith(
@@ -181,19 +181,19 @@ class _HistoryTile extends StatelessWidget {
                       ),
                     ],
                   ),
-                  if (item.sourceProgramTitle != null) ...[
-                    const SizedBox(height: 3),
-                    Text(
-                      'مبدا: ${item.sourceProgramTitle}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.caption.copyWith(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.accentDark,
-                      ),
-                    ),
-                  ],
+                  // if (item.sourceProgramTitle != null) ...[
+                  //   const SizedBox(height: 3),
+                  //   Text(
+                  //     'مبدا: ${item.sourceProgramTitle}',
+                  //     maxLines: 1,
+                  //     overflow: TextOverflow.ellipsis,
+                  //     style: AppTextStyles.caption.copyWith(
+                  //       fontSize: 10.5,
+                  //       fontWeight: FontWeight.w700,
+                  //       color: AppColors.accentDark,
+                  //     ),
+                  //   ),
+                  // ],
                 ],
               ),
             ),
@@ -207,7 +207,7 @@ class _HistoryTile extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: const Icon(
-                Icons.chevron_left_rounded,
+                Icons.chevron_right_rounded,
                 size: 20,
                 color: AppColors.textDisabled,
               ),

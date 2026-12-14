@@ -1,6 +1,7 @@
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 
@@ -22,6 +23,7 @@ class AppTextField extends StatefulWidget {
   final ValueChanged<String>? onFieldSubmitted;
   final Iterable<String>? autofillHints;
   final bool filled;
+  final List<TextInputFormatter>? inputFormatters;
 
   const AppTextField({
     super.key,
@@ -37,6 +39,7 @@ class AppTextField extends StatefulWidget {
     this.onFieldSubmitted,
     this.autofillHints,
     this.filled = false,
+    this.inputFormatters,
   });
 
   @override
@@ -82,6 +85,7 @@ class _AppTextFieldState extends State<AppTextField> {
           textInputAction: widget.textInputAction,
           onFieldSubmitted: widget.onFieldSubmitted,
           autofillHints: widget.autofillHints,
+          inputFormatters: widget.inputFormatters,
           maxLines: _isObscured ? 1 : widget.maxLines,
           obscureText: _isObscured,
           style: AppTextStyles.body,

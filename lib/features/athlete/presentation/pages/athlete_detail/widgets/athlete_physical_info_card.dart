@@ -24,10 +24,34 @@ class AthletePhysicalInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final a = athlete;
-    final notes = <(String, String?)>[
-      ('آسیب‌دیدگی‌ها', a.injuries),
-      ('محدودیت‌های جسمی', a.physicalLimitations),
-      ('یادداشت مربی', a.coachNotes),
+    final notes = <(String, String?, Widget)>[
+      (
+        'آسیب‌دیدگی‌ها',
+        a.injuries,
+        HugeIcon(
+          icon: HugeIcons.strokeRoundedUserWarning02,
+          size: 15,
+          color: AppColors.accentDark,
+        ),
+      ),
+      // (
+      //   'محدودیت‌های جسمی',
+      //   a.physicalLimitations,
+      //   HugeIcon(
+      //     icon: HugeIcons.strokeRoundedStickyNote01,
+      //     size: 15,
+      //     color: AppColors.accentDark,
+      //   ),
+      // ),
+      (
+        'یادداشت مربی',
+        a.coachNotes,
+        HugeIcon(
+          icon: HugeIcons.strokeRoundedStickyNote01,
+          size: 15,
+          color: AppColors.accentDark,
+        ),
+      ),
     ].where((n) => n.$2 != null && n.$2!.trim().isNotEmpty).toList();
 
     return AthleteSectionCard(
@@ -67,9 +91,9 @@ class AthletePhysicalInfoCard extends StatelessWidget {
                   icon: const Icon(
                     Icons.monitor_weight_outlined,
                     size: 15,
-                    color: AppColors.primary,
+                    color: AppColors.accentDark,
                   ),
-                  iconBackground: AppColors.primarySoft,
+                  iconBackground: AppColors.accentSoft,
                 ),
               ),
             ],
@@ -85,10 +109,10 @@ class AthletePhysicalInfoCard extends StatelessWidget {
                   icon: HugeIcon(
                     icon: HugeIcons.strokeRoundedTarget02,
                     size: 15,
-                    color: AppColors.primary,
+                    color: AppColors.accentDark,
                     strokeWidth: 2,
                   ),
-                  iconBackground: AppColors.primarySoft,
+                  iconBackground: AppColors.accentSoft,
                 ),
               ),
               const SizedBox(width: 10),
@@ -116,19 +140,32 @@ class AthletePhysicalInfoCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (var i = 0; i < notes.length; i++) ...[
-                    if (i > 0) const SizedBox(height: 12),
-                    Text(
-                      notes[i].$1,
-                      style: AppTextStyles.caption.copyWith(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                      ),
+                    //if (i > 0) const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            notes[i].$1,
+                            style: AppTextStyles.caption.copyWith(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+
+                        AthleteIconTile(
+                          icon: notes[i].$3,
+                          background: AppColors.accentSoft,
+                          size: 28,
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 6),
                     Text(
                       notes[i].$2!.trim(),
                       style: AppTextStyles.body.copyWith(fontSize: 13),
                     ),
+                    if (i < notes.length - 1) Divider(height: 22),
                   ],
                 ],
               ),

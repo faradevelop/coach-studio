@@ -3,11 +3,12 @@ import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
+import 'package:coach_studio/core/widgets/buttons/app_button.dart';
 import 'package:coach_studio/core/widgets/buttons/app_circle_icon_button.dart';
-import 'package:coach_studio/core/widgets/dialogs/app_confirm_dialog.dart';
 import 'package:coach_studio/core/widgets/feedback/app_error_state.dart';
 import 'package:coach_studio/core/widgets/navigation/custom_app_bar.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
+import 'package:coach_studio/core/widgets/sheets/app_confirm_bottom_sheet.dart';
 import 'package:coach_studio/features/athlete/domain/entities/athlete.dart';
 import 'package:coach_studio/features/athlete/domain/entities/athlete_program_assignment.dart';
 import 'package:coach_studio/features/athlete/presentation/cubit/athlete_cubit.dart';
@@ -20,7 +21,10 @@ import 'package:coach_studio/features/athlete/presentation/pages/athlete_detail/
 import 'package:coach_studio/features/athlete/presentation/pages/athlete_detail/widgets/athlete_physical_info_card.dart';
 import 'package:coach_studio/features/athlete/presentation/pages/athlete_detail/widgets/athlete_profile_header_card.dart';
 import 'package:coach_studio/features/athlete/presentation/pages/athlete_detail/widgets/athlete_program_history_card.dart';
-import 'package:coach_studio/features/athlete/presentation/widgets/assign_program_dialog.dart';
+import 'package:coach_studio/features/athlete/presentation/pages/athlete_detail/widgets/edit_athlete_personal_sheet.dart';
+import 'package:coach_studio/features/athlete/presentation/pages/athlete_detail/widgets/edit_athlete_physical_sheet.dart';
+import 'package:coach_studio/features/athlete/presentation/widgets/assign_program_sheet.dart';
+import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -64,7 +68,7 @@ class AthleteDetailPage extends StatelessWidget {
                                 color: AppColors.textPrimary,
                               ),
                             ),
-                      title: 'جزئیات ورزشکار',
+                      title: 'اطلاعات ورزشکار',
                     ),
                   ),
                   Expanded(
@@ -116,12 +120,12 @@ class _Content extends StatelessWidget {
         const SizedBox(height: 16),
         AthletePersonalInfoCard(
           athlete: athlete,
-          onEdit: canEdit ? actions.edit : null,
+          onEdit: canEdit ? actions.editPersonal : null,
         ),
         const SizedBox(height: 16),
         AthletePhysicalInfoCard(
           athlete: athlete,
-          onEdit: canEdit ? actions.edit : null,
+          onEdit: canEdit ? actions.editPhysical : null,
         ),
         const SizedBox(height: 16),
         if (athlete.currentAssignment case final current?)
@@ -137,10 +141,7 @@ class _Content extends StatelessWidget {
             onChange: canEdit ? actions.assign : null,
           ),
         const SizedBox(height: 16),
-        AthleteProgramHistoryCard(
-          items: previous,
-          onOpen: actions.openProgram,
-        ),
+        AthleteProgramHistoryCard(items: previous, onOpen: actions.openProgram),
         const SizedBox(height: 16),
         AthleteArchiveCard(
           isArchived: athlete.isArchived,
@@ -152,8 +153,13 @@ class _Content extends StatelessWidget {
   }
 }
 
-/// User flows of the page (edit / assign / archive / menu / open program).
-/// Built per frame from the BlocBuilder's [context] and the loaded [state].
+/// User flows of the page (edit sheets / assign / archive / menu / open
+/// program). Built per frame from the BlocBuilder's [context] and the loaded
+/// [state].
+///
+/// Sheets open on the root navigator, ABOVE this page's providers, so they
+/// never read a Cubit: they receive a save callback bound to the detail Cubit
+/// captured here.
 class _AthleteDetailActions {
   final BuildContext context;
   final AthleteDetailLoaded state;
@@ -179,54 +185,61 @@ class _AthleteDetailActions {
     if (action == null || !context.mounted) return;
 
     switch (action) {
-      case AthleteDetailAction.edit:
-        await edit();
+      case AthleteDetailAction.editPersonal:
+        await editPersonal();
+      case AthleteDetailAction.editPhysical:
+        await editPhysical();
       case AthleteDetailAction.archive:
       case AthleteDetailAction.restore:
         await toggleArchive();
     }
   }
 
-  Future<void> edit() async {
+  Future<void> editPersonal() async {
     final cubit = context.read<AthleteDetailCubit>();
-    await context.pushNamed(
-      AppRouteNames.editAthlete,
-      pathParameters: {'athleteId': athlete.id},
-      extra: athlete,
+    await EditAthletePersonalSheet.show(
+      context,
+      athlete: athlete,
+      onSave: cubit.updateAthlete,
     );
-    if (!context.mounted) return;
-    cubit.load(silent: true);
+  }
+
+  Future<void> editPhysical() async {
+    final cubit = context.read<AthleteDetailCubit>();
+    await EditAthletePhysicalSheet.show(
+      context,
+      athlete: athlete,
+      onSave: cubit.updateAthlete,
+    );
   }
 
   Future<void> assign() async {
+    final detailCubit = context.read<AthleteDetailCubit>();
     final programCubit = context.read<WorkoutProgramCubit>();
     final programsState = programCubit.state;
 
-    if (programsState is! WorkoutProgramLoaded ||
-        programsState.programs.isEmpty) {
+    // Same rule as the programs list: only drafts can be assigned.
+    final drafts = programsState is WorkoutProgramLoaded
+        ? programsState.programs.where((p) => p.isTemplate).toList()
+        : const <WorkoutProgram>[];
+
+    if (drafts.isEmpty) {
       sl<AppNotification>().warning('ابتدا یک برنامه‌ی تمرینی ایجاد کنید.');
       return;
     }
 
-    final result = await showDialog<AssignProgramResult>(
-      context: context,
-      builder: (_) => AssignProgramDialog(
-        programs: programsState.programs,
-        replacesCurrent: athlete.currentAssignment != null,
-      ),
+    await AssignProgramSheet.show(
+      context,
+      athleteName: athlete.fullName,
+      programs: drafts,
+      replacedProgramTitle: athlete.currentAssignment?.program?.title,
+      onAssign: (sourceProgramId, title) async {
+        final error = await detailCubit.assignProgram(sourceProgramId, title);
+        // The Backend created a new (assigned) program: refresh the list.
+        if (error == null) await programCubit.refresh();
+        return error;
+      },
     );
-    if (result == null || !context.mounted) return;
-
-    final error = await context.read<AthleteDetailCubit>().assignProgram(
-      result.sourceProgramId,
-      result.title,
-    );
-    if (error != null) {
-      sl<AppNotification>().error(error);
-      return;
-    }
-    programCubit.loadPrograms();
-    sl<AppNotification>().success('برنامه با موفقیت اختصاص داده شد.');
   }
 
   Future<void> toggleArchive() async {
@@ -234,23 +247,35 @@ class _AthleteDetailActions {
     final wasArchived = athlete.isArchived;
 
     if (!wasArchived) {
-      final ok = await showDialog<bool>(
+      final confirmed = await AppConfirmBottomSheet.show(
         context: context,
-        builder: (_) => AppConfirmDialog(
-          destructive: true,
-          color: AppColors.error,
-          icon: const Icon(
-            Icons.archive_rounded,
-            size: 22,
-            color: AppColors.error,
-          ),
-          title: 'بایگانی ورزشکار',
-          message:
-              'ورزشکار «${athlete.fullName}» بایگانی می‌شود. اطلاعات او حذف نخواهد شد و هر زمان قابل بازگردانی است.',
-          confirmText: 'بایگانی',
+        icon: const Icon(
+          Icons.archive_outlined,
+          size: 28,
+          color: AppColors.rose,
         ),
+        iconBackground: AppColors.roseSoft,
+        title: 'بایگانی ورزشکار',
+        message: TextSpan(
+          children: [
+            const TextSpan(text: 'ورزشکار '),
+            TextSpan(
+              text: '«${athlete.fullName}»',
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                color: AppColors.textPrimary,
+              ),
+            ),
+            const TextSpan(
+              text:
+                  ' بایگانی می‌شود. اطلاعات او حذف نخواهد شد و هر زمان قابل بازگردانی است.',
+            ),
+          ],
+        ),
+        confirmText: 'بایگانی',
+        confirmVariant: AppButtonVariant.rose,
       );
-      if (ok != true) return;
+      if (!confirmed) return;
     }
 
     final error = wasArchived ? await cubit.restore() : await cubit.archive();

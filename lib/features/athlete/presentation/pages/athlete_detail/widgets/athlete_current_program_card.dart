@@ -37,7 +37,11 @@ class AthleteCurrentProgramCard extends StatelessWidget {
       trailing: assignment == null ? null : const _RunningBadge(),
       child: assignment == null
           ? _Empty(onAssign: onChange)
-          : _Content(assignment: assignment, onView: onView, onChange: onChange),
+          : _Content(
+              assignment: assignment,
+              onView: onView,
+              onChange: onChange,
+            ),
     );
   }
 }
@@ -85,9 +89,9 @@ class _Content extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final program = assignment.program;
-    final source =
-        assignment.sourceProgramTitle ??
-        (assignment.sourceProgramId == null ? 'حذف شده' : null);
+    // final source =
+    //     assignment.sourceProgramTitle ??
+    //     (assignment.sourceProgramId == null ? 'حذف شده' : null);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -106,14 +110,13 @@ class _Content extends StatelessWidget {
                 ),
               ),
               if (program != null) ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,
                   children: [
                     _Pill(
                       text: program.goal.label,
-                      filled: true,
                       icon: HugeIcon(
                         icon: HugeIcons.strokeRoundedTarget02,
                         size: 13,
@@ -126,7 +129,7 @@ class _Content extends StatelessWidget {
                       icon: HugeIcon(
                         icon: HugeIcons.strokeRoundedLowSignal,
                         size: 13,
-                        color: AppColors.primary,
+                        color: AppColors.accentDark,
                         strokeWidth: 2,
                       ),
                     ),
@@ -155,31 +158,40 @@ class _Content extends StatelessWidget {
                 ).persianNumber,
                 strong: true,
               ),
-              const SizedBox(height: 8),
-              _MetaRow(label: 'برنامه‌ی مبدا', value: source ?? '—'),
+              // const SizedBox(height: 8),
+              // _MetaRow(label: 'برنامه‌ی مبدا', value: source ?? '—'),
             ],
           ),
         ),
         const SizedBox(height: 14),
-        _GradientActionButton(
-          label: 'مشاهده برنامه',
-          icon: HugeIcon(
-            icon: HugeIcons.strokeRoundedView,
-            size: 18,
-            color: Colors.white,
-            strokeWidth: 2.4,
-          ),
-          onTap: onView,
-        ),
-        const SizedBox(height: 10),
-        _OutlinedActionButton(
-          label: 'تغییر برنامه',
-          icon: const Icon(
-            Icons.repeat_rounded,
-            size: 18,
-            color: AppColors.accentDark,
-          ),
-          onTap: onChange,
+
+        Row(
+          children: [
+            Expanded(
+              child: _GradientActionButton(
+                label: 'مشاهده برنامه',
+                icon: HugeIcon(
+                  icon: HugeIcons.strokeRoundedView,
+                  size: 18,
+                  color: Colors.white,
+                  strokeWidth: 2.4,
+                ),
+                onTap: onView,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _OutlinedActionButton(
+                label: 'تغییر برنامه',
+                icon: const Icon(
+                  Icons.repeat_rounded,
+                  size: 18,
+                  color: AppColors.accentDark,
+                ),
+                onTap: onChange,
+              ),
+            ),
+          ],
         ),
       ],
     );
@@ -213,18 +225,17 @@ class _RunningBadge extends StatelessWidget {
 class _Pill extends StatelessWidget {
   final String text;
   final Widget icon;
-  final bool filled;
 
-  const _Pill({required this.text, required this.icon, this.filled = false});
+  const _Pill({required this.text, required this.icon});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: filled ? AppColors.accentSoft : AppColors.surface,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
-        border: filled ? null : Border.all(color: AppColors.outline),
+        border: Border.all(color: AppColors.outline),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

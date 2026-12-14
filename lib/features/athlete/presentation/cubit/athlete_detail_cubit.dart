@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:coach_studio/core/error/app_exception.dart';
 import 'package:coach_studio/core/logger/app_logger.dart';
+import 'package:coach_studio/features/athlete/domain/entities/athlete.dart';
 import 'package:coach_studio/features/athlete/domain/repositories/athlete_repository.dart';
 import 'package:coach_studio/features/athlete/presentation/cubit/athlete_cubit.dart';
 import 'package:coach_studio/features/athlete/presentation/cubit/athlete_detail_state.dart';
@@ -34,6 +35,11 @@ class AthleteDetailCubit extends Cubit<AthleteDetailState> {
       emit(AthleteDetailError(e.toString()));
     }
   }
+
+  /// Saves an edited copy of the athlete (personal / physical sheets).
+  /// Returns null on success, otherwise a user-presentable message.
+  Future<String?> updateAthlete(Athlete athlete) =>
+      _mutate(() => repository.updateAthlete(athlete));
 
   Future<String?> archive() =>
       _mutate(() => repository.archiveAthlete(athleteId));

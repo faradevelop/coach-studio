@@ -5,7 +5,6 @@ import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/display/copyable_value_chip.dart';
-import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/features/athlete/domain/entities/athlete.dart';
 import 'package:coach_studio/features/athlete/presentation/pages/athlete_detail/widgets/athlete_section_card.dart';
 import 'package:hugeicons/hugeicons.dart';
@@ -23,8 +22,7 @@ class AthletePersonalInfoCard extends StatelessWidget {
     required this.onEdit,
   });
 
-  void _copied(String what) =>
-      sl<AppNotification>().success('$what کپی شد.');
+  void _copied(String what) => sl<AppNotification>().success('$what کپی شد.');
 
   @override
   Widget build(BuildContext context) {
@@ -54,21 +52,23 @@ class AthletePersonalInfoCard extends StatelessWidget {
             const _RowDivider(),
             _InfoRow(
               icon: HugeIcons.strokeRoundedCalendar03,
-              iconColor: AppColors.accentDark,
+              iconColor: AppColors.primary,
               label: 'تاریخ تولد',
-              value: dob != null
-                  ? _Text(
-                      '${AppDateFormatter.toPersianDate(dob)} (${a.age} سال)'
-                          .persianNumber,
-                    )
-                  : (onEdit == null
-                        ? const _Text(null)
-                        : _AddBirthDateButton(onTap: onEdit!)),
+              value: _Text(
+                dob != null
+                    ? '${AppDateFormatter.toPersianDate(dob)} (${a.age} سال)'
+                          .persianNumber
+                    : null,
+              ),
+
+              //  (onEdit == null
+              //       ? const _Text(null)
+              //       : _AddBirthDateButton(onTap: onEdit!)),
             ),
             const _RowDivider(),
             _InfoRow(
               icon: HugeIcons.strokeRoundedSmartphone,
-              iconColor: AppColors.accentDark,
+              iconColor: AppColors.primary,
               label: 'شماره تماس',
               value: phone.isEmpty
                   ? const _Text(null)
@@ -181,27 +181,27 @@ class _Text extends StatelessWidget {
   }
 }
 
-class _AddBirthDateButton extends StatelessWidget {
-  final VoidCallback onTap;
+// class _AddBirthDateButton extends StatelessWidget {
+//   final VoidCallback onTap;
 
-  const _AddBirthDateButton({required this.onTap});
+//   const _AddBirthDateButton({required this.onTap});
 
-  @override
-  Widget build(BuildContext context) {
-    return PressableScale(
-      onTap: onTap,
-      semanticLabel: 'ثبت تاریخ تولد',
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Text(
-          '+ ثبت تاریخ تولد',
-          style: AppTextStyles.caption.copyWith(
-            fontSize: 11,
-            fontWeight: FontWeight.w800,
-            color: AppColors.primary,
-          ),
-        ),
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return PressableScale(
+//       onTap: onTap,
+//       semanticLabel: 'ثبت تاریخ تولد',
+//       child: Padding(
+//         padding: const EdgeInsets.symmetric(vertical: 4),
+//         child: Text(
+//           '+ ثبت تاریخ تولد',
+//           style: AppTextStyles.caption.copyWith(
+//             fontSize: 11,
+//             fontWeight: FontWeight.w800,
+//             color: AppColors.primary,
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+// }
