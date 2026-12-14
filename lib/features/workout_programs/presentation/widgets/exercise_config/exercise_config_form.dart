@@ -10,7 +10,6 @@ import 'package:coach_studio/core/widgets/inputs/app_number_picker.dart';
 import 'package:coach_studio/core/widgets/inputs/app_stepper.dart';
 import 'package:coach_studio/core/widgets/inputs/app_text_field.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
-import 'package:coach_studio/features/workout_programs/domain/enums/training_system.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/program_exercise_wizard/widgets/training_system_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';

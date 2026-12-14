@@ -125,8 +125,9 @@ class _AppChoiceScrollerState<T> extends State<AppChoiceScroller<T>> {
                           ? null
                           : () {
                               if (isSelected) {
-                                if (widget.allowDeselect)
+                                if (widget.allowDeselect) {
                                   widget.onChanged(null);
+                                }
                               } else {
                                 widget.onChanged(option);
                               }
