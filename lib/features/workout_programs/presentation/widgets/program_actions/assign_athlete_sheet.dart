@@ -82,10 +82,11 @@ class _AssignAthleteSheetState extends State<AssignAthleteSheet> {
     final navigator = Navigator.of(context);
 
     setState(() => _assigningId = athlete.id);
-
+    final assignedTitle = '${widget.program.title}-${athlete.fullName}';
     final error = await athleteCubit.assignProgram(
       athlete.id,
       widget.program.id,
+      assignedTitle,
     );
 
     if (error != null) {
@@ -120,7 +121,7 @@ class _AssignAthleteSheetState extends State<AssignAthleteSheet> {
           strokeWidth: 1.8,
         ),
         title: 'اختصاص به ورزشکار',
-        subtitle: 'یک نسخه‌ی مستقل از «${widget.program.title}» ساخته می‌شود',
+        subtitle: 'یک نسخه‌ی جدید از «${widget.program.title}» ساخته می‌شود',
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -300,7 +301,7 @@ class _Info extends StatelessWidget {
             fontWeight: FontWeight.w700,
           ),
         ),
-        const SizedBox(height: 3),
+        const SizedBox(height: 4),
         Text(
           'برنامه فعلی: ${(currentProgram != null && currentProgram.trim().isNotEmpty) ? currentProgram : "بدون برنامه"} ',
           maxLines: 1,

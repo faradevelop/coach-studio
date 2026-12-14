@@ -52,8 +52,13 @@ class AthleteCubit extends Cubit<AthleteState> {
 
   /// Assigns an independent copy of [sourceProgramId] to [athleteId].
   /// Returns null on success, otherwise a user-presentable error message.
-  Future<String?> assignProgram(String athleteId, String sourceProgramId) =>
-      _mutate(() => repository.assignProgram(athleteId, sourceProgramId));
+  Future<String?> assignProgram(
+    String athleteId,
+    String sourceProgramId,
+    String? title,
+  ) => _mutate(
+    () => repository.assignProgram(athleteId, sourceProgramId, title: title),
+  );
 
   Future<String?> _mutate(Future<Object?> Function() action) async {
     try {
