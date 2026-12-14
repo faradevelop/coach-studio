@@ -149,8 +149,8 @@ class _AssignProgramSheetState extends State<AssignProgramSheet> {
         ),
         title: 'اختصاص برنامه',
         subtitle: selected == null
-            ? 'یک برنامه‌ی پیش‌نویس برای «${widget.athleteName}» انتخاب کنید'
-            : 'عنوان نسخه‌ی ورزشکار را بررسی و تأیید کنید',
+            ? 'یک برنامه‌ برای «${widget.athleteName}» انتخاب کنید'
+            : 'عنوان برنامه ورزشکار را بررسی و تأیید کنید',
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 220),
           switchInCurve: Curves.easeOutCubic,
@@ -219,7 +219,7 @@ class _AssignProgramSheetState extends State<AssignProgramSheet> {
           const SizedBox(height: 16),
           AppTextField(
             controller: _titleController,
-            label: 'عنوان نسخه‌ی ورزشکار',
+            label: 'عنوان برنامه ورزشکار',
             hint: 'عنوان برنامه‌ی ورزشکار',
             filled: true,
             textInputAction: TextInputAction.done,
