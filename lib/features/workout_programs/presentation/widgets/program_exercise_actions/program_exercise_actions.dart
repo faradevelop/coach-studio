@@ -1,4 +1,3 @@
-import 'package:coach_studio/app/routing/app_route_names.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
@@ -8,10 +7,10 @@ import 'package:coach_studio/core/widgets/sheets/app_confirm_bottom_sheet.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/program_exercise_details.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_cubit.dart';
+import 'package:coach_studio/features/workout_programs/presentation/widgets/program_exercise_actions/edit_program_exercise_sheet.dart';
 import 'package:coach_studio/features/workout_programs/presentation/widgets/program_exercise_actions/move_to_day_sheet.dart';
 import 'package:coach_studio/features/workout_programs/presentation/widgets/program_exercise_actions/program_exercise_actions_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -41,7 +40,7 @@ abstract final class ProgramExerciseActions {
 
     switch (action) {
       case ProgramExerciseAction.edit:
-        _edit(context, program, details);
+        await _edit(context, details);
       case ProgramExerciseAction.move:
         await _move(context, cubit, program, details, dayCounts, onMoved);
       case ProgramExerciseAction.delete:
@@ -49,19 +48,11 @@ abstract final class ProgramExerciseActions {
     }
   }
 
-  static void _edit(
+  static Future<void> _edit(
     BuildContext context,
-    WorkoutProgram program,
     ProgramExerciseDetails details,
-  ) {
-    context.pushNamed(
-      AppRouteNames.editProgramExercise,
-      pathParameters: {
-        'programId': program.id,
-        'programExerciseId': details.programExercise.id,
-      },
-      extra: details,
-    );
+  ) async {
+    await EditProgramExerciseSheet.show(context, details: details);
   }
 
   static Future<void> _move(
