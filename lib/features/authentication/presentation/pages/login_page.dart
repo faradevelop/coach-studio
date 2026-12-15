@@ -1,4 +1,3 @@
-import 'package:coach_studio/app/routing/app_route_names.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
@@ -14,7 +13,6 @@ import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:coach_studio/features/authentication/presentation/cubit/auth_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class LoginPage extends StatefulWidget {
@@ -234,14 +232,15 @@ class _LoginFormCard extends StatelessWidget {
               Align(
                 alignment: AlignmentDirectional.centerEnd,
                 child: TextButton(
-                  onPressed: isSubmitting
-                      ? null
-                      : () => context.pushNamed(AppRouteNames.forgotPassword),
+                  onPressed: null,
+                  // isSubmitting
+                  //     ? null
+                  //     : () => context.pushNamed(AppRouteNames.forgotPassword),
                   child: Text(
                     'فراموشی رمز عبور؟',
                     style: AppTextStyles.caption.copyWith(
                       color: AppColors.accentDark,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
