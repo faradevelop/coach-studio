@@ -1,4 +1,4 @@
-import 'package:coach_studio/features/workout_programs/presentation/widgets/exercise_config/exercise_config_parser.dart';
+import 'package:coach_studio/core/utils/exercise_config_parser.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
