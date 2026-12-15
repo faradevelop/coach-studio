@@ -4,6 +4,8 @@ import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
+import 'package:coach_studio/core/utils/exercise_config_parser.dart';
+import 'package:coach_studio/core/utils/tempo_input_formatter.dart';
 import 'package:coach_studio/core/widgets/buttons/app_button.dart';
 import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
 import 'package:coach_studio/core/widgets/inputs/app_number_picker.dart';
@@ -16,7 +18,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'exercise_config_common_widgets.dart';
 import 'exercise_config_models.dart';
-import 'exercise_config_parser.dart';
 
 /// Shared "configure exercise" form used by BOTH the add-exercise wizard
 /// (create) and the edit page.
@@ -328,7 +329,12 @@ class _ExerciseConfigFormState extends State<ExerciseConfigForm> {
       children: [
         const ExerciseConfigSectionLabel(text: 'جزئیات بیشتر'),
         const SizedBox(height: 16),
-        AppTextField(controller: draft.tempo, label: 'تمپو'),
+        AppTextField(
+          controller: draft.tempo,
+          label: 'تمپو',
+          keyboardType: TextInputType.number,
+          inputFormatters: [TempoInputFormatter()],
+        ),
         const SizedBox(height: 12),
         AppTextField(
           controller: draft.description,
