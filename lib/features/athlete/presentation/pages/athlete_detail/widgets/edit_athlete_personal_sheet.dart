@@ -89,7 +89,7 @@ class _EditAthletePersonalSheetState extends State<EditAthletePersonalSheet> {
   String? _validatePhone(String? v) {
     final value = AppNumberFormatter.toEnglish(v).trim();
     if (value.isEmpty) return null;
-    if (value.length > 30 || !RegExp(r'^[0-9+\-\s()]+$').hasMatch(value)) {
+    if (value.length < 11 || !RegExp(r'^[0-9+\-\s()]+$').hasMatch(value)) {
       return 'شماره تماس معتبر نیست';
     }
     return null;
