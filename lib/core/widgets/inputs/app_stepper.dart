@@ -68,9 +68,9 @@ class AppStepper extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _StepperButton(
-                icon: HugeIcons.strokeRoundedMinusSign,
-                enabled: canDecrement,
-                onTap: _decrement,
+                icon: HugeIcons.strokeRoundedPlusSign,
+                enabled: canIncrement,
+                onTap: _increment,
               ),
               Spacer(),
               SizedBox(
@@ -87,9 +87,9 @@ class AppStepper extends StatelessWidget {
               ),
               Spacer(),
               _StepperButton(
-                icon: HugeIcons.strokeRoundedPlusSign,
-                enabled: canIncrement,
-                onTap: _increment,
+                icon: HugeIcons.strokeRoundedMinusSign,
+                enabled: canDecrement,
+                onTap: _decrement,
               ),
             ],
           ),
@@ -131,6 +131,7 @@ class _StepperButton extends StatelessWidget {
             child: HugeIcon(
               icon: icon,
               size: 16,
+              strokeWidth: 2,
               color: enabled
                   ? AppColors.secondaryDark
                   : AppColors.textPrimary.withValues(alpha: 0.28),
