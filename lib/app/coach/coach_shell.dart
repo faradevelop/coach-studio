@@ -1,5 +1,7 @@
 import 'dart:ui' show ImageFilter;
 
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
@@ -9,7 +11,6 @@ import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hugeicons/hugeicons.dart';
 
 class ScaffoldWithBottomNav extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
@@ -66,14 +67,11 @@ class GlassBottomNav extends StatelessWidget {
 
   // Order MUST match the StatefulShellBranch order in AppRouter.
   static const List<_NavItemData> _items = [
-    _NavItemData(name: 'داشبورد', icon: HugeIcons.strokeRoundedHome04),
-    _NavItemData(name: 'برنامه‌ها', icon: HugeIcons.strokeRoundedTask01),
-    _NavItemData(
-      name: 'ورزشکارها',
-      icon: HugeIcons.strokeRoundedUserMultiple02,
-    ),
-    _NavItemData(name: 'حرکات', icon: HugeIcons.strokeRoundedDumbbell01),
-    _NavItemData(name: 'تنظیمات', icon: HugeIcons.strokeRoundedSettings01),
+    _NavItemData(name: 'داشبورد', icon: AppIcons.dashboard),
+    _NavItemData(name: 'برنامه‌ها', icon: AppIcons.programs),
+    _NavItemData(name: 'ورزشکارها', icon: AppIcons.athletes),
+    _NavItemData(name: 'حرکات', icon: AppIcons.dumbbell),
+    _NavItemData(name: 'تنظیمات', icon: AppIcons.settings),
   ];
 
   @override
@@ -150,7 +148,7 @@ class _NavButton extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                HugeIcon(
+                AppIcon(
                   icon: data.icon,
                   size: selected ? 18 : 19,
                   color: selected
@@ -200,7 +198,7 @@ class _NavButton extends StatelessWidget {
 }
 
 class _NavItemData {
-  final List<List<dynamic>> icon;
+  final AppIconData icon;
   final String name;
 
   const _NavItemData({required this.icon, required this.name});

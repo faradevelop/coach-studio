@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
@@ -7,7 +9,6 @@ import 'package:coach_studio/features/settings/presentation/widgets/logout_confi
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hugeicons/hugeicons.dart';
 
 /// Admin layout: side rail on tablet/desktop (extended on desktop),
 /// bottom bar on narrow screens. Two destinations: Exercises, Coaches.
@@ -31,8 +32,8 @@ class AdminShell extends StatelessWidget {
     }
   }
 
-  Widget _icon(dynamic icon, Color color) =>
-      HugeIcon(icon: icon, size: 22, color: color);
+  Widget _icon(AppIconData icon, Color color) =>
+      AppIcon(icon: icon, size: 22, color: color);
 
   @override
   Widget build(BuildContext context) {
@@ -52,32 +53,17 @@ class AdminShell extends StatelessWidget {
                   i == 2 ? _logout(context) : _select(i),
               destinations: [
                 NavigationDestination(
-                  icon: _icon(
-                    HugeIcons.strokeRoundedDumbbell01,
-                    AppColors.textPrimary,
-                  ),
-                  selectedIcon: _icon(
-                    HugeIcons.strokeRoundedDumbbell01,
-                    AppColors.primary,
-                  ),
+                  icon: _icon(AppIcons.dumbbell, AppColors.textPrimary),
+                  selectedIcon: _icon(AppIcons.dumbbell, AppColors.primary),
                   label: 'تمرین‌ها',
                 ),
                 NavigationDestination(
-                  icon: _icon(
-                    HugeIcons.strokeRoundedUserAccount,
-                    AppColors.textPrimary,
-                  ),
-                  selectedIcon: _icon(
-                    HugeIcons.strokeRoundedUserAccount,
-                    AppColors.primary,
-                  ),
+                  icon: _icon(AppIcons.account, AppColors.textPrimary),
+                  selectedIcon: _icon(AppIcons.account, AppColors.primary),
                   label: 'مربی‌ها',
                 ),
                 NavigationDestination(
-                  icon: _icon(
-                    HugeIcons.strokeRoundedLogoutCircle02,
-                    AppColors.textPrimary,
-                  ),
+                  icon: _icon(AppIcons.logout, AppColors.textPrimary),
                   label: 'خروج',
                 ),
               ],
@@ -113,35 +99,20 @@ class AdminShell extends StatelessWidget {
                     child: IconButton(
                       tooltip: 'خروج از حساب',
                       onPressed: () => _logout(context),
-                      icon: _icon(
-                        HugeIcons.strokeRoundedLogoutCircle02,
-                        AppColors.textPrimary,
-                      ),
+                      icon: _icon(AppIcons.logout, AppColors.textPrimary),
                     ),
                   ),
                 ),
               ),
               destinations: [
                 NavigationRailDestination(
-                  icon: _icon(
-                    HugeIcons.strokeRoundedDumbbell01,
-                    AppColors.textPrimary,
-                  ),
-                  selectedIcon: _icon(
-                    HugeIcons.strokeRoundedDumbbell01,
-                    AppColors.primary,
-                  ),
+                  icon: _icon(AppIcons.dumbbell, AppColors.textPrimary),
+                  selectedIcon: _icon(AppIcons.dumbbell, AppColors.primary),
                   label: const Text('تمرین‌ها'),
                 ),
                 NavigationRailDestination(
-                  icon: _icon(
-                    HugeIcons.strokeRoundedUserAccount,
-                    AppColors.textPrimary,
-                  ),
-                  selectedIcon: _icon(
-                    HugeIcons.strokeRoundedUserAccount,
-                    AppColors.primary,
-                  ),
+                  icon: _icon(AppIcons.account, AppColors.textPrimary),
+                  selectedIcon: _icon(AppIcons.account, AppColors.primary),
                   label: const Text('مربی‌ها'),
                 ),
               ],
