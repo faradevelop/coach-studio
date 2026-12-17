@@ -3,19 +3,21 @@ import 'dart:async';
 import 'package:coach_studio/app/routing/app_route_names.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
+import 'package:coach_studio/core/theme/app_radius.dart';
+import 'package:coach_studio/core/theme/app_shadows.dart';
 import 'package:coach_studio/core/theme/app_spacing.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
-import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
+import 'package:coach_studio/core/widgets/display/app_header.dart';
+import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/core/widgets/feedback/app_error_state.dart';
 import 'package:coach_studio/core/widgets/inputs/custom_search_bar.dart';
-import 'package:coach_studio/core/widgets/navigation/custom_app_bar.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:coach_studio/core/widgets/responsive/responsive_grid.dart';
-import 'package:coach_studio/features/athlete/domain/entities/athlete_summary.dart';
 import 'package:coach_studio/features/athlete/presentation/cubit/athlete_cubit.dart';
 import 'package:coach_studio/features/athlete/presentation/cubit/athlete_state.dart';
 import 'package:coach_studio/features/athlete/presentation/widgets/athlete_card.dart';
 import 'package:coach_studio/features/athlete/presentation/widgets/athlete_filter_bar.dart';
+import 'package:coach_studio/features/athlete/presentation/widgets/create_athlete_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -44,6 +46,9 @@ class _AthleteListPageState extends State<AthleteListPage> {
     });
   }
 
+  Future<void> _createAthlete(BuildContext context) =>
+      CreateAthleteSheet.show(context);
+
   @override
   void dispose() {
     _debounce?.cancel();
@@ -54,66 +59,64 @@ class _AthleteListPageState extends State<AthleteListPage> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14),
-        child: BlocBuilder<AthleteCubit, AthleteState>(
-          builder: (context, state) {
-            final cubit = context.read<AthleteCubit>();
-            final filter = cubit.filter;
-            final showTools =
-                state is AthleteLoaded &&
-                (state.athletes.isNotEmpty || !filter.isDefault);
+      child: BlocBuilder<AthleteCubit, AthleteState>(
+        builder: (context, state) {
+          final cubit = context.read<AthleteCubit>();
+          final filter = cubit.filter;
+          final showTools =
+              state is AthleteLoaded &&
+              (state.athletes.isNotEmpty || !filter.isDefault);
 
-            return Column(
-              children: [
-                MaxWidthBox(
-                  maxWidth: AppContentWidth.shell,
-                  child: CustomAppBar(
-                    onPressed: () =>
-                        context.pushNamed(AppRouteNames.createAthlete),
-                    title: 'ورزشکارها',
-                  ),
+          return Column(
+            children: [
+              MaxWidthBox(
+                maxWidth: AppContentWidth.shell,
+                child: AppHeader(
+                  title: 'ورزشکاران',
+                  subTitle: 'مدیریت شاگردان و برنامه‌های فعال',
+                  action: _AddButton(onTap: () => _createAthlete(context)),
                 ),
-                const SizedBox(height: AppSpacing.lg),
-                if (state is AthleteLoaded && state.summary != null) ...[
-                  _SummaryRow(summary: state.summary!),
-                  const SizedBox(height: 12),
-                ],
-                if (showTools) ...[
-                  CustomSearchBar(
-                    hint: 'جستجو...',
+              ),
+              const SizedBox(height: 6),
+              if (showTools) ...[
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: CustomSearchBar(
+                    hint: 'جستجو بر اساس نام یا شماره تماس...',
                     controller: _searchController,
                     onChanged: _onSearchChanged,
                   ),
-                  const SizedBox(height: 10),
-                  AthleteFilterBar(
-                    filter: filter,
-                    onChanged: cubit.applyFilter,
-                  ),
-                ],
-                Expanded(
-                  child: switch (state) {
-                    AthleteLoading() => Center(
-                      child: LoadingAnimationWidget.hexagonDots(
-                        color: AppColors.primary,
-                        size: 40,
-                      ),
+                ),
+                const SizedBox(height: 10),
+                AthleteFilterBar(filter: filter, onChanged: cubit.applyFilter),
+              ],
+              Expanded(
+                child: switch (state) {
+                  AthleteLoading() => Center(
+                    child: LoadingAnimationWidget.hexagonDots(
+                      color: AppColors.primary,
+                      size: 40,
                     ),
-                    AthleteLoaded(:final athletes) =>
-                      athletes.isEmpty
-                          ? (filter.isDefault
-                                ? const _EmptyAthletes()
-                                : const Center(
-                                    child: Text(
-                                      'ورزشکاری یافت نشد!',
-                                      style: TextStyle(
-                                        color: AppColors.textSecondary,
-                                        fontSize: 15,
-                                      ),
+                  ),
+                  AthleteLoaded(:final athletes) =>
+                    athletes.isEmpty
+                        ? (filter.isDefault
+                              ? const _EmptyAthletes()
+                              : const Center(
+                                  child: Text(
+                                    'ورزشکاری یافت نشد!',
+                                    style: TextStyle(
+                                      color: AppColors.textSecondary,
+                                      fontSize: 15,
                                     ),
-                                  ))
-                          : RefreshIndicator(
-                              onRefresh: cubit.refresh,
+                                  ),
+                                ))
+                        : RefreshIndicator(
+                            onRefresh: cubit.refresh,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                              ),
                               child: ResponsiveGrid(
                                 breakpoints: const [
                                   ResponsiveGridBreakpoint(
@@ -129,21 +132,21 @@ class _AthleteListPageState extends State<AthleteListPage> {
                                     columns: 3,
                                   ),
                                 ],
-                                itemExtent: 120,
-                                mainAxisSpacing: 4,
+                                itemExtent: AthleteCard.extent,
+                                mainAxisSpacing: 0,
                                 physics: const AlwaysScrollableScrollPhysics(),
                                 padding: const EdgeInsets.fromLTRB(
                                   0,
-                                  12,
+                                  8,
                                   0,
-                                  90,
+                                  100,
                                 ),
                                 itemCount: athletes.length,
                                 itemBuilder: (context, index) {
                                   final athlete = athletes[index];
                                   return AthleteCard(
                                     athlete: athlete,
-                                    onTap: () => context.pushNamed(
+                                    onEdit: () => context.pushNamed(
                                       AppRouteNames.athleteDetail,
                                       pathParameters: {'athleteId': athlete.id},
                                     ),
@@ -151,37 +154,56 @@ class _AthleteListPageState extends State<AthleteListPage> {
                                 },
                               ),
                             ),
-                    AthleteError() => AppErrorState(
-                      onRetry: cubit.loadAthletes,
-                    ),
-                    AthleteInitial() => const SizedBox(),
-                  },
-                ),
-              ],
-            );
-          },
-        ),
+                          ),
+                  AthleteError() => AppErrorState(onRetry: cubit.loadAthletes),
+                  AthleteInitial() => const SizedBox(),
+                },
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 }
 
-class _SummaryRow extends StatelessWidget {
-  final AthleteSummary summary;
-  const _SummaryRow({required this.summary});
+class _AddButton extends StatelessWidget {
+  final VoidCallback onTap;
+  const _AddButton({required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          AppInfoChip(text: 'کل: ${summary.total}'),
-          AppInfoChip(text: 'فعال: ${summary.active}'),
-          AppInfoChip(text: 'بایگانی: ${summary.archived}'),
-        ],
+    return PressableScale(
+      onTap: onTap,
+      semanticLabel: 'افزودن ورزشکار',
+      child: Container(
+        height: 46,
+        padding: const EdgeInsets.only(left: 14, right: 12),
+        decoration: BoxDecoration(
+          gradient: AppColors.ctaGradient,
+          borderRadius: BorderRadius.circular(AppRadius.md + 7),
+          boxShadow: AppShadows.primaryGlow,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            HugeIcon(
+              icon: HugeIcons.strokeRoundedAdd01,
+              size: 20,
+              color: AppColors.onPrimary,
+              strokeWidth: 2.4,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              'افزودن',
+              style: AppTextStyles.button.copyWith(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                decoration: TextDecoration.none,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -216,7 +238,7 @@ class _EmptyAthletes extends StatelessWidget {
             Text('ورزشکاری وجود ندارد!', style: AppTextStyles.titleMedium),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'با کلیک روی  +  اولین ورزشکار را اضافه کنید',
+              'با کلیک روی  افزودن  اولین ورزشکار را اضافه کنید',
               style: AppTextStyles.subtitle,
               textAlign: TextAlign.center,
             ),

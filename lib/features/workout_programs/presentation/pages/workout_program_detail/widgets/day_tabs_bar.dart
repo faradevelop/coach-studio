@@ -165,12 +165,12 @@ class DayTab extends StatelessWidget {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 260),
       curve: Curves.easeOutCubic,
-      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
       decoration: BoxDecoration(
-        color: isSelected ? AppColors.primarySoft : AppColors.surface,
+        color: isSelected ? AppColors.secondarySoft : AppColors.surface,
         borderRadius: BorderRadius.circular(AppRadius.full),
         border: Border.all(
-          color: isSelected ? AppColors.primary : AppColors.outline,
+          color: isSelected ? AppColors.accent : AppColors.outline,
           width: 1.2,
         ),
       ),
@@ -178,12 +178,12 @@ class DayTab extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         style: AppTextStyles.caption.copyWith(
           letterSpacing: 0.2,
-          fontWeight: FontWeight.w500,
+          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
           color: isSelected
-              ? AppColors.primary
+              ? AppColors.accentDark
               : AppColors.textPrimary.withValues(alpha: 0.78),
         ),
-        child: Text('روز ${day.persianNumber}'),
+        child: Text('روز  ${day.persianNumber}'),
       ),
     );
   }
@@ -204,13 +204,13 @@ class _DeleteBadge extends StatelessWidget {
         height: 20,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: AppColors.error,
+          color: AppColors.rose,
           shape: BoxShape.circle,
           border: Border.all(color: Colors.white, width: 1.4),
           boxShadow: [
             BoxShadow(
-              color: AppColors.error.withValues(alpha: 0.4),
-              blurRadius: 6,
+              color: AppColors.roseLight,
+              blurRadius: 4,
               offset: const Offset(0, 2),
             ),
           ],
@@ -221,7 +221,7 @@ class _DeleteBadge extends StatelessWidget {
   }
 }
 
-/// 28px round tappable shell shared by the add / done buttons.
+/// 30px round tappable shell shared by the add / done buttons.
 class _RoundActionButton extends StatelessWidget {
   final VoidCallback? onTap;
   final BoxDecoration decoration;
@@ -239,8 +239,7 @@ class _RoundActionButton extends StatelessWidget {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: Container(
-        width: 28,
-        height: 28,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7.5),
         alignment: Alignment.center,
         decoration: decoration,
         child: child,
@@ -257,19 +256,33 @@ class _AddDayButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = enabled ? AppColors.secondary : AppColors.accent;
+    final color = enabled ? AppColors.textMuted : AppColors.outline;
 
     return _RoundActionButton(
       onTap: enabled ? onTap : null,
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border.all(color: color, width: 0.7),
-        borderRadius: BorderRadius.circular(AppRadius.full),
+        color: Colors.transparent,
+        border: Border.all(color: AppColors.outlineStrong, width: 1.2),
+        borderRadius: BorderRadius.circular(AppRadius.md + 2),
       ),
-      child: HugeIcon(
-        icon: HugeIcons.strokeRoundedAdd01,
-        size: 18,
-        color: color,
+      child: Row(
+        children: [
+          HugeIcon(
+            icon: HugeIcons.strokeRoundedAdd01,
+            size: 16,
+            color: color,
+            strokeWidth: 2,
+          ),
+          SizedBox(width: 4),
+          Text(
+            'روز جدید',
+            style: AppTextStyles.caption.copyWith(
+              letterSpacing: 0.2,
+              fontWeight: enabled ? FontWeight.w700 : FontWeight.w500,
+              color: color,
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -28,6 +28,33 @@ class AppShadows {
     ),
   ];
 
+  /// Two-layer "bento" elevation (wide soft layer + tight contact layer) for
+  /// large content cards such as the settings info card and action tiles.
+  static final List<BoxShadow> bento = [
+    BoxShadow(
+      color: AppColors.textPrimary.withValues(alpha: 0.06),
+      blurRadius: 32,
+      spreadRadius: -8,
+      offset: const Offset(0, 12),
+    ),
+    BoxShadow(
+      color: AppColors.textPrimary.withValues(alpha: 0.03),
+      blurRadius: 6,
+      spreadRadius: -1,
+      offset: const Offset(0, 2),
+    ),
+  ];
+
+  /// Soft, deep shadow under identity cards (settings profile card).
+  static final List<BoxShadow> identity = [
+    BoxShadow(
+      color: AppColors.textPrimary.withValues(alpha: 0.09),
+      blurRadius: 40,
+      spreadRadius: -12,
+      offset: const Offset(0, 18),
+    ),
+  ];
+
   /// Slightly stronger elevation for important floating surfaces.
   ///
   /// Used for floating navigation, dialogs and bottom sheets.
@@ -37,6 +64,26 @@ class AppShadows {
       blurRadius: 16,
       spreadRadius: -2,
       offset: const Offset(0, 6),
+    ),
+  ];
+
+  /// Soft, wide shadow under the dashboard hero card.
+  static final List<BoxShadow> hero = [
+    BoxShadow(
+      color: AppColors.textPrimary.withValues(alpha: 0.08),
+      blurRadius: 40,
+      spreadRadius: -12,
+      offset: const Offset(0, 18),
+    ),
+  ];
+
+  /// Floating bottom-navigation "island".
+  static final List<BoxShadow> island = [
+    BoxShadow(
+      color: AppColors.textPrimary.withValues(alpha: 0.22),
+      blurRadius: 44,
+      spreadRadius: -10,
+      offset: const Offset(0, 20),
     ),
   ];
 
@@ -53,6 +100,17 @@ class AppShadows {
       blurRadius: 10,
       spreadRadius: -2,
       offset: const Offset(0, 4),
+    ),
+  ];
+
+  /// Strong orange "aura" for gradient CTAs (hero action, submit buttons,
+  /// active nav pill, brand badge).
+  static final List<BoxShadow> orangeAura = [
+    BoxShadow(
+      color: AppColors.primary.withValues(alpha: 0.45),
+      blurRadius: 28,
+      spreadRadius: -6,
+      offset: const Offset(0, 14),
     ),
   ];
 

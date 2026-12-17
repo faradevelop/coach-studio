@@ -3,30 +3,49 @@ import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/buttons/app_button.dart';
-import 'package:coach_studio/core/widgets/dialogs/app_dialog.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
+import 'package:coach_studio/core/widgets/sheets/app_form_bottom_sheet.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Pops the selected target day (int), or null when cancelled.
-class MoveToDayDialog extends StatefulWidget {
+/// Lets the user pick the target day of a move and confirm it.
+///
+/// Resolves to the selected day (int), or `null` when cancelled / dismissed.
+class MoveToDaySheet extends StatefulWidget {
   final int currentDay;
   final int totalDays;
 
   /// day -> number of exercises already on that day.
   final Map<int, int> exerciseCounts;
 
-  const MoveToDayDialog({
+  const MoveToDaySheet({
     super.key,
     required this.currentDay,
     required this.totalDays,
     required this.exerciseCounts,
   });
 
+  static Future<int?> show(
+    BuildContext context, {
+    required int currentDay,
+    required int totalDays,
+    required Map<int, int> exerciseCounts,
+  }) {
+    return AppFormBottomSheet.show<int>(
+      context: context,
+      builder: (_) => MoveToDaySheet(
+        currentDay: currentDay,
+        totalDays: totalDays,
+        exerciseCounts: exerciseCounts,
+      ),
+    );
+  }
+
   @override
-  State<MoveToDayDialog> createState() => _MoveToDayDialogState();
+  State<MoveToDaySheet> createState() => _MoveToDaySheetState();
 }
 
-class _MoveToDayDialogState extends State<MoveToDayDialog> {
+class _MoveToDaySheetState extends State<MoveToDaySheet> {
   int? _selected;
 
   @override
@@ -36,62 +55,45 @@ class _MoveToDayDialogState extends State<MoveToDayDialog> {
         if (d != widget.currentDay) d,
     ];
 
-    return AppDialog(
-      padding: const EdgeInsets.fromLTRB(22, 26, 22, 20),
+    return AppFormBottomSheet(
+      icon: HugeIcon(
+        icon: HugeIcons.strokeRoundedArrowDataTransferHorizontal,
+        size: 24,
+        color: AppColors.primary,
+        strokeWidth: 1.8,
+      ),
+      title: 'انتقال تمرین',
+      subtitle: 'تمرین به انتهای روز انتخاب‌شده اضافه می‌شود',
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-            'انتقال تمرین',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 19,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'تمرین به انتهای روز انتخاب‌شده اضافه می‌شود.',
-            textAlign: TextAlign.center,
-            style: AppTextStyles.subtitle,
-          ),
-          const SizedBox(height: 18),
-          Flexible(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  for (final day in days)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: _DayOptionTile(
-                        day: day,
-                        count: widget.exerciseCounts[day] ?? 0,
-                        isSelected: _selected == day,
-                        onTap: () => setState(() => _selected = day),
-                      ),
-                    ),
-                ],
+          for (final day in days)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: _DayOptionTile(
+                day: day,
+                count: widget.exerciseCounts[day] ?? 0,
+                isSelected: _selected == day,
+                onTap: () => setState(() => _selected = day),
               ),
             ),
-          ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
           Row(
             children: [
               Expanded(
                 child: AppButton(
                   text: 'انصراف',
-                  variant: AppButtonVariant.secondary,
-                  size: AppButtonSize.compact,
+                  variant: AppButtonVariant.neutral,
+                  textStyle: AppButton.sheetLabel,
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Expanded(
                 child: AppButton(
                   text: 'انتقال',
-                  size: AppButtonSize.compact,
+                  variant: AppButtonVariant.dark,
+                  textStyle: AppButton.sheetLabel,
                   // Disabled until a day is chosen.
                   onPressed: _selected == null
                       ? null
@@ -129,7 +131,6 @@ class _DayOptionTile extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
-          // Radio indicator
           AnimatedContainer(
             duration: const Duration(milliseconds: 160),
             width: 22,

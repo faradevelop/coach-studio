@@ -32,9 +32,8 @@ class WizardStepper extends StatelessWidget {
 
     return MaxWidthBox(
       maxWidth: AppContentWidth.form,
-      child: Container(
+      child: SizedBox(
         height: 110,
-        padding: EdgeInsets.symmetric(horizontal: 6),
         child: Theme(
           data: theme.copyWith(
             canvasColor: Colors.transparent,
@@ -74,11 +73,12 @@ class WizardStepper extends StatelessWidget {
               return HugeIcon(
                 icon: icon,
                 size: 20,
+                strokeWidth: 1.7,
                 color: isCompleted
                     ? AppColors.onPrimary
                     : index == activeIndex
                     ? AppColors.primary
-                    : AppColors.textMuted.withValues(alpha: 0.6),
+                    : AppColors.textDisabled,
               );
             },
 
@@ -99,16 +99,16 @@ class WizardStepper extends StatelessWidget {
     final isActive = index <= activeIndex;
 
     final backgroundColor = isCompleted
-        ? AppColors.accent
-        : isCurrent
-        ? AppColors.primaryLight.withValues(alpha: 0.3)
-        : AppColors.surface;
+        ? AppColors.secondaryLight
+        : (isCurrent
+              ? AppColors.primaryLight.withValues(alpha: 0.3)
+              : AppColors.surface);
 
     final borderColor = isCompleted
         ? Colors.transparent
-        : isCurrent
-        ? AppColors.primaryLight.withValues(alpha: 0.3)
-        : AppColors.outline;
+        : (isCurrent
+              ? AppColors.primaryLight.withValues(alpha: 0.3)
+              : AppColors.disabled);
 
     return Step(
       title: const SizedBox.shrink(),
@@ -130,8 +130,10 @@ class WizardStepper extends StatelessWidget {
           : StepState.disabled,
       stepStyle: StepStyle(
         color: backgroundColor,
-        border: Border.all(color: borderColor, width: 1.5),
-        connectorColor: isCompleted ? AppColors.accent : AppColors.outline,
+        border: Border.all(color: borderColor, width: 1.2),
+        connectorColor: isCompleted
+            ? AppColors.secondaryLight
+            : AppColors.disabled,
         connectorThickness: 1.5,
       ),
     );

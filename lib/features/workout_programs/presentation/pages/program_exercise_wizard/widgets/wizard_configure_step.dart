@@ -6,12 +6,13 @@ import 'package:coach_studio/features/workout_programs/presentation/widgets/exer
 import 'package:coach_studio/features/workout_programs/presentation/widgets/exercise_config/exercise_config_models.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 /// Step 3 of the add-exercise wizard.
 ///
 /// Pure adapter: maps [ProgramExerciseWizardState] into the shared
 /// [ExerciseConfigForm] and persists its result through the wizard cubit.
+/// On success it closes the sheet, returning the day the exercise was added
+/// to so the details page can switch to it.
 class WizardConfigureStep extends StatelessWidget {
   const WizardConfigureStep({super.key});
 
@@ -51,6 +52,7 @@ class WizardConfigureStep extends StatelessWidget {
     ExerciseConfigResult result,
   ) async {
     final cubit = context.read<ProgramExerciseWizardCubit>();
+    final navigator = Navigator.of(context);
 
     cubit.setSets(result.sets.toString());
     cubit.setRest(result.restSeconds.toString());
@@ -64,9 +66,8 @@ class WizardConfigureStep extends StatelessWidget {
       );
     }
 
+    final day = cubit.state.day;
     final success = await cubit.submit();
-
-    if (!context.mounted) return;
 
     if (!success) {
       sl<AppNotification>().error('ایجاد تمرین ناموفق بود.');
@@ -74,7 +75,7 @@ class WizardConfigureStep extends StatelessWidget {
     }
 
     sl<AppNotification>().success('تمرین با موفقیت ایجاد شد.');
-    context.pop();
+    if (navigator.mounted) navigator.pop(day);
   }
 
   @override

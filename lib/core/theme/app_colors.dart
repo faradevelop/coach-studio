@@ -63,6 +63,15 @@ abstract final class AppPalette {
   static const Color gray800 = Color(0xFF2D343D);
   static const Color gray900 = Color(0xFF1A1F26);
 
+  // ── Rose — soft-danger hue (session actions such as sign-out). Warmer
+  //    and gentler than the hard `red` status hue below. ───────────────
+  static const Color rose50 = Color(0xFFFFF1F2);
+  static const Color rose100 = Color(0xFFFFE4E6);
+  static const Color rose400 = Color(0xFFFB7185);
+  static const Color rose500 = Color(0xFFF43F5E);
+  static const Color rose600 = Color(0xFFE11D48);
+  static const Color rose700 = Color(0xFFBE123C);
+
   // ── Status hues (600/700 = filled on light, 800 = text on soft tint,
   //    400 = filled on dark). White text on every 600/700 value ≥ 4.8:1.
   static const Color green400 = Color(0xFF3DBE8B);
@@ -94,6 +103,9 @@ abstract final class AppPalette {
 ///                strong text, dark surfaces.
 ///  * accent    — Sky blue: supportive highlights, secondary CTAs, decorative
 ///                fills. NOT a status color (see [info]).
+///  * rose      — Soft danger: sign-out and other "leave / end" actions that
+///                are serious but not destructive of data (see [error] for
+///                hard failures and data deletion).
 ///  * state colors (success / info / warning / error) are independent of
 ///    the brand colors, so a brand change never alters their meaning.
 ///
@@ -114,6 +126,13 @@ abstract final class AppColors {
   static const Color primaryLight =
       AppPalette.orange300; // gradient start / glow
   static const Color primarySoft = AppPalette.orange50; // tinted fill
+
+  /// Deep end of the CTA gradient (darker than [primary], lighter than
+  /// [primaryDark]).
+  static const Color primaryDeep = AppPalette.orange600;
+
+  /// Bright end of the CTA gradient (lighter than [primary]).
+  static const Color primaryBright = AppPalette.orange400;
 
   /// Navy on orange = 5.1:1. White on #F47738 is only 2.8:1 (fails AA).
   /// To restore white labels (brand preference), set this to
@@ -137,6 +156,23 @@ abstract final class AppColors {
 
   /// Navy on sky = 6.6:1.
   static const Color onAccent = AppPalette.navy800;
+
+  // ── Rose (soft danger) ───────────────────────────────────
+  /// Fills and icons (button fill, icon glyph, weak-strength bar).
+  static const Color rose = AppPalette.rose500;
+
+  /// Text on light surfaces and pressed state (≈4.7:1 on white).
+  static const Color roseDark = AppPalette.rose600;
+
+  /// Quiet glyphs on [roseSoft] (e.g. trailing chevrons).
+  static const Color roseLight = AppPalette.rose400;
+
+  /// Tinted fill behind rose icons.
+  static const Color roseSoft = AppPalette.rose50;
+
+  /// White on [rose] is ≈3.7:1: acceptable for bold 13px+ labels (same
+  /// trade-off as [onPrimary]); switch the fill to [roseDark] for AA.
+  static const Color onRose = AppPalette.gray0;
 
   // ── Neutrals: surfaces ───────────────────────────────────
   static const Color background = AppPalette.gray50; // page background
@@ -196,6 +232,22 @@ abstract final class AppColors {
     colors: [secondaryLight, secondaryDark],
   );
 
+  /// Primary call-to-action surface (hero action, submit buttons, active
+  /// nav pill). Runs right → left (physical), matching the RTL design:
+  /// deep orange on the right edge, bright orange on the left edge.
+  static const LinearGradient ctaGradient = LinearGradient(
+    begin: Alignment.centerRight,
+    end: Alignment.centerLeft,
+    colors: [primaryDeep, primary, primaryBright],
+  );
+
+  /// Brand badge (top-bar logo tile): bright → deep, top-left → bottom-right.
+  static const LinearGradient brandBadgeGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [primaryBright, primary, primaryDeep],
+  );
+
   // ── Translucent tints ────────────────────────────────────
   /// Decorative background tint (primary @ 10%). Const-compatible literal;
   /// keep in sync with [primary].
@@ -225,6 +277,9 @@ abstract final class AppColors {
 ///    because dark navy would vanish on dark surfaces;
 ///  * state colors move to their lighter 400 steps;
 ///  * contrast ≥ 4.5:1 for text on [background] and [surface].
+///
+/// NOTE: the `rose*` tokens have no dark counterpart yet; add them when the
+/// dark theme is actually implemented.
 abstract final class AppDarkColors {
   AppDarkColors._();
 

@@ -3,14 +3,17 @@ import 'dart:async';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
-import 'package:coach_studio/core/widgets/dialogs/delete_dialog.dart';
+import 'package:coach_studio/core/theme/app_colors.dart';
+import 'package:coach_studio/core/widgets/buttons/app_button.dart';
 import 'package:coach_studio/core/widgets/display/app_reorderable.dart';
 import 'package:coach_studio/core/widgets/display/drag_auto_scroller.dart';
+import 'package:coach_studio/core/widgets/sheets/app_confirm_bottom_sheet.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/program_exercise_details.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_state.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -86,17 +89,37 @@ class _DayExercisesTabsState extends State<DayExercisesTabs> {
   }
 
   Future<void> _confirmDeleteDay(int day) async {
-    final result = await showDialog<bool>(
+    final confirmed = await AppConfirmBottomSheet.show(
       context: context,
-      builder: (_) => DeleteDialog(
-        itemName: '',
-        title: 'روز ${day.persianNumber}',
-        message:
-            'با حذف روز ${day.persianNumber}، تمام تمرین‌های ثبت‌ شده برای این روز نیز حذف خواهند شد. آیا مطمئن هستید؟',
+      icon: HugeIcon(
+        icon: HugeIcons.strokeRoundedDelete02,
+        size: 28,
+        color: AppColors.rose,
+        strokeWidth: 2,
       ),
+      iconBackground: AppColors.roseSoft,
+      title: 'حذف روز',
+      message: TextSpan(
+        children: [
+          const TextSpan(text: ' با حذف'),
+          TextSpan(
+            text: ' « روز ${day.persianNumber} » ',
+            style: const TextStyle(
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
+            ),
+          ),
+          const TextSpan(
+            text:
+                'تمام تمرین‌های ثبت‌ شده برای این روز نیز حذف خواهند شد. آیا مطمئن هستید؟',
+          ),
+        ],
+      ),
+      confirmText: 'حذف',
+      confirmVariant: AppButtonVariant.rose,
     );
 
-    if (result != true || !mounted) return;
+    if (confirmed != true || !mounted) return;
 
     final workoutProgramCubit = context.read<WorkoutProgramCubit>();
     final programExerciseCubit = context.read<ProgramExerciseCubit>();

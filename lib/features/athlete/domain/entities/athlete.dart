@@ -61,4 +61,75 @@ class Athlete {
     }
     return years;
   }
+
+  /// Copy with the "personal info" group replaced. Every argument is
+  /// REQUIRED and used as-is (a null clears the optional value), so a
+  /// cleared field can never be silently kept; everything outside the group
+  /// is carried over unchanged.
+  Athlete withPersonalInfo({
+    required String firstName,
+    required String lastName,
+    required Gender? gender,
+    required DateTime? dateOfBirth,
+    required String? phone,
+    required String? email,
+  }) {
+    return Athlete(
+      id: id,
+      coachId: coachId,
+      firstName: firstName,
+      lastName: lastName,
+      gender: gender,
+      dateOfBirth: dateOfBirth,
+      phone: phone,
+      email: email,
+      heightCm: heightCm,
+      weightKg: weightKg,
+      fitnessGoal: fitnessGoal,
+      experienceLevel: experienceLevel,
+      injuries: injuries,
+      physicalLimitations: physicalLimitations,
+      coachNotes: coachNotes,
+      isArchived: isArchived,
+      archivedAt: archivedAt,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
+      currentAssignment: currentAssignment,
+    );
+  }
+
+  /// Copy with the "physical info" group replaced (same contract as
+  /// [withPersonalInfo]).
+  Athlete withPhysicalInfo({
+    required int? heightCm,
+    required double? weightKg,
+    required ProgramGoal? fitnessGoal,
+    required ProgramLevel? experienceLevel,
+    required String? injuries,
+    required String? physicalLimitations,
+    required String? coachNotes,
+  }) {
+    return Athlete(
+      id: id,
+      coachId: coachId,
+      firstName: firstName,
+      lastName: lastName,
+      gender: gender,
+      dateOfBirth: dateOfBirth,
+      phone: phone,
+      email: email,
+      heightCm: heightCm,
+      weightKg: weightKg,
+      fitnessGoal: fitnessGoal,
+      experienceLevel: experienceLevel,
+      injuries: injuries,
+      physicalLimitations: physicalLimitations,
+      coachNotes: coachNotes,
+      isArchived: isArchived,
+      archivedAt: archivedAt,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
+      currentAssignment: currentAssignment,
+    );
+  }
 }

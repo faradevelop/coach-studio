@@ -2,7 +2,7 @@
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
 import 'package:coach_studio/features/workout_programs/domain/enums/training_system.dart';
 
-/// The wizard's 3 steps live ONLY here — never as separate GoRoutes.
+/// The wizard's 3 steps live ONLY here (inside one bottom sheet).
 enum WizardStep { day, selectExercises, configure }
 
 class ExerciseItemConfig {
@@ -52,7 +52,12 @@ class ProgramExerciseWizardState {
     this.errorMessage,
   });
 
-  int get maxSelection => trainingSystem == TrainingSystem.superSet ? 2 : 1;
+  /// How many exercises the chosen system takes. Exhaustive on purpose: a new
+  /// [TrainingSystem] must state its size here.
+  int get maxSelection => switch (trainingSystem) {
+    TrainingSystem.normal => 1,
+    TrainingSystem.superSet => 2,
+  };
 
   bool get canProceedToConfigure => selectedExercises.length == maxSelection;
 

@@ -44,14 +44,14 @@ class AthleteFilter {
 
   const AthleteFilter({
     this.search = '',
-    this.status = AthleteStatus.active,
+    this.status = AthleteStatus.all,
     this.hasProgram,
     this.order = AthleteOrder.nameAsc,
   });
 
   bool get isDefault =>
       search.isEmpty &&
-      status == AthleteStatus.active &&
+      status == AthleteStatus.all &&
       hasProgram == null &&
       order == AthleteOrder.nameAsc;
 

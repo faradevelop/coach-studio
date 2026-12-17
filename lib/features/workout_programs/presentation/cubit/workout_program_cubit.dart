@@ -54,6 +54,11 @@ class WorkoutProgramCubit extends Cubit<WorkoutProgramState> {
     }
   }
 
+  /// Silent reload: keeps the current list on screen (no Loading state) and
+  /// only logs a failure. For changes made outside this cubit (e.g. a
+  /// program assigned to an athlete creates a new program on the Backend).
+  Future<void> refresh() => _refreshQuietly('manual refresh');
+
   /// Applies search / status / goal / level on the server. Returns false when
   /// the request failed (the caller shows the notification). Never replaces
   /// the list with an error state, so a failed search doesn't wipe the page.

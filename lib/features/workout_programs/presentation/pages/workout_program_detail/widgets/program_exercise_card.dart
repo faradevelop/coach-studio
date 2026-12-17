@@ -1,23 +1,22 @@
-import 'package:coach_studio/app/routing/app_route_names.dart';
-import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
-import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
-import 'package:coach_studio/core/widgets/dialogs/delete_dialog.dart';
-import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
+import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/program_exercise.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/program_exercise_details.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
-import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_cubit.dart';
-import 'package:coach_studio/features/workout_programs/presentation/widgets/move_to_day_dialog.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
+import 'package:coach_studio/features/workout_programs/domain/enums/training_system.dart';
+import 'package:coach_studio/features/workout_programs/presentation/widgets/program_exercise_actions/program_exercise_actions.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:material_ui/material_ui.dart';
 
+/// One exercise block (normal or superset) of the selected day.
+///
+/// The card itself is NOT tappable by design: the only action is the "more"
+/// button, which opens the actions sheet (edit / move / delete). Long-press
+/// reordering is provided by the parent reorderable column.
 class ProgramExerciseCard extends StatelessWidget {
   final ProgramExerciseDetails details;
   final WorkoutProgram program;
@@ -32,104 +31,577 @@ class ProgramExerciseCard extends StatelessWidget {
     this.onMoved,
   });
 
+  ProgramExercise get _exercise => details.programExercise;
+
+  /// Same rule as the PDF builder.
+  bool get _isSuperset =>
+      _exercise.trainingSystem == TrainingSystem.superSet &&
+      details.items.length == 2;
+
+  /// Block letter shown on superset rows (A1, A2 / B1, B2 ...).
+  String get _blockLetter =>
+      String.fromCharCode(65 + (_exercise.order - 1) % 26);
+
+  int get _fallbackSets => int.tryParse(_exercise.sets.englishNumber) ?? 0;
+
   @override
   Widget build(BuildContext context) {
-    final programExercise = details.programExercise;
-
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.only(bottom: 14),
       child: AppSurface(
-        radius: AppRadius.md + 4,
-        padding: const EdgeInsets.all(0),
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.md + 5),
-            border: Border(
-              right: BorderSide(color: AppColors.primaryLight, width: 3),
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 26,
-                    height: 26,
-                    decoration: BoxDecoration(
-                      color: AppColors.primaryLight.withValues(alpha: 0.2),
-                      // border: Border.all(color: AppColors.accent, width: 1.2),
-                      borderRadius: BorderRadius.circular(AppRadius.sm + 2),
-                    ),
-                    child: Center(
-                      child: Text(
-                        programExercise.order.persianNumber,
-                        style: AppTextStyles.label.copyWith(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: AppInfoChip(
-                      text: programExercise.trainingSystem.label,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  ExerciseActionsMenu(
-                    program: program,
-                    details: details,
-                    dayCounts: dayCounts,
-                    onMoved: onMoved,
-                  ),
-                ],
+        radius: AppRadius.xxl,
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Header(
+              number: _exercise.order,
+              isSuperset: _isSuperset,
+              itemsCount: details.items.length,
+              onMenuTap: () => ProgramExerciseActions.showMenu(
+                context,
+                program: program,
+                details: details,
+                dayCounts: dayCounts,
+                onMoved: onMoved,
               ),
-              const SizedBox(height: 10),
-
-              for (final itemDetails in details.items) ...[
-                ExerciseItemCard(itemDetails: itemDetails),
-                if (itemDetails == details.items.last)
-                  ExerciseRestLabel(programExercise: programExercise),
-              ],
-            ],
-          ),
+            ),
+            const SizedBox(height: 12),
+            _ItemBox(
+              isNormal: !_isSuperset,
+              items: details.items,
+              letter: _blockLetter,
+              fallbackSets: _fallbackSets,
+            ),
+            const SizedBox(height: 12),
+            _RestBar(rest: _exercise.rest),
+          ],
         ),
       ),
     );
   }
 }
 
-class ExerciseRestLabel extends StatelessWidget {
-  const ExerciseRestLabel({super.key, required this.programExercise});
+// ─────────────────────────────────────────────────────────────────────────
+// Header: number · system chip · [N moves] · menu
+// ─────────────────────────────────────────────────────────────────────────
 
-  final ProgramExercise programExercise;
+class _Header extends StatelessWidget {
+  final int number;
+  final bool isSuperset;
+  final int itemsCount;
+  final VoidCallback onMenuTap;
+
+  const _Header({
+    required this.number,
+    required this.isSuperset,
+    required this.itemsCount,
+    required this.onMenuTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        _NumberBadge(number: number),
+        const SizedBox(width: 10),
+        _SystemChip(isSuperset: isSuperset),
+        const SizedBox(width: 8),
+        Expanded(
+          child: isSuperset
+              ? Text(
+                  '${itemsCount.persianNumber} حرکت پشت‌سرهم',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.caption.copyWith(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                )
+              : const SizedBox.shrink(),
+        ),
+        const SizedBox(width: 8),
+        _MenuButton(onTap: onMenuTap),
+      ],
+    );
+  }
+}
+
+class _NumberBadge extends StatelessWidget {
+  final int number;
+
+  const _NumberBadge({required this.number});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
-      height: 30,
-      padding: EdgeInsets.symmetric(horizontal: 6),
+      width: 32,
+      height: 32,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppColors.accent.withValues(alpha: 0.2),
-        // border: Border.all(color: AppColors.accent, width: 1.2),
+        color: AppColors.secondary,
+        borderRadius: BorderRadius.circular(13),
+      ),
+      child: Text(
+        number.persianNumber,
+        style: AppTextStyles.label.copyWith(
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
+          color: AppColors.onPrimary,
+          height: 1.2,
+        ),
+      ),
+    );
+  }
+}
+
+class _SystemChip extends StatelessWidget {
+  final bool isSuperset;
+
+  const _SystemChip({required this.isSuperset});
+
+  @override
+  Widget build(BuildContext context) {
+    final foreground = isSuperset ? AppColors.primary : AppColors.secondary;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: isSuperset ? AppColors.primarySoft : AppColors.accentSoft,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          isSuperset
+              ? const Icon(
+                  Icons.bolt_rounded,
+                  size: 15,
+                  color: AppColors.primary,
+                )
+              : HugeIcon(
+                  icon: HugeIcons.strokeRoundedLayers01,
+                  size: 14,
+                  color: AppColors.accentDark,
+                  strokeWidth: 2.2,
+                ),
+          const SizedBox(width: 6),
+          Text(
+            isSuperset
+                ? TrainingSystem.superSet.label
+                : TrainingSystem.normal.label,
+            style: AppTextStyles.caption.copyWith(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+              color: foreground,
+              height: 1.3,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MenuButton extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _MenuButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return PressableScale(
+      onTap: onTap,
+      semanticLabel: 'گزینه‌های تمرین',
+      child: Container(
+        width: 32,
+        height: 32,
+        alignment: Alignment.center,
+        decoration: const BoxDecoration(
+          color: AppColors.surfaceVariant,
+          shape: BoxShape.circle,
+        ),
+        child: HugeIcon(
+          icon: HugeIcons.strokeRoundedMoreHorizontal,
+          size: 16,
+          color: AppColors.primary,
+          strokeWidth: 2,
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Bodies
+// ─────────────────────────────────────────────────────────────────────────
+
+class _ItemBox extends StatelessWidget {
+  final List<ProgramExerciseItemDetails> items;
+  final String letter;
+  final int fallbackSets;
+  final bool isNormal;
+
+  const _ItemBox({
+    required this.items,
+    required this.letter,
+    required this.fallbackSets,
+    this.isNormal = true,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: AppColors.background,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.all(
+          color: AppColors.primary.withValues(alpha: 0.2),
+          width: 0.9,
+        ),
+      ),
+      child: Column(
+        children: [
+          for (var i = 0; i < items.length; i++) ...[
+            Padding(
+              padding: const EdgeInsets.all(14),
+              child: _ItemContent(
+                itemDetails: items[i],
+                fallbackSets: fallbackSets,
+                badge: '$letter${i + 1}',
+              ),
+            ),
+            if (i < items.length - 1 && !isNormal)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: const _SupersetLinker(),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _SupersetLinker extends StatelessWidget {
+  const _SupersetLinker();
+
+  @override
+  Widget build(BuildContext context) {
+    final line = Expanded(
+      child: Container(
+        height: 1,
+        color: AppColors.primary.withValues(alpha: 0.2),
+      ),
+    );
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      child: Row(
+        children: [
+          line,
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+            decoration: BoxDecoration(
+              color: AppColors.primarySoft,
+              borderRadius: BorderRadius.circular(AppRadius.full),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.swap_vert_rounded,
+                  size: 12,
+                  color: AppColors.primary,
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  'بلافاصله حرکت بعدی',
+                  style: AppTextStyles.caption.copyWith(
+                    fontSize: 9.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.primary,
+                    height: 1.4,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          line,
+        ],
+      ),
+    );
+  }
+}
+
+/// Name · note · sets chip, then the per-set reps (and tempo when set).
+class _ItemContent extends StatelessWidget {
+  final ProgramExerciseItemDetails itemDetails;
+  final int fallbackSets;
+
+  /// Superset row label (A1, A2 ...). Null for normal blocks.
+  final String? badge;
+
+  const _ItemContent({
+    required this.itemDetails,
+    required this.fallbackSets,
+    this.badge,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final item = itemDetails.item;
+    final note = item.description?.trim();
+    final hasNote = note != null && note.isNotEmpty;
+    final tempo = item.tempo.trim();
+    final hasTempo = tempo.isNotEmpty && tempo != '-';
+    final setsCount = item.reps.isEmpty ? fallbackSets : item.reps.length;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Text(
+                itemDetails.exercise.name,
+                style: AppTextStyles.titleMedium.copyWith(
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w700,
+                  height: 1.35,
+                ),
+              ),
+            ),
+            _SetsChip(count: setsCount),
+          ],
+        ),
+        if (hasNote) ...[
+          const SizedBox(height: 8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(
+                Icons.notes_rounded,
+                size: 13,
+                color: AppColors.accentDark,
+              ),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  note,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 2,
+                  style: AppTextStyles.caption.copyWith(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(
+              'تکرار:',
+              style: AppTextStyles.caption.copyWith(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            for (var i = 0; i < item.reps.length; i++)
+              _RepPill(setIndex: i + 1, reps: item.reps[i]),
+            if (hasTempo) _TempoPill(tempo: tempo),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+// class _LetterBadge extends StatelessWidget {
+//   final String text;
+
+//   const _LetterBadge({required this.text});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Container(
+//       width: 24,
+//       height: 24,
+//       alignment: Alignment.center,
+//       decoration: BoxDecoration(
+//         color: AppColors.primarySoft,
+//         borderRadius: BorderRadius.circular(8),
+//       ),
+//       child: Text(
+//         text,
+//         textDirection: TextDirection.ltr,
+//         style: AppTextStyles.caption.copyWith(
+//           fontSize: 10.5,
+//           fontWeight: FontWeight.w800,
+//           color: AppColors.primary,
+//           height: 1.2,
+//         ),
+//       ),
+//     );
+//   }
+//}
+
+class _SetsChip extends StatelessWidget {
+  final int count;
+
+  const _SetsChip({required this.count});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.outline),
+      ),
+      child: Text(
+        '${count.persianNumber} ست',
+        style: AppTextStyles.caption.copyWith(
+          fontSize: 10.5,
+          fontWeight: FontWeight.w700,
+          color: AppColors.textPrimary,
+          height: 1.3,
+        ),
+      ),
+    );
+  }
+}
+
+class _RepPill extends StatelessWidget {
+  final int setIndex;
+  final String reps;
+
+  const _RepPill({required this.setIndex, required this.reps});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.accentSoft.withValues(alpha: 0.85),
         borderRadius: BorderRadius.circular(AppRadius.sm),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            'ست ${setIndex.persianNumber}:',
+            style: AppTextStyles.caption.copyWith(
+              fontSize: 9.5,
+              fontWeight: FontWeight.w600,
+              color: AppColors.accentDark,
+              height: 1.3,
+            ),
+          ),
+          const SizedBox(width: 4),
+          Text(
+            reps.persianNumber,
+            style: AppTextStyles.caption.copyWith(
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+              color: AppColors.textPrimary,
+              height: 1.3,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TempoPill extends StatelessWidget {
+  final String tempo;
+
+  const _TempoPill({required this.tempo});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.primarySoft,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          HugeIcon(
+            icon: HugeIcons.strokeRoundedPendulum,
+            size: 12,
+            color: AppColors.primaryDark,
+            strokeWidth: 2,
+          ),
+          const SizedBox(width: 4),
+          Text(
+            'تمپو ${tempo.persianNumber}',
+            style: AppTextStyles.caption.copyWith(
+              fontSize: 10.5,
+              fontWeight: FontWeight.w700,
+              color: AppColors.primaryDark,
+              height: 1.3,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Rest bar
+// ─────────────────────────────────────────────────────────────────────────
+
+class _RestBar extends StatelessWidget {
+  final String rest;
+
+  const _RestBar({required this.rest});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceVariant.withValues(alpha: 0.8),
+        borderRadius: BorderRadius.circular(AppRadius.md + 4),
       ),
       child: Row(
         children: [
           HugeIcon(
             icon: HugeIcons.strokeRoundedStopWatch,
+            size: 16,
             color: AppColors.accentDark,
-            size: 20,
-            strokeWidth: 1.5,
+            strokeWidth: 1.8,
           ),
-          SizedBox(width: 4),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              'استراحت',
+              style: AppTextStyles.caption.copyWith(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
           Text(
-            '${programExercise.rest.persianNumber} ثانیه استراحت ',
-            style: AppTextStyles.bodySmall.copyWith(
+            '${rest.persianNumber} ثانیه',
+            style: AppTextStyles.caption.copyWith(
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
               color: AppColors.textPrimary,
             ),
           ),
@@ -137,241 +609,4 @@ class ExerciseRestLabel extends StatelessWidget {
       ),
     );
   }
-}
-
-enum _ExerciseMenuAction { edit, move, delete }
-
-class ExerciseActionsMenu extends StatelessWidget {
-  final WorkoutProgram program;
-  final ProgramExerciseDetails details;
-  final Map<int, int> dayCounts;
-  final ValueChanged<int>? onMoved;
-
-  const ExerciseActionsMenu({
-    super.key,
-    required this.program,
-    required this.details,
-    this.dayCounts = const {},
-    this.onMoved,
-  });
-
-  ProgramExercise get _programExercise => details.programExercise;
-
-  bool get _canMove => program.daysPerWeek > 1;
-
-  void _edit(BuildContext context) {
-    context.pushNamed(
-      AppRouteNames.editProgramExercise,
-      pathParameters: {
-        'programId': program.id,
-        'programExerciseId': _programExercise.id,
-      },
-      extra: details,
-    );
-  }
-
-  Future<void> _move(BuildContext context) async {
-    final targetDay = await showDialog<int>(
-      context: context,
-      builder: (_) => MoveToDayDialog(
-        currentDay: _programExercise.day,
-        totalDays: program.daysPerWeek,
-        exerciseCounts: dayCounts,
-      ),
-    );
-
-    if (targetDay == null || !context.mounted) return;
-
-    // Capture everything needed BEFORE the await: after a successful move
-    // this card leaves the list, so its context will no longer be mounted.
-    final cubit = context.read<ProgramExerciseCubit>();
-    final callback = onMoved;
-
-    final success = await cubit.moveExerciseToDay(details, targetDay);
-
-    if (!success) {
-      sl<AppNotification>().error('انتقال تمرین ناموفق بود.');
-      return;
-    }
-
-    sl<AppNotification>().success(
-      'تمرین به روز ${targetDay.persianNumber} منتقل شد.',
-    );
-    callback?.call(targetDay);
-  }
-
-  Future<void> _delete(BuildContext context) async {
-    final result = await showDialog<bool>(
-      context: context,
-      builder: (_) => const DeleteDialog(itemName: '', title: 'تمرین'),
-    );
-
-    if (result != true || !context.mounted) return;
-
-    final success = await context.read<ProgramExerciseCubit>().deleteExercise(
-      _programExercise.id,
-    );
-    if (!success) {
-      sl<AppNotification>().error('حذف تمرین ناموفق بود.');
-      return;
-    }
-
-    sl<AppNotification>().success('تمرین با موفقیت حذف شد.');
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // Color / shape / elevation come from AppTheme.popupMenuTheme.
-    return PopupMenuButton<_ExerciseMenuAction>(
-      padding: EdgeInsets.zero,
-      iconSize: 18,
-      position: PopupMenuPosition.under,
-      menuPadding: EdgeInsets.zero,
-      onSelected: (action) async {
-        switch (action) {
-          case _ExerciseMenuAction.edit:
-            _edit(context);
-          case _ExerciseMenuAction.move:
-            await _move(context);
-          case _ExerciseMenuAction.delete:
-            await _delete(context);
-        }
-      },
-      itemBuilder: (_) => [
-        const PopupMenuItem(
-          value: _ExerciseMenuAction.edit,
-          child: Row(
-            children: [
-              Padding(
-                padding: EdgeInsets.all(5),
-                child: HugeIcon(icon: HugeIcons.strokeRoundedEdit02, size: 16),
-              ),
-              SizedBox(width: 2),
-              Text('ویرایش'),
-            ],
-          ),
-        ),
-        if (_canMove) ...[
-          const PopupMenuDivider(height: 0.8, indent: 10, endIndent: 10),
-          const PopupMenuItem(
-            value: _ExerciseMenuAction.move,
-            child: Row(
-              children: [
-                Padding(
-                  padding: EdgeInsets.all(5),
-                  child: HugeIcon(
-                    icon: HugeIcons.strokeRoundedArrowDataTransferHorizontal,
-                    size: 16,
-                  ),
-                ),
-                SizedBox(width: 2),
-                Text('انتقال'),
-              ],
-            ),
-          ),
-        ],
-        const PopupMenuDivider(height: 0.8, indent: 10, endIndent: 10),
-        const PopupMenuItem(
-          value: _ExerciseMenuAction.delete,
-          child: Row(
-            children: [
-              Padding(
-                padding: EdgeInsets.all(5),
-                child: HugeIcon(
-                  icon: HugeIcons.strokeRoundedDelete02,
-                  size: 16,
-                  color: AppColors.error,
-                ),
-              ),
-              SizedBox(width: 2),
-              Text('حذف', style: TextStyle(color: AppColors.error)),
-            ],
-          ),
-        ),
-      ],
-      child: Container(
-        width: 26,
-        height: 26,
-        padding: const EdgeInsets.all(1),
-        decoration: BoxDecoration(
-          color: AppColors.outline,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: HugeIcon(
-          icon: HugeIcons.strokeRoundedMoreHorizontal,
-          size: 10,
-          color: AppColors.primary,
-        ),
-      ),
-    );
-  }
-}
-
-class ExerciseItemCard extends StatelessWidget {
-  final ProgramExerciseItemDetails itemDetails;
-
-  const ExerciseItemCard({super.key, required this.itemDetails});
-
-  @override
-  Widget build(BuildContext context) {
-    final item = itemDetails.item;
-    final description = item.description;
-    final hasDescription = description != null && description.isNotEmpty;
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceVariant.withValues(alpha: 0.7),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            itemDetails.exercise.name,
-            style: AppTextStyles.body.copyWith(
-              fontSize: 14.5,
-              fontWeight: FontWeight.w500,
-            ),
-            maxLines: 2,
-          ),
-          const SizedBox(height: 8),
-          if (hasDescription)
-            Text(
-              description,
-              style: AppTextStyles.body.copyWith(fontSize: 12.5),
-              maxLines: 3,
-            ),
-          Divider(
-            color: AppColors.primary.withValues(alpha: 0.25),
-            height: 12,
-            thickness: 1,
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              AppInfoChip(
-                icon: _chipIcon(HugeIcons.strokeRoundedRepeat),
-                text: '${item.reps.join(' - ')}  تکرار ',
-              ),
-              const SizedBox(width: 10),
-              if (item.tempo != '-')
-                AppInfoChip(
-                  icon: _chipIcon(HugeIcons.strokeRoundedPendulum),
-                  text: '${item.tempo}  تمپو ',
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  static Widget _chipIcon(List<List<dynamic>> icon) => HugeIcon(
-    icon: icon,
-    color: AppColors.accentDark,
-    size: 14,
-    strokeWidth: 2,
-  );
 }

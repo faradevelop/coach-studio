@@ -1,7 +1,6 @@
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
-import 'package:coach_studio/core/widgets/display/app_surface.dart';
 import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,16 +19,22 @@ class ExerciseSelectTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Tap handling stays with the caller (GestureDetector in the list).
-    return AppSurface(
-      selected: isSelected,
-      elevated: false,
-      radius: AppRadius.lg - 4,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.secondarySoft.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(AppRadius.lg + 4),
+        border: Border.all(
+          color: isSelected ? AppColors.accentDark : AppColors.secondarySoft,
+          width: 1.5,
+        ),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
       child: Row(
         children: [
+          Expanded(
+            child: _ExerciseInfo(exercise: exercise, isSelected: isSelected),
+          ),
           _SelectionIndicator(isSelected: isSelected),
-          const SizedBox(width: 14),
-          Expanded(child: _ExerciseInfo(exercise: exercise)),
         ],
       ),
     );
@@ -44,13 +49,13 @@ class _SelectionIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 24,
-      height: 24,
+      width: 28,
+      height: 28,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isSelected ? AppColors.secondary : AppColors.surface,
+        color: isSelected ? AppColors.accentDark : AppColors.surface,
         border: Border.all(
-          color: isSelected ? AppColors.secondary : AppColors.disabled,
+          color: isSelected ? AppColors.accentDark : AppColors.disabled,
           width: 1.4,
         ),
       ),
@@ -63,8 +68,9 @@ class _SelectionIndicator extends StatelessWidget {
 
 class _ExerciseInfo extends StatelessWidget {
   final Exercise exercise;
+  final bool isSelected;
 
-  const _ExerciseInfo({required this.exercise});
+  const _ExerciseInfo({required this.exercise, required this.isSelected});
 
   @override
   Widget build(BuildContext context) {
@@ -73,9 +79,9 @@ class _ExerciseInfo extends StatelessWidget {
       children: [
         Text(
           exercise.name,
-          style: AppTextStyles.titleMedium.copyWith(fontSize: 15),
+          style: AppTextStyles.titleMedium.copyWith(fontSize: 16),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 6),
         Row(
           children: [
             HugeIcon(
@@ -90,7 +96,11 @@ class _ExerciseInfo extends StatelessWidget {
                 spacing: 6,
                 runSpacing: 4,
                 children: exercise.primaryMuscles.map((muscle) {
-                  return AppInfoChip.plain(text: muscle.name);
+                  return AppInfoChip(
+                    text: muscle.name,
+                    compact: true,
+                    backgroundColor: AppColors.accentSoft,
+                  );
                 }).toList(),
               ),
             ),

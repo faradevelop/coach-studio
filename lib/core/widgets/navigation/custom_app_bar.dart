@@ -1,7 +1,7 @@
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
-import 'package:coach_studio/core/widgets/buttons/app_mini_button.dart';
+import 'package:coach_studio/core/widgets/buttons/app_circle_icon_button.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
@@ -99,32 +99,50 @@ class InnerPagesAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-      child: Row(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
+      child: Stack(
         children: [
-          rightButton ?? const SizedBox(width: 40),
-          const Spacer(),
-          Column(
+          SizedBox(
+            width: double.infinity,
+            child: Column(
+              children: [
+                Text(
+                  title,
+                  maxLines: 1,
+                  style: AppTextStyles.title.copyWith(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.4,
+                    height: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Container(
+                  width: 44,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    gradient: AppColors.primaryGradient,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Row(
             children: [
-              Text(
-                title,
-                style: AppTextStyles.titleMedium,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 4),
-              Container(
-                height: 3,
-                width: 60,
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(2),
+              rightButton ?? const SizedBox(width: 40),
+              const Spacer(),
+              AppCircleIconButton(
+                label: 'بازگشت',
+                onTap: () => context.pop(),
+                child: Icon(
+                  Icons.chevron_right_rounded,
+                  size: 26,
+                  color: AppColors.textPrimary,
                 ),
               ),
             ],
           ),
-          const Spacer(),
-          AppMiniButton.back(onTap: () => context.pop()),
         ],
       ),
     );

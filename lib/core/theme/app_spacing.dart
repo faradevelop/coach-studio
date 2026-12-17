@@ -5,4 +5,8 @@ class AppSpacing {
   static const lg = 24.0;
   static const xl = 32.0;
   static const xxl = 40.0;
+
+  static const horizontalPadding = 20.0;
+  static const verticalPadding = 20.0;
+  static const bottomNavClearance = 112.0;
 }

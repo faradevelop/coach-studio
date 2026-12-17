@@ -4,17 +4,20 @@ import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
+import 'package:coach_studio/core/utils/exercise_config_parser.dart';
+import 'package:coach_studio/core/utils/tempo_input_formatter.dart';
 import 'package:coach_studio/core/widgets/buttons/app_button.dart';
-import 'package:coach_studio/core/widgets/display/app_surface.dart';
+import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
 import 'package:coach_studio/core/widgets/inputs/app_number_picker.dart';
 import 'package:coach_studio/core/widgets/inputs/app_stepper.dart';
 import 'package:coach_studio/core/widgets/inputs/app_text_field.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
+import 'package:coach_studio/features/workout_programs/presentation/pages/program_exercise_wizard/widgets/training_system_ui.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'exercise_config_common_widgets.dart';
 import 'exercise_config_models.dart';
-import 'exercise_config_parser.dart';
 
 /// Shared "configure exercise" form used by BOTH the add-exercise wizard
 /// (create) and the edit page.
@@ -129,6 +132,7 @@ class _ExerciseConfigFormState extends State<ExerciseConfigForm> {
               _buildExerciseCard(_drafts[i], i),
             const SizedBox(height: 12),
             AppButton(
+              variant: AppButtonVariant.dark,
               text: widget.submitLabel,
               isLoading: widget.isSubmitting,
               onPressed: widget.isSubmitting ? null : _submit,
@@ -140,8 +144,13 @@ class _ExerciseConfigFormState extends State<ExerciseConfigForm> {
   }
 
   Widget _buildGlobalSettings() {
-    return AppSurface(
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 22),
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 24),
+      decoration: BoxDecoration(
+        color: AppColors.secondarySoft.withValues(alpha: 0.3),
+        borderRadius: BorderRadius.circular(AppRadius.card + 4),
+        border: Border.all(color: AppColors.secondarySoft),
+      ),
       child: SizedBox(
         width: double.infinity,
         child: Column(
@@ -158,7 +167,7 @@ class _ExerciseConfigFormState extends State<ExerciseConfigForm> {
               max: ExerciseConfigParser.maxSets,
               onChanged: _onSetsChanged,
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             AppNumberPicker(
               label: 'استراحت (ثانیه)',
               value: _restSeconds,
@@ -174,19 +183,30 @@ class _ExerciseConfigFormState extends State<ExerciseConfigForm> {
 
   Widget _buildMetaRow() {
     final input = widget.input;
-
     return Row(
       children: [
-        ExerciseConfigMetaChip(
-          label: input.trainingSystem.label,
-          color: AppColors.secondaryDark,
-          softColor: AppColors.secondarySoft,
+        AppInfoChip(
+          text: input.trainingSystem.label,
+          textColor: input.trainingSystem.style.iconTile,
+          backgroundColor: input.trainingSystem.style.soft,
+          icon: HugeIcon(
+            color: input.trainingSystem.style.iconTile,
+            icon: input.trainingSystem.icon,
+            size: 14,
+            strokeWidth: 2,
+          ),
         ),
         const SizedBox(width: 6),
-        ExerciseConfigMetaChip(
-          label: 'روز ${input.day.persianNumber}',
-          color: AppColors.textSecondary,
-          softColor: AppColors.surfaceVariant,
+        AppInfoChip(
+          text: 'روز  ${input.day.persianNumber}',
+          backgroundColor: AppColors.accentSoft,
+          textColor: AppColors.textPrimary,
+          icon: HugeIcon(
+            color: AppColors.textPrimary,
+            icon: HugeIcons.strokeRoundedCalendar05,
+            size: 14,
+            strokeWidth: 2,
+          ),
         ),
       ],
     );
@@ -195,8 +215,13 @@ class _ExerciseConfigFormState extends State<ExerciseConfigForm> {
   Widget _buildExerciseCard(_ItemDraft draft, int index) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
-      child: AppSurface(
+      child: Container(
         padding: const EdgeInsets.symmetric(vertical: 16),
+        decoration: BoxDecoration(
+          color: AppColors.secondarySoft.withValues(alpha: 0.3),
+          borderRadius: BorderRadius.circular(AppRadius.card + 4),
+          border: Border.all(color: AppColors.secondarySoft),
+        ),
         child: SizedBox(
           width: double.infinity,
           child: Column(
@@ -237,7 +262,7 @@ class _ExerciseConfigFormState extends State<ExerciseConfigForm> {
           width: 26,
           height: 26,
           decoration: BoxDecoration(
-            color: AppColors.accent.withValues(alpha: 0.2),
+            color: AppColors.secondary,
             // border: Border.all(color: AppColors.accent, width: 1.2),
             borderRadius: BorderRadius.circular(AppRadius.sm + 2),
           ),
@@ -245,6 +270,7 @@ class _ExerciseConfigFormState extends State<ExerciseConfigForm> {
             child: Text(
               (index + 1).persianNumber,
               style: AppTextStyles.label.copyWith(
+                color: AppColors.onSecondary,
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
@@ -257,7 +283,7 @@ class _ExerciseConfigFormState extends State<ExerciseConfigForm> {
             draft.exerciseName,
             style: AppTextStyles.titleMedium.copyWith(
               fontSize: 16,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
@@ -303,7 +329,12 @@ class _ExerciseConfigFormState extends State<ExerciseConfigForm> {
       children: [
         const ExerciseConfigSectionLabel(text: 'جزئیات بیشتر'),
         const SizedBox(height: 16),
-        AppTextField(controller: draft.tempo, label: 'تمپو'),
+        AppTextField(
+          controller: draft.tempo,
+          label: 'تمپو',
+          keyboardType: TextInputType.number,
+          inputFormatters: [TempoInputFormatter()],
+        ),
         const SizedBox(height: 12),
         AppTextField(
           controller: draft.description,

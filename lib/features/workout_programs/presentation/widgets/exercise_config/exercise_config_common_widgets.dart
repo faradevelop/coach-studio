@@ -16,7 +16,7 @@ class ExerciseConfigSectionLabel extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.only(top: 2, bottom: 3),
       decoration: BoxDecoration(
-        color: AppColors.primarySoft,
+        color: AppColors.accentLight.withValues(alpha: 0.75),
         borderRadius: BorderRadius.circular(4),
       ),
       child: Row(
@@ -25,7 +25,7 @@ class ExerciseConfigSectionLabel extends StatelessWidget {
             width: 3,
             height: 14,
             decoration: BoxDecoration(
-              color: AppColors.primary,
+              color: AppColors.secondary,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -33,7 +33,7 @@ class ExerciseConfigSectionLabel extends StatelessWidget {
           Text(
             text,
             style: AppTextStyles.bodySmall.copyWith(
-              color: AppColors.textPrimary.withValues(alpha: 0.75),
+              color: AppColors.textPrimary,
               fontWeight: FontWeight.w600,
               fontSize: 13,
               letterSpacing: 0.2,

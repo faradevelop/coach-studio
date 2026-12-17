@@ -62,17 +62,17 @@ class AppStepper extends StatelessWidget {
               fontSize: 13,
               fontWeight: FontWeight.w600,
             ),
-            contentPadding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+            contentPadding: const EdgeInsets.fromLTRB(10, 16, 10, 16),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _StepperButton(
-                icon: HugeIcons.strokeRoundedMinusSign,
-                enabled: canDecrement,
-                onTap: _decrement,
+                icon: HugeIcons.strokeRoundedPlusSign,
+                enabled: canIncrement,
+                onTap: _increment,
               ),
-              const SizedBox(width: 14),
+              Spacer(),
               SizedBox(
                 width: 36,
                 child: Text(
@@ -85,11 +85,11 @@ class AppStepper extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 14),
+              Spacer(),
               _StepperButton(
-                icon: HugeIcons.strokeRoundedPlusSign,
-                enabled: canIncrement,
-                onTap: _increment,
+                icon: HugeIcons.strokeRoundedMinusSign,
+                enabled: canDecrement,
+                onTap: _decrement,
               ),
             ],
           ),
@@ -121,22 +121,17 @@ class _StepperButton extends StatelessWidget {
         highlightColor: AppColors.secondary.withValues(alpha: 0.06),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
-          width: 34,
-          height: 34,
+          width: 36,
+          height: 36,
           decoration: BoxDecoration(
-            color: enabled ? AppColors.secondarySoft : AppColors.surfaceVariant,
+            color: enabled ? AppColors.accentSoft : AppColors.surfaceVariant,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: enabled
-                  ? AppColors.secondary.withValues(alpha: 0.3)
-                  : AppColors.outline,
-              width: 1,
-            ),
           ),
           child: Center(
             child: HugeIcon(
               icon: icon,
               size: 16,
+              strokeWidth: 2,
               color: enabled
                   ? AppColors.secondaryDark
                   : AppColors.textPrimary.withValues(alpha: 0.28),

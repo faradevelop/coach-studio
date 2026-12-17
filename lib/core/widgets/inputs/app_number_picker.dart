@@ -43,8 +43,9 @@ class AppNumberPicker extends StatelessWidget {
           ),
         Container(
           width: double.infinity,
-          height: 56,
+          height: 60,
           decoration: BoxDecoration(
+            color: AppColors.surface,
             borderRadius: BorderRadius.circular(AppRadius.field),
             border: Border.all(color: AppColors.outline),
           ),
@@ -71,8 +72,8 @@ class AppNumberPicker extends StatelessWidget {
             ),
             selectedItemDecoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.secondarySoft,
-              border: Border.all(color: AppColors.secondary, width: 1),
+              color: AppColors.accentSoft,
+              border: Border.all(color: AppColors.secondary, width: 1.2),
             ),
             unselectedItemDecoration: const BoxDecoration(
               shape: BoxShape.circle,
