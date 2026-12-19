@@ -35,8 +35,6 @@ abstract final class AppRouteNames {
 
   static const exercises = 'exercises';
 
-  static const createExercise = 'createExercise';
-
   static const editExercise = 'editExercise';
 
   static const exerciseDetail = 'exerciseDetail';

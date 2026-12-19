@@ -29,8 +29,6 @@ abstract final class AppRoutes {
 
   static const exercises = '/exercises';
 
-  static const createExercise = '/exercises/create';
-
   static const editExercise = '/exercises/:exerciseId/edit';
 
   static const exerciseDetail = '/exercises/:exerciseId';

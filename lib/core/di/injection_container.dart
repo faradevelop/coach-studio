@@ -133,7 +133,13 @@ Future<void> initDependencies({
     ),
   );
 
-  sl.registerLazySingleton(() => ExerciseCubit(repository: sl(), logger: sl()));
+  sl.registerLazySingleton(
+    () => ExerciseCubit(
+      repository: sl(),
+      logger: sl(),
+      includeInactive: allowedRole == UserRole.admin,
+    ),
+  );
 
   sl.registerLazySingleton(
     () => WorkoutProgramCubit(repository: sl(), logger: sl()),

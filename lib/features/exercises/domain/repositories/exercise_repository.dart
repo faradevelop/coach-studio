@@ -1,27 +1,28 @@
+import 'package:coach_studio/features/exercises/domain/entities/equipment.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
+import 'package:coach_studio/features/exercises/domain/entities/exercise_update.dart';
 import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
 
 /// Every method either completes or throws an [AppException].
 abstract class ExerciseRepository {
-  /// Server-side search/filter. All parameters are optional; [muscleSlugs]
-  /// is sent as a single comma-separated `muscles` parameter and matches the
-  /// exercise's primary muscles.
+  /// Server-side search/filter. [muscleSlugs] matches PRIMARY muscles.
+  /// [includeInactive] (admin list) also returns deactivated exercises.
   Future<List<Exercise>> searchExercises({
     String? search,
-    String? type,
     String? difficulty,
-    String? equipment,
+    String? equipmentSlug,
+    String? goal,
     List<String>? muscleSlugs,
+    bool includeInactive = false,
   });
-
-  Future<void> addExercise(Exercise exercise);
-
-  Future<void> updateExercise(Exercise exercise);
-
-  Future<void> deleteExercise(String id);
 
   Future<Exercise?> getExerciseById(String id);
 
-  /// The muscle catalog, grouped (read-only reference data).
+  /// Admin: only `isActive`, `nameFa`, `tipsFa` can change.
+  Future<void> updateExercise(String id, ExerciseUpdate update);
+
+  /// Body parts with their muscles (`/body-parts`), in display order.
   Future<List<MuscleGroup>> getMuscleGroups();
+
+  Future<List<Equipment>> getEquipment();
 }

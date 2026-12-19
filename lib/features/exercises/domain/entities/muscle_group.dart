@@ -1,26 +1,32 @@
 import 'package:coach_studio/features/exercises/domain/entities/muscle.dart';
 
-/// A group of muscles from the Backend's catalog (`GET /muscle-groups`).
-/// Groups are reference data: the apps only read them.
+/// A body part with its muscles (`GET /body-parts`), already in display order.
 class MuscleGroup {
-  final String id;
-  final String name;
   final String slug;
+  final String name;
+  final String? nameFa;
+  final int sortOrder;
   final List<Muscle> muscles;
 
   const MuscleGroup({
-    required this.id,
-    required this.name,
     required this.slug,
+    required this.name,
+    this.nameFa,
+    this.sortOrder = 0,
     this.muscles = const [],
   });
 
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) || (other is MuscleGroup && other.id == id);
+  String get displayName {
+    final fa = nameFa?.trim();
+    return (fa == null || fa.isEmpty) ? name : fa;
+  }
 
   @override
-  int get hashCode => id.hashCode;
+  bool operator ==(Object other) =>
+      identical(this, other) || (other is MuscleGroup && other.slug == slug);
+
+  @override
+  int get hashCode => slug.hashCode;
 
   @override
   String toString() => 'MuscleGroup($slug)';

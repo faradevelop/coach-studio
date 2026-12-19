@@ -1,40 +1,42 @@
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
+import 'package:coach_studio/core/localization/formatters/app_number_formatter.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/buttons/app_button.dart';
 import 'package:coach_studio/core/widgets/display/app_filter_chip.dart';
 import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
+import 'package:coach_studio/core/widgets/inputs/custom_search_bar.dart';
 import 'package:coach_studio/core/widgets/overlays/anchored_dropdown.dart';
+import 'package:coach_studio/features/exercises/domain/entities/equipment.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise_filter.dart';
 import 'package:coach_studio/features/exercises/domain/entities/muscle.dart';
 import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
 import 'package:coach_studio/features/exercises/domain/enums/difficulty.dart';
-import 'package:coach_studio/features/exercises/domain/enums/equipment.dart';
-import 'package:coach_studio/features/exercises/domain/enums/exercise_type.dart';
+import 'package:coach_studio/features/exercises/domain/enums/exercise_goal.dart';
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_filter_cubit.dart';
 import 'package:coach_studio/features/exercises/presentation/widgets/grouped_muscle_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum _FilterKind { muscle, equipment, difficulty, type }
+enum _FilterKind { muscle, equipment, difficulty, goal }
 
-/// Horizontal, RTL-safe, scrollable row of filter chips shown under the
-/// exercise search field.
+/// Horizontal, scrollable row of filter chips under the exercise search
+/// field. Each chip opens a dropdown panel (overlay) and reflects the
+/// APPLIED [ExerciseFilter] held by [ExerciseFilterCubit].
 ///
-/// Each chip opens a dropdown panel right under the bar (an overlay: it
-/// floats over the content below and never pushes it down) and reflects the
-/// APPLIED [ExerciseFilter] held by [ExerciseFilterCubit]. The muscle filter
-/// matches an exercise's PRIMARY muscles (same rule as the Backend).
-///
-/// The leading icon is "clear all": it turns to the secondary color while
-/// any chip filter is applied and removes all of them when tapped (the
-/// search text is kept).
+/// Muscle = primary muscles grouped by body part; equipment = searchable
+/// list from the Backend catalog; difficulty / goal = single-select chips.
 class ExerciseFilterBar extends StatelessWidget {
   final List<MuscleGroup> availableGroups;
+  final List<Equipment> availableEquipment;
 
-  const ExerciseFilterBar({super.key, required this.availableGroups});
+  const ExerciseFilterBar({
+    super.key,
+    required this.availableGroups,
+    required this.availableEquipment,
+  });
 
   String? _summaryLabel(List<String> values) {
     if (values.isEmpty) return null;
@@ -90,7 +92,7 @@ class ExerciseFilterBar extends StatelessWidget {
                     kind: _FilterKind.muscle,
                     label: 'عضله',
                     activeLabel: _summaryLabel(
-                      filter.muscles.map((m) => m.name).toList(),
+                      filter.muscles.map((m) => m.displayName).toList(),
                     ),
                     isActive: filter.muscles.isNotEmpty,
                     onClear: cubit.clearMuscles,
@@ -108,15 +110,12 @@ class ExerciseFilterBar extends StatelessWidget {
                   chip(
                     kind: _FilterKind.equipment,
                     label: 'وسیله',
-                    activeLabel: filter.equipment?.label,
+                    activeLabel: filter.equipment?.displayName,
                     isActive: filter.equipment != null,
                     onClear: cubit.clearEquipment,
-                    panel: (context, close) => _SingleSelectPanel<Equipment>(
-                      label: 'وسیله',
-
-                      options: Equipment.values,
+                    panel: (context, close) => _EquipmentFilterPanel(
+                      options: availableEquipment,
                       selected: filter.equipment,
-                      labelBuilder: (e) => e.label,
                       onSelected: (value) {
                         cubit.applyEquipment(value);
                         close();
@@ -132,7 +131,6 @@ class ExerciseFilterBar extends StatelessWidget {
                     onClear: cubit.clearDifficulty,
                     panel: (context, close) => _SingleSelectPanel<Difficulty>(
                       label: 'سطح',
-
                       options: Difficulty.values,
                       selected: filter.difficulty,
                       labelBuilder: (d) => d.label,
@@ -144,19 +142,18 @@ class ExerciseFilterBar extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   chip(
-                    kind: _FilterKind.type,
-                    label: 'نوع تمرین',
-                    activeLabel: filter.type?.label,
-                    isActive: filter.type != null,
-                    onClear: cubit.clearType,
-                    panel: (context, close) => _SingleSelectPanel<ExerciseType>(
-                      label: 'نوع تمرین',
-
-                      options: ExerciseType.values,
-                      selected: filter.type,
-                      labelBuilder: (t) => t.label,
+                    kind: _FilterKind.goal,
+                    label: 'هدف',
+                    activeLabel: filter.goal?.label,
+                    isActive: filter.goal != null,
+                    onClear: cubit.clearGoal,
+                    panel: (context, close) => _SingleSelectPanel<ExerciseGoal>(
+                      label: 'هدف',
+                      options: ExerciseGoal.values,
+                      selected: filter.goal,
+                      labelBuilder: (g) => g.label,
                       onSelected: (value) {
-                        cubit.applyType(value);
+                        cubit.applyGoal(value);
                         close();
                       },
                     ),
@@ -171,8 +168,7 @@ class ExerciseFilterBar extends StatelessWidget {
   }
 }
 
-/// Leading icon of the bar. Primary color while nothing is applied; secondary
-/// (and tappable: "clear all") while any chip filter is applied.
+/// Leading icon of the bar: "clear all" while any chip filter is applied.
 class _ClearAllButton extends StatelessWidget {
   final bool active;
   final VoidCallback onTap;
@@ -189,7 +185,7 @@ class _ClearAllButton extends StatelessWidget {
         child: Container(
           width: 30,
           height: 30,
-          padding: EdgeInsets.all(4),
+          padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
             color: active ? AppColors.accentDark : AppColors.surfaceVariant,
             borderRadius: BorderRadius.circular(AppRadius.md),
@@ -212,8 +208,7 @@ class _ClearAllButton extends StatelessWidget {
 // Panels
 // ─────────────────────────────────────────────────────────────────────────
 
-/// Options of a single-select filter. Tapping an option applies it at once
-/// and closes the dropdown; tapping the selected option clears the filter.
+/// Single-select options; tapping the selected option clears the filter.
 class _SingleSelectPanel<T> extends StatelessWidget {
   final List<T> options;
   final T? selected;
@@ -244,8 +239,8 @@ class _SingleSelectPanel<T> extends StatelessWidget {
               color: AppColors.textPrimary,
             ),
           ),
-          Divider(color: AppColors.disabled),
-          SizedBox(height: 10),
+          const Divider(color: AppColors.disabled),
+          const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -314,9 +309,166 @@ class _ItemChip extends StatelessWidget {
   }
 }
 
-/// Muscle filter (multi-select, grouped). The selection stays local to the
-/// panel and is applied only with the button, so toggling chips never fires
-/// a request per tap; closing the dropdown otherwise discards it.
+/// Equipment filter: search field + scrollable single-select list. A tap
+/// applies at once and closes the dropdown; tapping the selected row clears.
+class _EquipmentFilterPanel extends StatefulWidget {
+  final List<Equipment> options;
+  final Equipment? selected;
+  final ValueChanged<Equipment?> onSelected;
+
+  const _EquipmentFilterPanel({
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  @override
+  State<_EquipmentFilterPanel> createState() => _EquipmentFilterPanelState();
+}
+
+class _EquipmentFilterPanelState extends State<_EquipmentFilterPanel> {
+  final _controller = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  List<Equipment> get _filtered {
+    final q = AppNumberFormatter.toEnglish(_query).trim().toLowerCase();
+    if (q.isEmpty) return widget.options;
+    return widget.options
+        .where(
+          (e) =>
+              e.displayName.toLowerCase().contains(q) ||
+              e.name.toLowerCase().contains(q),
+        )
+        .toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.options.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 24),
+        child: Center(
+          child: Text('وسیله‌ای یافت نشد', style: AppTextStyles.subtitle),
+        ),
+      );
+    }
+
+    final items = _filtered;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+          child: Text(
+            'فیلتر بر اساس وسیله',
+            style: AppTextStyles.caption.copyWith(
+              fontWeight: FontWeight.w500,
+              color: AppColors.textPrimary,
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: CustomSearchBar(
+            hint: 'جستجوی وسیله...',
+            controller: _controller,
+            onChanged: (v) => setState(() => _query = v),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Flexible(
+          child: items.isEmpty
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  child: Center(
+                    child: Text(
+                      'وسیله‌ای یافت نشد',
+                      style: AppTextStyles.subtitle,
+                    ),
+                  ),
+                )
+              : ListView.builder(
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.fromLTRB(10, 0, 10, 12),
+                  itemCount: items.length,
+                  itemBuilder: (_, i) {
+                    final item = items[i];
+                    final isSelected = item == widget.selected;
+                    return _EquipmentTile(
+                      label: item.displayName,
+                      isSelected: isSelected,
+                      onTap: () => widget.onSelected(isSelected ? null : item),
+                    );
+                  },
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+class _EquipmentTile extends StatelessWidget {
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _EquipmentTile({
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.secondarySoft : Colors.transparent,
+          borderRadius: BorderRadius.circular(AppRadius.md),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.body.copyWith(
+                  fontSize: 13.5,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  color: isSelected
+                      ? AppColors.secondaryDark
+                      : AppColors.textPrimary,
+                ),
+              ),
+            ),
+            if (isSelected)
+              const Icon(
+                Icons.check_rounded,
+                size: 18,
+                color: AppColors.accentDark,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Muscle filter (multi-select, grouped by body part). The selection stays
+/// local to the panel and is applied only with the button.
 class _MuscleFilterPanel extends StatefulWidget {
   final List<MuscleGroup> groups;
   final List<Muscle> initialSelected;

@@ -97,7 +97,7 @@ class _ExerciseInfo extends StatelessWidget {
                 runSpacing: 4,
                 children: exercise.primaryMuscles.map((muscle) {
                   return AppInfoChip(
-                    text: muscle.name,
+                    text: muscle.displayName,
                     compact: true,
                     backgroundColor: AppColors.accentSoft,
                   );

@@ -89,7 +89,10 @@ class _GroupedMusclePickerState extends State<GroupedMusclePicker> {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [for (final group in widget.groups) _buildGroup(group)],
+      children: [
+        for (final group in widget.groups)
+          if (group.muscles.isNotEmpty) _buildGroup(group),
+      ],
     );
   }
 
@@ -119,7 +122,7 @@ class _GroupedMusclePickerState extends State<GroupedMusclePicker> {
                   ),
                 SizedBox(width: 8),
                 Text(
-                  'عضلات ${group.name}',
+                  'عضلات ${group.displayName}',
                   style: AppTextStyles.titleMedium.copyWith(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -142,7 +145,7 @@ class _GroupedMusclePickerState extends State<GroupedMusclePicker> {
             children: [
               for (final muscle in group.muscles)
                 _MuscleChip(
-                  label: muscle.name,
+                  label: muscle.displayName,
                   isSelected: _isSelected(muscle),
                   isDisabled: _isDisabled(muscle),
                   onTap: () => _toggle(muscle),

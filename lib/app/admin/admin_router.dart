@@ -16,7 +16,6 @@ import 'package:coach_studio/features/coaches/presentation/pages/coach_detail_pa
 import 'package:coach_studio/features/coaches/presentation/pages/coach_list_page.dart';
 import 'package:coach_studio/features/coaches/presentation/pages/create_coach_page.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
-import 'package:coach_studio/features/exercises/presentation/pages/add_exercise_page.dart';
 import 'package:coach_studio/features/exercises/presentation/pages/edit_exercise_page.dart';
 import 'package:coach_studio/features/exercises/presentation/pages/exercise_detail_page.dart';
 import 'package:coach_studio/features/exercises/presentation/pages/exercise_list_page.dart';
@@ -164,13 +163,6 @@ class AdminRouter {
         ],
       ),
 
-      // Full-page routes. `create` MUST stay above the `:id` routes.
-      GoRoute(
-        path: AppRoutes.createExercise,
-        name: AppRouteNames.createExercise,
-        parentNavigatorKey: navigatorKey,
-        builder: (_, _) => const AddExercisePage(),
-      ),
       GoRoute(
         path: AppRoutes.editExercise,
         name: AppRouteNames.editExercise,

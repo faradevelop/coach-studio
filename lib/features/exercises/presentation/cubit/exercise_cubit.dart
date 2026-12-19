@@ -1,7 +1,9 @@
 import 'package:coach_studio/core/error/app_exception.dart';
 import 'package:coach_studio/core/logger/app_logger.dart';
+import 'package:coach_studio/features/exercises/domain/entities/equipment.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise_filter.dart';
+import 'package:coach_studio/features/exercises/domain/entities/exercise_update.dart';
 import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
 import 'package:coach_studio/features/exercises/domain/repositories/exercise_repository.dart';
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_state.dart';
@@ -14,31 +16,36 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   final ExerciseRepository repository;
   final AppLogger _logger;
 
+  /// Admin list: also shows deactivated exercises (so they can be re-enabled).
+  final bool includeInactive;
+
   List<MuscleGroup> _muscleGroups = [];
+  List<Equipment> _equipment = [];
   bool _metaLoaded = false;
   Future<bool>? _metaFuture;
   ExerciseFilter _filter = const ExerciseFilter();
   int _requestId = 0;
 
-  /// Size of the UNFILTERED active-exercise catalog, or null if it has not
-  /// been loaded yet. [ExerciseLoaded.exercises] is the *filtered* list, so
-  /// it can't be used for totals while a search/filter is applied. Updated
-  /// on every unfiltered load, and adjusted by ±1 on add/delete so it stays
-  /// correct even if a mutation happens while a filter is active.
+  /// Size of the UNFILTERED catalog returned by the list query, or null if
+  /// not loaded yet.
   int? _totalExercises;
 
-  /// The muscle catalog, grouped and in catalog order.
+  /// Body parts with their muscles, in display order.
   List<MuscleGroup> get muscleGroups => _muscleGroups;
+  List<Equipment> get equipment => _equipment;
   bool get isMetaLoaded => _metaLoaded;
   ExerciseFilter get filter => _filter;
   int? get totalExercises => _totalExercises;
 
-  ExerciseCubit({required this.repository, required this._logger})
-    : super(ExerciseInitial()) {
+  ExerciseCubit({
+    required this.repository,
+    required this._logger,
+    this.includeInactive = false,
+  }) : super(ExerciseInitial()) {
     ensureMetaLoaded();
   }
 
-  /// Loads stable metadata (muscle groups). Retryable; never throws.
+  /// Loads stable metadata (body parts + equipment). Retryable; never throws.
   Future<bool> ensureMetaLoaded() {
     if (_metaLoaded) return Future.value(true);
     return _metaFuture ??= _loadMeta();
@@ -46,7 +53,12 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   Future<bool> _loadMeta() async {
     try {
-      _muscleGroups = await repository.getMuscleGroups();
+      final (groups, equipment) = await (
+        repository.getMuscleGroups(),
+        repository.getEquipment(),
+      ).wait;
+      _muscleGroups = groups;
+      _equipment = equipment;
       _metaLoaded = true;
       return true;
     } catch (e) {
@@ -60,38 +72,33 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     }
   }
 
-  Future<List<Exercise>> _search(ExerciseFilter f) =>
-      repository.searchExercises(
-        search: f.search,
-        type: f.type?.name,
-        difficulty: f.difficulty?.name,
-        equipment: f.equipment?.name,
-        muscleSlugs: f.muscles.map((m) => m.slug).toList(),
-      );
+  Future<List<Exercise>> _search(
+    ExerciseFilter f, {
+    required bool withInactive,
+  }) => repository.searchExercises(
+    search: f.search,
+    difficulty: f.difficulty?.name,
+    equipmentSlug: f.equipment?.slug,
+    goal: f.goal?.name,
+    muscleSlugs: f.muscles.map((m) => m.slug).toList(),
+    includeInactive: withInactive,
+  );
 
   Future<void> loadExercises() => _load(showLoading: true);
 
   /// Server-side search/filter for the shared list state (list page).
   Future<void> applyFilter(ExerciseFilter filter) {
     _filter = filter;
-    return _load(
-      showLoading: false,
-    ); // no Loading state: keeps the search field mounted
+    return _load(showLoading: false); // keeps the search field mounted
   }
 
-  /// Stateless server-side query (wizard). Does not touch list state or [filter].
+  /// Stateless query (wizard): active exercises only; does not touch the
+  /// list state or [filter].
   Future<List<Exercise>> searchExercises(ExerciseFilter filter) =>
-      _search(filter);
+      _search(filter, withInactive: false);
 
   void _syncTotal(List<Exercise> exercises) {
     if (_filter.isEmpty) _totalExercises = exercises.length;
-  }
-
-  void _adjustTotal(int delta) {
-    final total = _totalExercises;
-    if (total == null) return;
-    final next = total + delta;
-    _totalExercises = next < 0 ? 0 : next;
   }
 
   Future<void> _load({required bool showLoading}) async {
@@ -99,7 +106,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     final requestId = ++_requestId;
     if (showLoading) emit(ExerciseLoading());
     try {
-      final exercises = await _search(_filter);
+      final exercises = await _search(_filter, withInactive: includeInactive);
       if (requestId != _requestId) return; // stale response
       _syncTotal(exercises);
       emit(ExerciseLoaded(exercises: exercises));
@@ -120,40 +127,26 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     }
   }
 
-  /// Mutations refresh with the ACTIVE filter, so add/edit/delete doesn't
-  /// drop the search. Throws on failure.
+  /// Throws on failure.
   Future<void> _refreshExercises() async {
     final requestId = ++_requestId;
-    final exercises = await _search(_filter);
+    final exercises = await _search(_filter, withInactive: includeInactive);
     if (requestId != _requestId) return;
     _syncTotal(exercises);
     emit(ExerciseLoaded(exercises: exercises));
   }
 
-  Future<bool> addExercise(Exercise exercise) => _mutate(
-    action: 'add exercise',
-    run: () => repository.addExercise(exercise),
-    totalDelta: 1,
+  /// Admin: change only `isActive` / Persian name / Persian tips.
+  Future<bool> updateExercise(String id, ExerciseUpdate update) => _mutate(
+    action: 'update exercise $id',
+    run: () => repository.updateExercise(id, update),
   );
 
-  Future<bool> updateExercise(Exercise exercise) => _mutate(
-    action: 'update exercise ${exercise.id}',
-    run: () => repository.updateExercise(exercise),
-  );
-
-  Future<bool> deleteExercise(String id) => _mutate(
-    action: 'delete exercise $id',
-    run: () => repository.deleteExercise(id),
-    totalDelta: -1,
-  );
-
-  /// A failed mutation (validation, forbidden, network...) restores the
-  /// existing list instead of switching the whole page to Error. A failed
-  /// refresh after a successful mutation is only logged.
+  /// A failed mutation restores the existing list instead of switching the
+  /// page to Error. A failed refresh after a successful mutation is logged.
   Future<bool> _mutate({
     required String action,
     required Future<void> Function() run,
-    int totalDelta = 0,
   }) async {
     final current = state;
 
@@ -177,8 +170,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       _endSubmitting();
       return false;
     }
-
-    if (totalDelta != 0) _adjustTotal(totalDelta);
 
     try {
       await _refreshExercises();

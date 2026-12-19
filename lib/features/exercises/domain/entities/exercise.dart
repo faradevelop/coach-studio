@@ -1,78 +1,79 @@
+import 'package:coach_studio/features/exercises/domain/entities/equipment.dart';
+import 'package:coach_studio/features/exercises/domain/entities/exercise_translation.dart';
 import 'package:coach_studio/features/exercises/domain/entities/muscle.dart';
+import 'package:coach_studio/features/exercises/domain/enums/body_part.dart';
 import 'package:coach_studio/features/exercises/domain/enums/difficulty.dart';
-import 'package:coach_studio/features/exercises/domain/enums/equipment.dart';
-import 'package:coach_studio/features/exercises/domain/enums/exercise_type.dart';
+import 'package:coach_studio/features/exercises/domain/enums/exercise_category.dart';
+import 'package:coach_studio/features/exercises/domain/enums/exercise_goal.dart';
+import 'package:coach_studio/features/exercises/domain/enums/force_type.dart';
+import 'package:coach_studio/features/exercises/domain/enums/mechanic.dart';
 
 class Exercise {
   final String id;
-  final String name;
-  final ExerciseType? type;
-  final List<Muscle> primaryMuscles;
 
-  /// Target muscles (at least one for a saved exercise).
+  /// Name in [locale] (Persian by default, English fallback).
+  final String name;
+  final List<String> tips;
+  final String? locale;
+
+  /// Null source = manual exercise; otherwise it comes from the dataset.
+  final String? source;
+  final String? externalId;
+
+  final ExerciseCategory? category;
+  final Mechanic? mechanic;
+  final ForceType? forceType;
+  final Difficulty difficulty;
+  final BodyPart? bodyPart;
+  final Equipment? equipment;
+  final bool isUnilateral;
+  final double? met;
+  final List<ExerciseGoal> goals;
+  final List<Muscle> primaryMuscles;
   final List<Muscle> secondaryMuscles;
 
-  /// Assisting muscles (optional, may be empty).
-  final Difficulty difficulty;
-  final Equipment equipment;
-  final String? imageUrl;
-  final String? videoUrl;
-  final String? description;
-  final String? instructions;
-  final String? mistakes;
   final bool isActive;
+
+  /// Admin only.
+  final String? inactiveReason;
+  final List<ExerciseTranslation>? translations;
+
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
   const Exercise({
     required this.id,
     required this.name,
-    this.type,
+    required this.difficulty,
+    required this.isActive,
+    this.tips = const [],
+    this.locale,
+    this.source,
+    this.externalId,
+    this.category,
+    this.mechanic,
+    this.forceType,
+    this.bodyPart,
+    this.equipment,
+    this.isUnilateral = false,
+    this.met,
+    this.goals = const [],
     this.primaryMuscles = const [],
     this.secondaryMuscles = const [],
-    required this.difficulty,
-    required this.equipment,
-    this.imageUrl,
-    this.videoUrl,
-    this.description,
-    this.instructions,
-    this.mistakes,
-    required this.isActive,
+    this.inactiveReason,
+    this.translations,
     this.createdAt,
     this.updatedAt,
   });
 
-  Exercise copyWith({
-    String? id,
-    String? name,
-    ExerciseType? type,
-    List<Muscle>? primaryMuscles,
-    List<Muscle>? secondaryMuscles,
-    Difficulty? difficulty,
-    Equipment? equipment,
-    String? imageUrl,
-    String? videoUrl,
-    String? description,
-    String? instructions,
-    String? mistakes,
-    bool? isActive,
-  }) {
-    return Exercise(
-      id: id ?? this.id,
-      name: name ?? this.name,
-      type: type ?? this.type,
-      primaryMuscles: primaryMuscles ?? this.primaryMuscles,
-      secondaryMuscles: secondaryMuscles ?? this.secondaryMuscles,
-      difficulty: difficulty ?? this.difficulty,
-      equipment: equipment ?? this.equipment,
-      imageUrl: imageUrl ?? this.imageUrl,
-      videoUrl: videoUrl ?? this.videoUrl,
-      description: description ?? this.description,
-      instructions: instructions ?? this.instructions,
-      mistakes: mistakes ?? this.mistakes,
-      isActive: isActive ?? this.isActive,
-      createdAt: createdAt,
-      updatedAt: updatedAt,
-    );
+  bool get isFromDataset => source != null;
+
+  ExerciseTranslation? translationFor(String locale) {
+    final list = translations;
+    if (list == null) return null;
+    for (final t in list) {
+      if (t.locale == locale) return t;
+    }
+    return null;
   }
 }

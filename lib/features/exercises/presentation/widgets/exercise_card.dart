@@ -4,32 +4,31 @@ import 'package:coach_studio/core/theme/app_spacing.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/buttons/app_mini_button.dart';
 import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
+import 'package:coach_studio/core/widgets/display/app_status_chip.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
-import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:material_ui/material_ui.dart';
 
+/// Exercise list card: name, equipment and body part.
+/// [onEdit] (admin) shows the edit button; [onTap] opens the detail page.
 class ExerciseCard extends StatelessWidget {
   final Exercise exercise;
-  final List<MuscleGroup> muscleGroups;
   final VoidCallback? onTap;
-  final VoidCallback onEdit;
-  final VoidCallback onDelete;
-  final bool showActions;
+  final VoidCallback? onEdit;
 
   const ExerciseCard({
     super.key,
     required this.exercise,
-    required this.onEdit,
-    required this.onDelete,
     this.onTap,
-    this.showActions = true,
-    required this.muscleGroups,
+    this.onEdit,
   });
 
   @override
   Widget build(BuildContext context) {
+    final equipment = exercise.equipment?.displayName;
+    final bodyPart = exercise.bodyPart?.label;
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: AppSurface(
@@ -40,7 +39,7 @@ class ExerciseCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            _ExerciseImage(imageUrl: exercise.imageUrl ?? ''),
+            const _ExerciseImage(),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -49,7 +48,7 @@ class ExerciseCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Expanded(
+                      Flexible(
                         child: Text(
                           exercise.name,
                           maxLines: 1,
@@ -59,88 +58,40 @@ class ExerciseCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      if (showActions) ...[
-                        Align(
-                          alignment: Alignment.topRight,
-                          child: AppMiniButton(
-                            color: AppColors.textPrimary.withValues(
-                              alpha: 0.18,
-                            ),
-                            icon: Padding(
-                              padding: const EdgeInsets.all(3),
-                              child: HugeIcon(
-                                icon: HugeIcons.strokeRoundedEdit03,
-                                size: 18,
-                                color: AppColors.textPrimary.withValues(
-                                  alpha: 0.9,
-                                ),
-                              ),
-                            ),
-                            onTap: onEdit,
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        Align(
-                          alignment: Alignment.topRight,
-                          child: AppMiniButton(
-                            color: AppColors.error.withValues(alpha: 0.18),
-                            icon: Padding(
-                              padding: const EdgeInsets.all(3),
-                              child: HugeIcon(
-                                icon: HugeIcons.strokeRoundedDelete03,
-                                size: 12,
-                                color: AppColors.error.withValues(alpha: 0.9),
-                              ),
-                            ),
-                            onTap: onDelete,
-                          ),
+                      if (!exercise.isActive) ...[
+                        const SizedBox(width: 6),
+                        const AppStatusChip(
+                          label: 'غیرفعال',
+                          type: AppStatusType.warning,
                         ),
                       ],
+                      const Spacer(),
+                      if (onEdit != null)
+                        AppMiniButton(
+                          color: AppColors.textPrimary.withValues(alpha: 0.18),
+                          icon: Padding(
+                            padding: const EdgeInsets.all(3),
+                            child: HugeIcon(
+                              icon: HugeIcons.strokeRoundedEdit03,
+                              size: 18,
+                              color: AppColors.textPrimary.withValues(
+                                alpha: 0.9,
+                              ),
+                            ),
+                          ),
+                          onTap: onEdit!,
+                        ),
                     ],
                   ),
                   const SizedBox(height: 7),
-                  Row(
-                    children: [
-                      HugeIcon(
-                        icon: HugeIcons.strokeRoundedLowSignal,
-                        size: 16,
-                        color: AppColors.accentDark,
-                        strokeWidth: 2,
-                      ),
-                      const SizedBox(width: 4),
-                      AppInfoChip.plain(text: exercise.difficulty.label),
-                    ],
+                  _InfoRow(
+                    icon: HugeIcons.strokeRoundedDumbbell01,
+                    text: equipment ?? 'بدون وسیله',
                   ),
                   const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      HugeIcon(
-                        icon: HugeIcons.strokeRoundedFire02,
-                        size: 16,
-                        color: AppColors.accentDark,
-                        strokeWidth: 2,
-                      ),
-                      const SizedBox(width: 4),
-                      Expanded(
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            children: [
-                              for (
-                                var index = 0;
-                                index < exercise.primaryMuscles.length;
-                                index++
-                              ) ...[
-                                if (index > 0) const SizedBox(width: 6),
-                                AppInfoChip.plain(
-                                  text: exercise.primaryMuscles[index].name,
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
+                  _InfoRow(
+                    icon: HugeIcons.strokeRoundedWorkoutStretching,
+                    text: bodyPart ?? '—',
                   ),
                 ],
               ),
@@ -152,35 +103,49 @@ class ExerciseCard extends StatelessWidget {
   }
 }
 
+class _InfoRow extends StatelessWidget {
+  final List<List<dynamic>> icon;
+  final String text;
+
+  const _InfoRow({required this.icon, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        HugeIcon(
+          icon: icon,
+          size: 16,
+          color: AppColors.accentDark,
+          strokeWidth: 2,
+        ),
+        const SizedBox(width: 4),
+        Flexible(child: AppInfoChip.plain(text: text)),
+      ],
+    );
+  }
+}
+
+/// The Backend has no exercise images: a fixed placeholder is shown.
 class _ExerciseImage extends StatelessWidget {
-  final String imageUrl;
-
-  const _ExerciseImage({required this.imageUrl});
-
-  static const _placeholder = Icon(
-    Icons.fitness_center_rounded,
-    size: 30,
-    color: AppColors.primary,
-  );
+  const _ExerciseImage();
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 72,
       height: 72,
-      clipBehavior: Clip.antiAlias,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: AppColors.surfaceVariant,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.outline),
       ),
-      child: imageUrl.isEmpty
-          ? _placeholder
-          : Image.network(
-              imageUrl,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => _placeholder,
-            ),
+      child: const Icon(
+        Icons.fitness_center_rounded,
+        size: 30,
+        color: AppColors.primary,
+      ),
     );
   }
 }

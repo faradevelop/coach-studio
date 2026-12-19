@@ -1,7 +1,9 @@
 import 'package:coach_studio/core/logger/app_logger.dart';
 import 'package:coach_studio/core/network/api_client.dart';
 import 'package:coach_studio/core/network/api_exception.dart';
+import 'package:coach_studio/features/exercises/data/models/equipment_model.dart';
 import 'package:coach_studio/features/exercises/data/models/exercise_model.dart';
+import 'package:coach_studio/features/exercises/data/models/exercise_update_model.dart';
 import 'package:coach_studio/features/exercises/data/models/muscle_group_model.dart';
 
 class ExerciseApiDatasource {
@@ -10,35 +12,45 @@ class ExerciseApiDatasource {
 
   ExerciseApiDatasource({required this.client, required this._logger});
 
-  /// Server-side search/filter on `/exercises`. Only parameters with a value
-  /// are sent. [muscleSlugs] filters on the exercise's PRIMARY muscles.
+  /// Without `updatedSince` the Backend returns only ACTIVE exercises; with
+  /// it, everything changed since then, deactivated ones included. A very
+  /// old date therefore means "all exercises".
+  static const String _allExercisesSince = '2000-01-01';
+
+  /// `GET /exercises`. Always Persian (`locale=fa`, English as fallback).
   Future<List<ExerciseModel>> searchExercises({
     String? search,
-    String? type,
     String? difficulty,
-    String? equipment,
+    String? equipmentSlug,
+    String? goal,
     List<String>? muscleSlugs,
+    bool includeInactive = false,
   }) async {
-    final query = <String, String>{};
+    final query = <String, String>{'locale': 'fa'};
     if (search != null && search.trim().isNotEmpty) {
-      query['search'] = search.trim();
+      final term = search.trim();
+      query['search'] = term.length > 100 ? term.substring(0, 100) : term;
     }
-    if (type != null && type.isNotEmpty) query['type'] = type;
     if (difficulty != null && difficulty.isNotEmpty) {
       query['difficulty'] = difficulty;
     }
-    if (equipment != null && equipment.isNotEmpty) {
-      query['equipment'] = equipment;
+    if (equipmentSlug != null && equipmentSlug.isNotEmpty) {
+      query['equipment'] = equipmentSlug;
     }
+    if (goal != null && goal.isNotEmpty) query['goal'] = goal;
     if (muscleSlugs != null && muscleSlugs.isNotEmpty) {
       query['muscles'] = muscleSlugs.join(',');
     }
+    if (includeInactive) query['updatedSince'] = _allExercisesSince;
 
-    final queryString = query.isEmpty
-        ? ''
-        : '?${query.entries.map((e) => '${Uri.encodeQueryComponent(e.key)}=${Uri.encodeQueryComponent(e.value)}').join('&')}';
+    final qs = query.entries
+        .map(
+          (e) =>
+              '${Uri.encodeQueryComponent(e.key)}=${Uri.encodeQueryComponent(e.value)}',
+        )
+        .join('&');
 
-    final data = await client.get('/exercises$queryString') as List<dynamic>;
+    final data = await client.get('/exercises?$qs') as List<dynamic>;
     final exercises = data
         .map((json) => ExerciseModel.fromJson(json as Map<String, dynamic>))
         .toList();
@@ -50,7 +62,8 @@ class ExerciseApiDatasource {
 
   Future<ExerciseModel?> getExerciseById(String id) async {
     try {
-      final data = await client.get('/exercises/$id') as Map<String, dynamic>;
+      final data =
+          await client.get('/exercises/$id?locale=fa') as Map<String, dynamic>;
       return ExerciseModel.fromJson(data);
     } on ApiException catch (e) {
       if (e.statusCode == 404) return null;
@@ -58,28 +71,24 @@ class ExerciseApiDatasource {
     }
   }
 
-  Future<ExerciseModel> createExercise(ExerciseModel exercise) async {
-    final data =
-        await client.post('/exercises', exercise.toRequestJson())
-            as Map<String, dynamic>;
-    return ExerciseModel.fromJson(data);
+  Future<void> updateExercise(String id, ExerciseUpdateModel update) async {
+    await client.put('/exercises/$id', update.toRequestJson());
   }
 
-  Future<void> updateExercise(ExerciseModel exercise) async {
-    await client.put('/exercises/${exercise.id}', exercise.toRequestJson());
-  }
-
-  Future<void> deleteExercise(String id) async {
-    await client.delete('/exercises/$id');
-  }
-
-  /// Muscle catalog: groups with their muscles nested, in catalog order.
-  Future<List<MuscleGroupModel>> getMuscleGroups() async {
-    final data = await client.get('/muscle-groups') as List<dynamic>;
+  /// Body parts with their muscles, in display order.
+  Future<List<MuscleGroupModel>> getBodyParts() async {
+    final data = await client.get('/body-parts') as List<dynamic>;
     final groups = data
         .map((json) => MuscleGroupModel.fromJson(json as Map<String, dynamic>))
         .toList();
-    _logger.debug('ExerciseDataSource: loaded ${groups.length} muscle groups');
+    _logger.debug('ExerciseDataSource: loaded ${groups.length} body parts');
     return groups;
+  }
+
+  Future<List<EquipmentModel>> getEquipment() async {
+    final data = await client.get('/equipment') as List<dynamic>;
+    return data
+        .map((json) => EquipmentModel.fromJson(json as Map<String, dynamic>))
+        .toList();
   }
 }

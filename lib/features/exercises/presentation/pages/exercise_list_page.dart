@@ -1,27 +1,24 @@
 import 'dart:async';
 
 import 'package:coach_studio/app/routing/app_route_names.dart';
-import 'package:coach_studio/core/di/injection_container.dart';
-import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/widgets/feedback/app_error_state.dart';
-import 'package:coach_studio/core/widgets/navigation/custom_app_bar.dart';
 import 'package:coach_studio/core/widgets/inputs/custom_search_bar.dart';
-import 'package:coach_studio/core/widgets/dialogs/delete_dialog.dart';
+import 'package:coach_studio/core/widgets/navigation/custom_app_bar.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:coach_studio/core/widgets/responsive/responsive_grid.dart';
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_cubit.dart';
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_state.dart';
 import 'package:coach_studio/features/exercises/presentation/widgets/empty_exercises.dart';
 import 'package:coach_studio/features/exercises/presentation/widgets/exercise_card.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ExerciseListPage extends StatefulWidget {
-  /// false = read-only Exercise Bank (Coach app); true = admin management.
+  /// false = read-only Exercise Bank (Coach app); true = admin (detail/edit).
   final bool canManage;
   const ExerciseListPage({super.key, this.canManage = false});
 
@@ -68,10 +65,9 @@ class _ExerciseListPageState extends State<ExerciseListPage> {
                 MaxWidthBox(
                   maxWidth: AppContentWidth.shell,
                   child: CustomAppBar(
-                    showAddButton: isAdmin,
-                    onPressed: () {
-                      context.pushNamed(AppRouteNames.createExercise);
-                    },
+                    // Exercises come from the dataset: nobody adds them here.
+                    showAddButton: false,
+                    onPressed: () {},
                     title: 'حرکات',
                   ),
                 ),
@@ -82,7 +78,6 @@ class _ExerciseListPageState extends State<ExerciseListPage> {
                     controller: _searchController,
                     onChanged: _onSearchChanged,
                   ),
-
                 Expanded(
                   child: switch (state) {
                     ExerciseLoading() => Center(
@@ -91,11 +86,10 @@ class _ExerciseListPageState extends State<ExerciseListPage> {
                         size: 40,
                       ),
                     ),
-
                     ExerciseLoaded(:final exercises) =>
                       exercises.isEmpty
                           ? (filter.isEmpty
-                                ? EmptyExercises(addMessage: isAdmin)
+                                ? const EmptyExercises(addMessage: false)
                                 : const Center(
                                     child: Text(
                                       'تمرینی یافت نشد!',
@@ -129,19 +123,15 @@ class _ExerciseListPageState extends State<ExerciseListPage> {
                                 final exercise = exercises[index];
                                 return ExerciseCard(
                                   exercise: exercise,
-                                  muscleGroups: context
-                                      .read<ExerciseCubit>()
-                                      .muscleGroups,
-                                  showActions: isAdmin,
-                                  onEdit: () {
-                                    context.pushNamed(
-                                      AppRouteNames.editExercise,
-                                      pathParameters: {
-                                        'exerciseId': exercise.id,
-                                      },
-                                      extra: exercise,
-                                    );
-                                  },
+                                  onEdit: isAdmin
+                                      ? () => context.pushNamed(
+                                          AppRouteNames.editExercise,
+                                          pathParameters: {
+                                            'exerciseId': exercise.id,
+                                          },
+                                          extra: exercise,
+                                        )
+                                      : null,
                                   onTap: isAdmin
                                       ? () => context.pushNamed(
                                           AppRouteNames.exerciseDetail,
@@ -151,32 +141,6 @@ class _ExerciseListPageState extends State<ExerciseListPage> {
                                           extra: exercise,
                                         )
                                       : null,
-                                  onDelete: () async {
-                                    final result = await showDialog<bool>(
-                                      context: context,
-                                      builder: (_) => DeleteDialog(
-                                        itemName: exercise.name,
-                                        title: 'تمرین',
-                                      ),
-                                    );
-
-                                    if (result == true && context.mounted) {
-                                      final success = await context
-                                          .read<ExerciseCubit>()
-                                          .deleteExercise(exercise.id);
-
-                                      if (!success) {
-                                        sl<AppNotification>().error(
-                                          'حذف تمرین ناموفق بود.',
-                                        );
-                                        return;
-                                      }
-
-                                      sl<AppNotification>().success(
-                                        'تمرین با موفقیت حذف شد.',
-                                      );
-                                    }
-                                  },
                                 );
                               },
                             ),
