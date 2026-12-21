@@ -1,4 +1,6 @@
 import 'package:coach_studio/app/routing/app_route_names.dart';
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
@@ -16,8 +18,6 @@ import 'package:coach_studio/features/workout_programs/presentation/cubit/workou
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hugeicons/hugeicons.dart';
-import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class DashboardProgramsOverview extends StatelessWidget {
   const DashboardProgramsOverview({super.key});
@@ -28,37 +28,46 @@ class DashboardProgramsOverview extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<WorkoutProgramCubit, WorkoutProgramState>(
       builder: (context, state) {
+        final isLoading =
+            state is WorkoutProgramInitial || state is WorkoutProgramLoading;
+        final hasPrograms =
+            state is WorkoutProgramLoaded && state.programs.isNotEmpty;
+
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // Always visible, in every state.
+            DashboardSectionHeader(
+              title: 'برنامه‌های اخیر',
+              icon: AppIcon(
+                icon: AppIcons.history,
+                color: AppColors.primary,
+                size: 20,
+                strokeWidth: 1.5,
+              ),
+              isActionLoading: isLoading,
+              actionLabel: hasPrograms ? 'مشاهده همه' : null,
+              onAction: () =>
+                  context.goNamed(AppRouteNames.workoutProgramsList),
+            ),
             ...switch (state) {
+              // The header shows the loading; nothing below it.
               WorkoutProgramInitial() ||
-              WorkoutProgramLoading() => [const _OverviewLoading()],
+              WorkoutProgramLoading() => const <Widget>[],
               WorkoutProgramError() => [
+                const SizedBox(height: AppSpacing.xs),
                 AppErrorState(
                   onRetry: () =>
                       context.read<WorkoutProgramCubit>().loadPrograms(),
                 ),
               ],
               WorkoutProgramLoaded(:final programs) => [
-                DashboardSectionHeader(
-                  title: 'برنامه‌های اخیر',
-                  icon: HugeIcon(
-                    icon: HugeIcons.strokeRounded24HoursClock,
-                    color: AppColors.primary,
-                    size: 20,
-                    strokeWidth: 1.5,
-                  ),
-                  actionLabel: programs.isNotEmpty ? 'مشاهده همه' : null,
-                  onAction: () =>
-                      context.goNamed(AppRouteNames.workoutProgramsList),
-                ),
-                SizedBox(height: AppSpacing.xs),
+                const SizedBox(height: AppSpacing.xs),
                 programs.isEmpty
                     ? const EmptyState(
                         isTransparent: false,
-                        icon: HugeIcon(
-                          icon: HugeIcons.strokeRoundedClipboard,
+                        icon: AppIcon(
+                          icon: AppIcons.clipboard,
                           size: 36,
                           color: AppColors.primary,
                         ),
@@ -75,23 +84,6 @@ class DashboardProgramsOverview extends StatelessWidget {
           ],
         );
       },
-    );
-  }
-}
-
-class _OverviewLoading extends StatelessWidget {
-  const _OverviewLoading();
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 120,
-      child: Center(
-        child: LoadingAnimationWidget.hexagonDots(
-          color: AppColors.primary,
-          size: 40,
-        ),
-      ),
     );
   }
 }
@@ -165,8 +157,8 @@ class _ProgramTile extends StatelessWidget {
                   color: tone.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(AppRadius.md + 4),
                 ),
-                child: HugeIcon(
-                  icon: HugeIcons.strokeRoundedTask01,
+                child: AppIcon(
+                  icon: AppIcons.programs,
                   size: 22,
                   color: tone,
                   strokeWidth: 2,
@@ -201,8 +193,8 @@ class _ProgramTile extends StatelessWidget {
                     const SizedBox(height: 8),
                     Row(
                       children: [
-                        HugeIcon(
-                          icon: HugeIcons.strokeRoundedTarget02,
+                        AppIcon(
+                          icon: AppIcons.target,
                           size: 14,
                           color: AppColors.accentDark,
                           strokeWidth: 2,
@@ -219,8 +211,8 @@ class _ProgramTile extends StatelessWidget {
                           ),
                         ),
                         SizedBox(width: 14),
-                        HugeIcon(
-                          icon: HugeIcons.strokeRoundedCalendarDays,
+                        AppIcon(
+                          icon: AppIcons.calendarDays,
                           size: 14.5,
                           color: AppColors.accentDark,
                           strokeWidth: 2,
@@ -266,8 +258,8 @@ class _ProgramTile extends StatelessWidget {
                   color: AppColors.background,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  Icons.chevron_right_rounded,
+                child: AppIcon(
+                  icon: AppIcons.chevronRight,
                   size: 20,
                   color: AppColors.textDisabled,
                 ),

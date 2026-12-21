@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/features/athlete/domain/entities/athlete_summary.dart';
 import 'package:coach_studio/features/athlete/presentation/cubit/athlete_cubit.dart';
@@ -7,7 +9,6 @@ import 'package:coach_studio/features/dashboard/presentation/widgets/dashboard_s
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Three equal, report-only stat cards (all programs / drafts / athletes).
@@ -25,7 +26,7 @@ class DashboardStatsSection extends StatelessWidget {
           Expanded(
             child: _ProgramsStatCard(
               label: 'همه برنامه‌ها',
-              icon: HugeIcons.strokeRoundedLayers01,
+              icon: AppIcons.layers,
               color: AppColors.primary,
               background: AppColors.primarySoft,
               select: (summary) => summary.total,
@@ -35,7 +36,7 @@ class DashboardStatsSection extends StatelessWidget {
           Expanded(
             child: _ProgramsStatCard(
               label: 'برنامه‌های پیش‌نویس',
-              icon: HugeIcons.strokeRoundedFileEdit,
+              icon: AppIcons.draft,
               color: AppColors.secondary,
               background: AppColors.surfaceVariant,
               select: (summary) => summary.templates,
@@ -45,7 +46,7 @@ class DashboardStatsSection extends StatelessWidget {
           Expanded(
             child: _AthleteStatCard(
               label: 'ورزشکارها',
-              icon: HugeIcons.strokeRoundedWorkoutRun,
+              icon: AppIcons.workoutRun,
               color: AppColors.accentDark,
               background: AppColors.accentSoft,
               select: (summary) => summary.total,
@@ -57,12 +58,12 @@ class DashboardStatsSection extends StatelessWidget {
   }
 }
 
-Widget _statIcon(List<List<dynamic>> icon, Color color) =>
-    HugeIcon(icon: icon, size: 16, color: color, strokeWidth: 2.3);
+Widget _statIcon(AppIconData icon, Color color) =>
+    AppIcon(icon: icon, size: 16, color: color, strokeWidth: 2.3);
 
 class _ProgramsStatCard extends StatelessWidget {
   final String label;
-  final List<List<dynamic>> icon;
+  final AppIconData icon;
   final Color color;
   final Color background;
   final int Function(ProgramsSummary summary) select;
@@ -110,7 +111,7 @@ class _ProgramsStatCard extends StatelessWidget {
 
 class _AthleteStatCard extends StatelessWidget {
   final String label;
-  final List<List<dynamic>> icon;
+  final AppIconData icon;
   final Color color;
   final Color background;
   final int Function(AthleteSummary summary) select;

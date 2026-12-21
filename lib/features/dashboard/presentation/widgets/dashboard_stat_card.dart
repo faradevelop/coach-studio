@@ -36,7 +36,7 @@ class DashboardStatCard extends StatelessWidget {
       return Text(
         '—',
         style: AppTextStyles.titleMedium.copyWith(
-          fontSize: 22,
+          fontSize: 18,
           height: 1,
           color: AppColors.textMuted,
         ),
@@ -53,7 +53,7 @@ class DashboardStatCard extends StatelessWidget {
     return Text(
       value!.persianNumber,
       style: AppTextStyles.titleMedium.copyWith(
-        fontSize: 22,
+        fontSize: 18,
         fontWeight: FontWeight.w800,
         height: 1,
       ),

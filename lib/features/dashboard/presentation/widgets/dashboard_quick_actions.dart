@@ -1,4 +1,6 @@
 import 'package:coach_studio/app/routing/app_route_names.dart';
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
@@ -7,7 +9,6 @@ import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/features/athlete/presentation/widgets/create_athlete_sheet.dart';
 import 'package:coach_studio/features/workout_programs/presentation/widgets/create_program_sheet.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The two primary actions under the hero: "create program" (gradient,
@@ -41,7 +42,7 @@ class DashboardQuickActions extends StatelessWidget {
             child: _PrimaryAction(
               title: 'ساخت برنامه',
               subtitle: 'طراحی تمرین جدید',
-              icon: HugeIcons.strokeRoundedCalendarAdd01,
+              icon: AppIcons.calendarAdd,
               onTap: () => _createProgram(context),
             ),
           ),
@@ -51,7 +52,7 @@ class DashboardQuickActions extends StatelessWidget {
             child: _SecondaryAction(
               title: 'افزودن ورزشکار',
               subtitle: 'ثبت شاگرد جدید',
-              icon: HugeIcons.strokeRoundedUserAdd02,
+              icon: AppIcons.personAdd,
               onTap: () => _createAthlete(context),
             ),
           ),
@@ -64,7 +65,7 @@ class DashboardQuickActions extends StatelessWidget {
 class _PrimaryAction extends StatelessWidget {
   final String title;
   final String subtitle;
-  final List<List<dynamic>> icon;
+  final AppIconData icon;
   final VoidCallback onTap;
 
   const _PrimaryAction({
@@ -127,7 +128,7 @@ class _PrimaryAction extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppRadius.button),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
               ),
-              child: HugeIcon(
+              child: AppIcon(
                 icon: icon,
                 size: 20,
                 color: AppColors.onPrimary,
@@ -144,7 +145,7 @@ class _PrimaryAction extends StatelessWidget {
 class _SecondaryAction extends StatelessWidget {
   final String title;
   final String subtitle;
-  final List<List<dynamic>> icon;
+  final AppIconData icon;
   final VoidCallback onTap;
 
   const _SecondaryAction({
@@ -207,7 +208,7 @@ class _SecondaryAction extends StatelessWidget {
                 color: AppColors.accentSoft,
                 borderRadius: BorderRadius.circular(AppRadius.md + 2),
               ),
-              child: HugeIcon(
+              child: AppIcon(
                 icon: icon,
                 size: 16,
                 color: AppColors.accentDark,
