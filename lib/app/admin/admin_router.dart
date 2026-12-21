@@ -184,6 +184,7 @@ class AdminRouter {
           return ExerciseDetailPage(
             exerciseId: state.pathParameters['exerciseId']!,
             seedExercise: seed is Exercise ? seed : null,
+            canManage: true,
           );
         },
       ),

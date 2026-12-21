@@ -14,15 +14,18 @@ import 'package:go_router/go_router.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Admin-only (registered only in AdminRouter).
+/// Exercise detail. Registered in BOTH routers; the edit button is shown
+/// only when [canManage] is true (admin).
 class ExerciseDetailPage extends StatelessWidget {
   final String exerciseId;
   final Exercise? seedExercise;
+  final bool canManage;
 
   const ExerciseDetailPage({
     super.key,
     required this.exerciseId,
     this.seedExercise,
+    this.canManage = false,
   });
 
   Exercise? _resolve(ExerciseState state) {
@@ -75,15 +78,17 @@ class ExerciseDetailPage extends StatelessWidget {
                             padding: const EdgeInsets.all(20),
                             child: ExerciseInfoSection(exercise: exercise),
                           ),
-                          const SizedBox(height: 20),
-                          AppButton(
-                            text: 'ویرایش',
-                            onPressed: () => context.pushNamed(
-                              AppRouteNames.editExercise,
-                              pathParameters: {'exerciseId': exercise.id},
-                              extra: exercise,
+                          if (canManage) ...[
+                            const SizedBox(height: 20),
+                            AppButton(
+                              text: 'ویرایش',
+                              onPressed: () => context.pushNamed(
+                                AppRouteNames.editExercise,
+                                pathParameters: {'exerciseId': exercise.id},
+                                extra: exercise,
+                              ),
                             ),
-                          ),
+                          ],
                         ],
                       ),
                     ),

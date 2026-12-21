@@ -8,8 +8,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// Holds the currently APPLIED [ExerciseFilter]. In-progress selections of a
 /// filter panel live in that panel's own state and reach this Cubit only
 /// through the apply* methods.
+///
+/// [initial] lets the list page start from the filter already applied on the
+/// app-wide ExerciseCubit.
 class ExerciseFilterCubit extends Cubit<ExerciseFilter> {
-  ExerciseFilterCubit() : super(const ExerciseFilter());
+  ExerciseFilterCubit([super.initial = const ExerciseFilter()]);
 
   void applySearch(String search) {
     final s = search.trim();

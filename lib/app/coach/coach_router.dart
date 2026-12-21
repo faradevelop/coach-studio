@@ -14,6 +14,8 @@ import 'package:coach_studio/features/authentication/presentation/cubit/auth_sta
 import 'package:coach_studio/features/authentication/presentation/pages/forgot_password_page.dart';
 import 'package:coach_studio/features/authentication/presentation/pages/login_page.dart';
 import 'package:coach_studio/features/authentication/presentation/pages/reset_password_page.dart';
+import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
+import 'package:coach_studio/features/exercises/presentation/pages/exercise_detail_page.dart';
 import 'package:coach_studio/features/settings/presentation/pages/settings_page.dart';
 import 'package:coach_studio/features/authentication/presentation/pages/splash_page.dart';
 import 'package:coach_studio/features/dashboard/presentation/pages/dashboard_page.dart';
@@ -211,6 +213,19 @@ class AppRouter {
             ],
           ),
         ],
+      ),
+
+      GoRoute(
+        path: AppRoutes.exerciseDetail,
+        name: AppRouteNames.exerciseDetail,
+        parentNavigatorKey: navigatorKey,
+        builder: (_, state) {
+          final seed = state.extra;
+          return ExerciseDetailPage(
+            exerciseId: state.pathParameters['exerciseId']!,
+            seedExercise: seed is Exercise ? seed : null,
+          );
+        },
       ),
 
       GoRoute(

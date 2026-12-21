@@ -8,7 +8,6 @@ import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/buttons/app_button.dart';
 import 'package:coach_studio/core/widgets/feedback/app_error_state.dart';
-import 'package:coach_studio/core/widgets/inputs/custom_search_bar.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:coach_studio/features/exercises/domain/entities/equipment.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
@@ -16,9 +15,9 @@ import 'package:coach_studio/features/exercises/domain/entities/exercise_filter.
 import 'package:coach_studio/features/exercises/domain/entities/muscle_group.dart';
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_cubit.dart';
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_filter_cubit.dart';
+import 'package:coach_studio/features/exercises/presentation/widgets/exercise_search_section.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_wizard_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_wizard_state.dart';
-import 'package:coach_studio/features/exercises/presentation/widgets/exercise_filter_bar.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -218,23 +217,11 @@ class _WizardSelectExercisesStepState extends State<WizardSelectExercisesStep> {
   Widget _buildCollapsingHeaderContent() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: _hPadding),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: CustomSearchBar(
-              hint: 'جستجو نام تمرین...',
-              controller: _searchController,
-              onChanged: _filterCubit.applySearch,
-            ),
-          ),
-          ExerciseFilterBar(
-            availableGroups: _muscleGroups,
-            availableEquipment: _equipment,
-          ),
-        ],
+      child: ExerciseSearchSection(
+        controller: _searchController,
+        onSearchChanged: _filterCubit.applySearch,
+        availableGroups: _muscleGroups,
+        availableEquipment: _equipment,
       ),
     );
   }
