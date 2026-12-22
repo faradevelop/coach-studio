@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/app/routing/app_route_names.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
@@ -62,8 +64,8 @@ class AthleteDetailPage extends StatelessWidget {
                           : AppCircleIconButton(
                               label: 'گزینه‌های ورزشکار',
                               onTap: actions.busy ? null : actions.openMenu,
-                              child: const Icon(
-                                Icons.more_vert_rounded,
+                              child: const AppIcon(
+                                icon: AppIcons.moreVertical,
                                 size: 20,
                                 color: AppColors.textPrimary,
                               ),
@@ -249,8 +251,8 @@ class _AthleteDetailActions {
     if (!wasArchived) {
       final confirmed = await AppConfirmBottomSheet.show(
         context: context,
-        icon: const Icon(
-          Icons.archive_outlined,
+        icon: const AppIcon(
+          icon: AppIcons.archiveOutlined,
           size: 28,
           color: AppColors.rose,
         ),

@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_spacing.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
@@ -22,8 +24,8 @@ class EmptyExercises extends StatelessWidget {
                 color: AppColors.primarySoft,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
-                Icons.fitness_center_rounded,
+              child: const AppIcon(
+                icon: AppIcons.fitnessCenter,
                 size: 36,
                 color: AppColors.primary,
               ),

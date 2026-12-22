@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
@@ -96,8 +98,8 @@ class SettingsActionTile extends StatelessWidget {
                 color: _chevronBackground,
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                Icons.chevron_right_rounded,
+              child: AppIcon(
+                icon: AppIcons.chevronRight,
                 size: 20,
                 color: _chevronColor,
               ),

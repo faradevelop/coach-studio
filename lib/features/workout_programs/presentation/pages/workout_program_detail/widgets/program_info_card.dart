@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
@@ -6,7 +8,6 @@ import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/buttons/app_circle_icon_button.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/presentation/widgets/create_program_sheet.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Pastel summary card of the program: title, goal / level / days chips and
@@ -47,8 +48,8 @@ class ProgramInfoCard extends StatelessWidget {
                         label: 'ویرایش برنامه',
                         onTap: () =>
                             CreateProgramSheet.showEdit(context, program),
-                        child: HugeIcon(
-                          icon: HugeIcons.strokeRoundedEdit02,
+                        child: AppIcon(
+                          icon: AppIcons.edit,
                           size: 16,
                           color: AppColors.accentDark,
                           strokeWidth: 2,
@@ -62,15 +63,15 @@ class ProgramInfoCard extends StatelessWidget {
                     runSpacing: 8,
                     children: [
                       _InfoPill(
-                        icon: HugeIcons.strokeRoundedTarget02,
+                        icon: AppIcons.target,
                         text: program.goal.label,
                       ),
                       _InfoPill(
-                        icon: HugeIcons.strokeRoundedLowSignal,
+                        icon: AppIcons.level,
                         text: program.level.label,
                       ),
                       _InfoPill(
-                        icon: HugeIcons.strokeRoundedCalendar03,
+                        icon: AppIcons.calendar,
                         text:
                             '${program.daysPerWeek.persianNumber} روز در هفته',
                       ),
@@ -142,7 +143,7 @@ class _TitleBlock extends StatelessWidget {
 }
 
 class _InfoPill extends StatelessWidget {
-  final List<List<dynamic>> icon;
+  final AppIconData icon;
   final String text;
 
   const _InfoPill({required this.icon, required this.text});
@@ -159,7 +160,7 @@ class _InfoPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          HugeIcon(
+          AppIcon(
             icon: icon,
             size: 15,
             color: AppColors.accentDark,

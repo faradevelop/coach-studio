@@ -1,8 +1,9 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Color personality of an [AppActionRow].
@@ -24,7 +25,7 @@ enum AppActionRowTone {
 /// Full-width tappable action row used by action bottom sheets
 /// (icon · label · optional chevron).
 class AppActionRow extends StatelessWidget {
-  final List<List<dynamic>> icon;
+  final AppIconData icon;
   final Color iconColor;
   final String label;
   final AppActionRowTone tone;
@@ -55,7 +56,7 @@ class AppActionRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            HugeIcon(icon: icon, size: 20, color: iconColor, strokeWidth: 1.8),
+            AppIcon(icon: icon, size: 20, color: iconColor, strokeWidth: 1.8),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -70,7 +71,11 @@ class AppActionRow extends StatelessWidget {
               ),
             ),
             if (showChevron)
-              Icon(Icons.chevron_right_rounded, size: 22, color: tone.chevron),
+              AppIcon(
+                icon: AppIcons.chevronRight,
+                size: 22,
+                color: tone.chevron,
+              ),
           ],
         ),
       ),

@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/localization/formatters/app_number_formatter.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
@@ -8,7 +10,6 @@ import 'package:coach_studio/core/widgets/sheets/app_form_bottom_sheet.dart';
 import 'package:coach_studio/features/athlete/domain/entities/athlete.dart';
 import 'package:coach_studio/features/athlete/presentation/cubit/athlete_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Quick "new athlete" sheet (first name, last name, optional phone).
@@ -90,8 +91,8 @@ class _CreateAthleteSheetState extends State<CreateAthleteSheet> {
     return PopScope(
       canPop: !_isSubmitting,
       child: AppFormBottomSheet(
-        icon: HugeIcon(
-          icon: HugeIcons.strokeRoundedUserAdd02,
+        icon: AppIcon(
+          icon: AppIcons.personAdd,
           size: 24,
           color: AppColors.primary,
           strokeWidth: 1.8,

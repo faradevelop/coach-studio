@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
@@ -213,8 +215,8 @@ class _ExerciseFormState extends State<ExerciseForm> {
                     IconButton(
                       tooltip: 'حذف نکته',
                       onPressed: widget.isLoading ? null : () => _removeTip(c),
-                      icon: const Icon(
-                        Icons.close_rounded,
+                      icon: const AppIcon(
+                        icon: AppIcons.close,
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -253,8 +255,8 @@ class _ReadOnlyNotice extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
-            Icons.info_outline_rounded,
+          const AppIcon(
+            icon: AppIcons.info,
             size: 18,
             color: AppColors.accentDark,
           ),

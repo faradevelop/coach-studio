@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
@@ -170,8 +172,8 @@ class _GroupToggle extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
-      child: Icon(
-        allSelected ? Icons.check_circle_rounded : Icons.add_circle_outline,
+      child: AppIcon(
+        icon: allSelected ? AppIcons.checkCircle : AppIcons.addCircle,
         size: 22,
         color: allSelected ? AppColors.secondaryDark : AppColors.textSecondary,
       ),

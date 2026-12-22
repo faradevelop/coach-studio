@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
@@ -281,8 +283,8 @@ class _DropdownFieldState<T> extends State<_DropdownField<T>> {
                   AnimatedRotation(
                     turns: _isOpen ? 0.5 : 0,
                     duration: const Duration(milliseconds: 200),
-                    child: Icon(
-                      Icons.keyboard_arrow_down_rounded,
+                    child: AppIcon(
+                      icon: AppIcons.chevronDown,
                       color: _isOpen
                           ? AppColors.secondary
                           : AppColors.textSecondary,
@@ -445,8 +447,8 @@ class _DropdownPanelState<T> extends State<_DropdownPanel<T>> {
               color: AppColors.textSecondary,
               fontSize: 14,
             ),
-            prefixIcon: const Icon(
-              Icons.search_rounded,
+            prefixIcon: const AppIcon(
+              icon: AppIcons.search,
               size: 22,
               color: AppColors.textSecondary,
             ),
@@ -521,8 +523,8 @@ class _OptionTile extends StatelessWidget {
                   ),
                 ),
                 if (isSelected)
-                  const Icon(
-                    Icons.check_rounded,
+                  const AppIcon(
+                    icon: AppIcons.check,
                     size: 20,
                     color: AppColors.secondary,
                   ),

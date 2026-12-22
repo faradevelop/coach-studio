@@ -1,10 +1,11 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_wizard_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_wizard_state.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -19,10 +20,10 @@ class WizardStepper extends StatelessWidget {
     WizardStep.configure: 'تنظیم تمرین',
   };
 
-  static const _icons = <WizardStep, List<List<dynamic>>>{
-    WizardStep.day: HugeIcons.strokeRoundedCalendar05,
-    WizardStep.selectExercises: HugeIcons.strokeRoundedWorkoutStretching,
-    WizardStep.configure: HugeIcons.strokeRoundedSettings05,
+  static const _icons = <WizardStep, AppIconData>{
+    WizardStep.day: AppIcons.calendarDay,
+    WizardStep.selectExercises: AppIcons.stretching,
+    WizardStep.configure: AppIcons.configure,
   };
 
   @override
@@ -67,10 +68,10 @@ class WizardStepper extends StatelessWidget {
             stepIconBuilder: (index, state) {
               final isCompleted = index < activeIndex;
               final icon = isCompleted
-                  ? HugeIcons.strokeRoundedTick02
+                  ? AppIcons.tick
                   : _icons[WizardStep.values[index]]!;
 
-              return HugeIcon(
+              return AppIcon(
                 icon: icon,
                 size: 20,
                 strokeWidth: 1.7,

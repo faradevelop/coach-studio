@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
@@ -7,7 +9,6 @@ import 'package:coach_studio/core/widgets/sheets/app_form_bottom_sheet.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Asks for the name of the copy, then duplicates [program].
@@ -76,8 +77,8 @@ class _CopyProgramSheetState extends State<CopyProgramSheet> {
     return PopScope(
       canPop: !_isSubmitting,
       child: AppFormBottomSheet(
-        icon: HugeIcon(
-          icon: HugeIcons.strokeRoundedCopy01,
+        icon: AppIcon(
+          icon: AppIcons.copy,
           size: 24,
           color: AppColors.primary,
           strokeWidth: 1.8,

@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
@@ -51,10 +53,10 @@ class AthleteArchiveCard extends StatelessWidget {
                   color: AppColors.warningSoft,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Icon(
-                  isArchived
-                      ? Icons.unarchive_outlined
-                      : Icons.archive_outlined,
+                child: AppIcon(
+                  icon: isArchived
+                      ? AppIcons.unarchiveOutlined
+                      : AppIcons.archiveOutlined,
                   size: 18,
                   color: AppColors.warningDark,
                 ),
@@ -65,7 +67,9 @@ class AthleteArchiveCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      isArchived ? 'ورزشکار بایگانی شده است' : 'بایگانی ورزشکار',
+                      isArchived
+                          ? 'ورزشکار بایگانی شده است'
+                          : 'بایگانی ورزشکار',
                       style: AppTextStyles.body.copyWith(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w800,
@@ -108,10 +112,10 @@ class AthleteArchiveCard extends StatelessWidget {
                     : Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            isArchived
-                                ? Icons.unarchive_outlined
-                                : Icons.archive_outlined,
+                          AppIcon(
+                            icon: isArchived
+                                ? AppIcons.unarchiveOutlined
+                                : AppIcons.archiveOutlined,
                             size: 18,
                             color: foreground,
                           ),

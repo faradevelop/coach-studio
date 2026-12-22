@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
@@ -7,7 +9,6 @@ import 'package:coach_studio/core/widgets/display/app_surface.dart';
 import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/presentation/widgets/program_emblem.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Program card of the programs list.
@@ -140,7 +141,11 @@ class _StatusRow extends StatelessWidget {
                     : 'اختصاصی'),
           type: program.isTemplate ? AppStatusType.warning : AppStatusType.info,
           icon: !(program.isTemplate)
-              ? Icon(Icons.person_rounded, size: 11, color: AppColors.accent)
+              ? AppIcon(
+                  icon: AppIcons.person,
+                  size: 11,
+                  color: AppColors.accent,
+                )
               : null,
         ),
         // if (athleteName != null && athleteName.trim().isNotEmpty) ...[
@@ -149,8 +154,8 @@ class _StatusRow extends StatelessWidget {
         //     child: AppStatusChip(
         //       label: athleteName.trim(),
         //       type: AppStatusType.info,
-        //       icon: Icon(
-        //         Icons.person_rounded,
+        //       icon: AppIcon(icon:
+        //         AppIcons.person,
         //         size: 11,
         //         color: AppColors.accent,
         //       ),
@@ -180,8 +185,8 @@ class _MenuButton extends StatelessWidget {
           color: AppColors.surfaceVariant,
           shape: BoxShape.circle,
         ),
-        child: HugeIcon(
-          icon: HugeIcons.strokeRoundedMoreHorizontal,
+        child: AppIcon(
+          icon: AppIcons.moreHorizontal,
           size: 20,
           color: AppColors.primary,
           strokeWidth: 2,
@@ -209,8 +214,8 @@ class _WeeklyRhythm extends StatelessWidget {
       children: [
         Row(
           children: [
-            HugeIcon(
-              icon: HugeIcons.strokeRoundedCalendar03,
+            AppIcon(
+              icon: AppIcons.calendar,
               size: 15,
               color: AppColors.accentDark,
               strokeWidth: 2,
@@ -278,7 +283,7 @@ class _Footer extends StatelessWidget {
                   children: [
                     Flexible(
                       child: _MetaChip(
-                        icon: HugeIcons.strokeRoundedTarget02,
+                        icon: AppIcons.target,
                         iconColor: AppColors.accentDark,
                         background: AppColors.accentSoft.withValues(
                           alpha: 0.85,
@@ -289,7 +294,7 @@ class _Footer extends StatelessWidget {
                     const SizedBox(width: 8),
                     Flexible(
                       child: _MetaChip(
-                        icon: HugeIcons.strokeRoundedLowSignal,
+                        icon: AppIcons.level,
                         iconColor: AppColors.accentDark,
                         background: AppColors.accentSoft.withValues(
                           alpha: 0.85,
@@ -311,7 +316,7 @@ class _Footer extends StatelessWidget {
 }
 
 class _MetaChip extends StatelessWidget {
-  final List<List<dynamic>> icon;
+  final AppIconData icon;
   final Color iconColor;
   final Color background;
   final String label;
@@ -334,7 +339,7 @@ class _MetaChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          HugeIcon(icon: icon, size: 14, color: iconColor, strokeWidth: 2),
+          AppIcon(icon: icon, size: 14, color: iconColor, strokeWidth: 2),
           const SizedBox(width: 5),
           Flexible(
             child: Text(
@@ -374,8 +379,8 @@ class _EditButton extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            HugeIcon(
-              icon: HugeIcons.strokeRoundedEdit02,
+            AppIcon(
+              icon: AppIcons.edit,
               size: 15,
               color: AppColors.accentDark,
               strokeWidth: 2,

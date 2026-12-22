@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/localization/formatters/app_number_formatter.dart';
@@ -11,7 +13,6 @@ import 'package:coach_studio/core/widgets/sheets/app_form_bottom_sheet.dart';
 import 'package:coach_studio/features/athlete/domain/entities/athlete.dart';
 import 'package:coach_studio/features/athlete/domain/enums/gender.dart';
 import 'package:flutter/services.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Edit personal info" sheet: name, gender, birth date (typed, Jalali
@@ -137,8 +138,8 @@ class _EditAthletePersonalSheetState extends State<EditAthletePersonalSheet> {
       canPop: !_isSubmitting,
       child: AppFormBottomSheet(
         showCloseButton: true,
-        icon: HugeIcon(
-          icon: HugeIcons.strokeRoundedUserAccount,
+        icon: AppIcon(
+          icon: AppIcons.account,
           size: 24,
           color: AppColors.primary,
           strokeWidth: 1.8,

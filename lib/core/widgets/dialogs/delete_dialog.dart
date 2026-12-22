@@ -1,7 +1,8 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/widgets/dialogs/app_confirm_dialog.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:hugeicons/hugeicons.dart';
 
 class DeleteDialog extends StatelessWidget {
   const DeleteDialog({
@@ -19,8 +20,8 @@ class DeleteDialog extends StatelessWidget {
     return AppConfirmDialog(
       destructive: true,
       color: AppColors.error,
-      icon: HugeIcon(
-        icon: HugeIcons.strokeRoundedDelete03,
+      icon: AppIcon(
+        icon: AppIcons.deleteAlternate,
         size: 24,
         color: AppColors.error,
         strokeWidth: 2,

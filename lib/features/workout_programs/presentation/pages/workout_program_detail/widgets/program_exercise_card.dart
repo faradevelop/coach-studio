@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
@@ -9,7 +11,6 @@ import 'package:coach_studio/features/workout_programs/domain/entities/program_e
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/domain/enums/training_system.dart';
 import 'package:coach_studio/features/workout_programs/presentation/widgets/program_exercise_actions/program_exercise_actions.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One exercise block (normal or superset) of the selected day.
@@ -174,13 +175,13 @@ class _SystemChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           isSuperset
-              ? const Icon(
-                  Icons.bolt_rounded,
+              ? const AppIcon(
+                  icon: AppIcons.bolt,
                   size: 15,
                   color: AppColors.primary,
                 )
-              : HugeIcon(
-                  icon: HugeIcons.strokeRoundedLayers01,
+              : AppIcon(
+                  icon: AppIcons.layers,
                   size: 14,
                   color: AppColors.accentDark,
                   strokeWidth: 2.2,
@@ -221,8 +222,8 @@ class _MenuButton extends StatelessWidget {
           color: AppColors.surfaceVariant,
           shape: BoxShape.circle,
         ),
-        child: HugeIcon(
-          icon: HugeIcons.strokeRoundedMoreHorizontal,
+        child: AppIcon(
+          icon: AppIcons.moreHorizontal,
           size: 16,
           color: AppColors.primary,
           strokeWidth: 2,
@@ -311,8 +312,8 @@ class _SupersetLinker extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
-                  Icons.swap_vert_rounded,
+                const AppIcon(
+                  icon: AppIcons.swapVertical,
                   size: 12,
                   color: AppColors.primary,
                 ),
@@ -383,8 +384,8 @@ class _ItemContent extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
-                Icons.notes_rounded,
+              const AppIcon(
+                icon: AppIcons.notes,
                 size: 13,
                 color: AppColors.accentDark,
               ),
@@ -540,8 +541,8 @@ class _TempoPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          HugeIcon(
-            icon: HugeIcons.strokeRoundedPendulum,
+          AppIcon(
+            icon: AppIcons.tempo,
             size: 12,
             color: AppColors.primaryDark,
             strokeWidth: 2,
@@ -581,8 +582,8 @@ class _RestBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          HugeIcon(
-            icon: HugeIcons.strokeRoundedStopWatch,
+          AppIcon(
+            icon: AppIcons.timer,
             size: 16,
             color: AppColors.accentDark,
             strokeWidth: 1.8,

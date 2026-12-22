@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
@@ -6,7 +8,6 @@ import 'package:coach_studio/core/widgets/display/app_status_chip.dart';
 import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/core/widgets/sheets/app_bottom_sheet_frame.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the user picked in [ProgramActionsSheet].
@@ -49,7 +50,7 @@ class ProgramActionsSheet extends StatelessWidget {
           const SizedBox(height: 18),
           if (_canAssign) ...[
             _ActionRow(
-              icon: HugeIcons.strokeRoundedUserAdd02,
+              icon: AppIcons.personAdd,
               iconColor: AppColors.accentDark,
               label: 'اختصاص به ورزشکار',
               tone: _RowTone.neutral,
@@ -59,7 +60,7 @@ class ProgramActionsSheet extends StatelessWidget {
             const SizedBox(height: 10),
           ],
           _ActionRow(
-            icon: HugeIcons.strokeRoundedEdit02,
+            icon: AppIcons.edit,
             iconColor: AppColors.accentDark,
             label: 'جزئیات و ویرایش برنامه',
             tone: _RowTone.neutral,
@@ -68,7 +69,7 @@ class ProgramActionsSheet extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           _ActionRow(
-            icon: HugeIcons.strokeRoundedCopy01,
+            icon: AppIcons.copy,
             iconColor: AppColors.accentDark,
             label: 'ساخت کپی از برنامه',
             tone: _RowTone.neutral,
@@ -78,7 +79,7 @@ class ProgramActionsSheet extends StatelessWidget {
           if (_canDelete) ...[
             const SizedBox(height: 10),
             _ActionRow(
-              icon: HugeIcons.strokeRoundedDelete02,
+              icon: AppIcons.delete,
               iconColor: AppColors.rose,
               label: 'حذف برنامه',
               tone: _RowTone.danger,
@@ -158,7 +159,7 @@ enum _RowTone {
 }
 
 class _ActionRow extends StatelessWidget {
-  final List<List<dynamic>> icon;
+  final AppIconData icon;
   final Color iconColor;
   final String label;
   final _RowTone tone;
@@ -188,7 +189,7 @@ class _ActionRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            HugeIcon(icon: icon, size: 20, color: iconColor, strokeWidth: 1.8),
+            AppIcon(icon: icon, size: 20, color: iconColor, strokeWidth: 1.8),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -203,7 +204,11 @@ class _ActionRow extends StatelessWidget {
               ),
             ),
             if (showChevron)
-              Icon(Icons.chevron_right_rounded, size: 22, color: tone.chevron),
+              AppIcon(
+                icon: AppIcons.chevronRight,
+                size: 22,
+                color: tone.chevron,
+              ),
           ],
         ),
       ),

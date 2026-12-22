@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/widgets/buttons/app_button.dart';
 import 'package:coach_studio/core/widgets/dialogs/app_dialog.dart';
@@ -62,8 +64,8 @@ class _AthleteInfoFormDialogState extends State<AthleteInfoFormDialog> {
                     color: AppColors.primarySoft,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
-                    Icons.person_rounded,
+                  child: const AppIcon(
+                    icon: AppIcons.person,
                     color: AppColors.primary,
                     size: 28,
                   ),

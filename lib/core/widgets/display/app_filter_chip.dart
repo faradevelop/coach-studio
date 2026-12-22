@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,7 +14,7 @@ class AppFilterChip extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onClear;
 
-  /// Small glyph shown after the label (e.g. a HugeIcon, ~16px).
+  /// Small glyph shown after the label (e.g. an [AppIcon], ~16px).
   final Widget? icon;
 
   /// Shows a dropdown chevron while the chip is inactive.
@@ -77,8 +79,8 @@ class AppFilterChip extends StatelessWidget {
               AnimatedRotation(
                 turns: isOpen ? 0.5 : 0,
                 duration: const Duration(milliseconds: 180),
-                child: Icon(
-                  Icons.keyboard_arrow_down_rounded,
+                child: AppIcon(
+                  icon: AppIcons.chevronDown,
                   size: 18,
                   color: isOpen
                       ? AppColors.accentDark
@@ -98,8 +100,8 @@ class AppFilterChip extends StatelessWidget {
                     color: AppColors.accentDark,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
-                    Icons.close_rounded,
+                  child: const AppIcon(
+                    icon: AppIcons.close,
                     size: 12,
                     color: Colors.white,
                   ),

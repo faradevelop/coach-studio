@@ -1,9 +1,9 @@
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/sheets/app_action_row.dart';
 import 'package:coach_studio/core/widgets/sheets/app_bottom_sheet_frame.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum ExerciseAction { edit, toggleActive }
@@ -45,7 +45,7 @@ class ExerciseActionsSheet extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           AppActionRow(
-            icon: HugeIcons.strokeRoundedEdit02,
+            icon: AppIcons.edit,
             iconColor: AppColors.accentDark,
             label: 'ویرایش مشخصات حرکت',
             showChevron: true,
@@ -55,14 +55,14 @@ class ExerciseActionsSheet extends StatelessWidget {
             const SizedBox(height: 10),
             exercise.isActive
                 ? AppActionRow(
-                    icon: HugeIcons.strokeRoundedArchiveArrowDown,
+                    icon: AppIcons.archive,
                     iconColor: AppColors.rose,
                     label: 'بایگانی حرکت',
                     tone: AppActionRowTone.danger,
                     onTap: () => pick(ExerciseAction.toggleActive),
                   )
                 : AppActionRow(
-                    icon: HugeIcons.strokeRoundedArchiveArrowUp,
+                    icon: AppIcons.unarchive,
                     iconColor: AppColors.accentDark,
                     label: 'بازگردانی حرکت',
                     onTap: () => pick(ExerciseAction.toggleActive),

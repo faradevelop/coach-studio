@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'dart:async';
 
 import 'package:coach_studio/core/di/injection_container.dart';
@@ -13,7 +15,6 @@ import 'package:coach_studio/features/workout_programs/domain/entities/workout_p
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_state.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -91,8 +92,8 @@ class _DayExercisesTabsState extends State<DayExercisesTabs> {
   Future<void> _confirmDeleteDay(int day) async {
     final confirmed = await AppConfirmBottomSheet.show(
       context: context,
-      icon: HugeIcon(
-        icon: HugeIcons.strokeRoundedDelete02,
+      icon: AppIcon(
+        icon: AppIcons.delete,
         size: 28,
         color: AppColors.rose,
         strokeWidth: 2,

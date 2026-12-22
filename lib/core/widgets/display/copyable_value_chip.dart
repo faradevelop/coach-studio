@@ -1,8 +1,9 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:flutter/services.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Small white pill that shows a value with a copy glyph. A tap copies
@@ -62,8 +63,8 @@ class CopyableValueChip extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 6),
-            HugeIcon(
-              icon: HugeIcons.strokeRoundedCopy01,
+            AppIcon(
+              icon: AppIcons.copy,
               size: 13,
               color: AppColors.textMuted,
               strokeWidth: 2,

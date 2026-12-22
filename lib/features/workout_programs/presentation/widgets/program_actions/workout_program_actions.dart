@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/app/routing/app_route_names.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
@@ -11,7 +13,6 @@ import 'package:coach_studio/features/workout_programs/presentation/widgets/prog
 import 'package:coach_studio/features/workout_programs/presentation/widgets/program_actions/program_actions_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// User flows of a single program in the programs list (menu → assign /
@@ -62,8 +63,8 @@ abstract final class WorkoutProgramActions {
 
     final confirmed = await AppConfirmBottomSheet.show(
       context: context,
-      icon: HugeIcon(
-        icon: HugeIcons.strokeRoundedDelete02,
+      icon: AppIcon(
+        icon: AppIcons.delete,
         size: 28,
         color: AppColors.rose,
         strokeWidth: 2,

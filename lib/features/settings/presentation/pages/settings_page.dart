@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
@@ -17,7 +19,6 @@ import 'package:coach_studio/features/settings/presentation/widgets/settings_pro
 import 'package:coach_studio/features/settings/presentation/widgets/settings_section_header.dart';
 import 'package:coach_studio/features/settings/presentation/widgets/settings_version_footer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Account settings: identity card, read-only account info and the two
@@ -49,8 +50,8 @@ class SettingsPage extends StatelessWidget {
               subTitle: 'مدیریت حساب و تنظیمات امنیتی',
               action: AppCircleIconButton(
                 label: 'تغییر حالت نمایش',
-                child: Icon(
-                  Icons.dark_mode_outlined,
+                child: AppIcon(
+                  icon: AppIcons.darkMode,
                   size: 18,
                   color: AppColors.textPrimary,
                 ),
@@ -114,20 +115,20 @@ class _Content extends StatelessWidget {
         SettingsInfoCard(
           rows: [
             SettingsInfoRow(
-              icon: _infoIcon(HugeIcons.strokeRoundedUserAccount),
+              icon: _infoIcon(AppIcons.account),
               label: 'نام کاربری',
               value: user.username,
               ltr: true,
             ),
             SettingsInfoRow(
-              icon: _infoIcon(HugeIcons.strokeRoundedSmartphone),
+              icon: _infoIcon(AppIcons.phone),
               label: 'شماره موبایل',
               value: user.phone.persianNumber,
               ltr: true,
               letterSpacing: 0.4,
             ),
             SettingsInfoRow(
-              icon: _infoIcon(HugeIcons.strokeRoundedMail01),
+              icon: _infoIcon(AppIcons.mail),
               label: 'ایمیل',
               value: user.email,
               ltr: true,
@@ -142,8 +143,8 @@ class _Content extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         SettingsActionTile(
-          icon: const Icon(
-            Icons.key_rounded,
+          icon: const AppIcon(
+            icon: AppIcons.key,
             size: 22,
             color: AppColors.accentDark,
           ),
@@ -154,8 +155,8 @@ class _Content extends StatelessWidget {
         const SizedBox(height: 10),
         SettingsActionTile(
           tone: SettingsActionTone.danger,
-          icon: HugeIcon(
-            icon: HugeIcons.strokeRoundedLogout01,
+          icon: AppIcon(
+            icon: AppIcons.logout,
             size: 22,
             color: AppColors.rose,
             strokeWidth: 2.2,
@@ -170,10 +171,6 @@ class _Content extends StatelessWidget {
     );
   }
 
-  static Widget _infoIcon(List<List<dynamic>> icon) => HugeIcon(
-    icon: icon,
-    size: 20,
-    color: AppColors.primary,
-    strokeWidth: 2.1,
-  );
+  static Widget _infoIcon(AppIconData icon) =>
+      AppIcon(icon: icon, size: 20, color: AppColors.primary, strokeWidth: 2.1);
 }

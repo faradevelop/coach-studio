@@ -1,3 +1,4 @@
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
@@ -6,7 +7,6 @@ import 'package:coach_studio/core/widgets/sheets/app_action_row.dart';
 import 'package:coach_studio/core/widgets/sheets/app_bottom_sheet_frame.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/program_exercise_details.dart';
 import 'package:coach_studio/features/workout_programs/domain/enums/training_system.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the user picked in [ProgramExerciseActionsSheet].
@@ -53,7 +53,7 @@ class ProgramExerciseActionsSheet extends StatelessWidget {
           _Header(details: details),
           const SizedBox(height: 18),
           AppActionRow(
-            icon: HugeIcons.strokeRoundedEdit02,
+            icon: AppIcons.edit,
             iconColor: AppColors.accentDark,
             label: 'ویرایش تمرین',
             showChevron: true,
@@ -62,7 +62,7 @@ class ProgramExerciseActionsSheet extends StatelessWidget {
           if (canMove) ...[
             const SizedBox(height: 10),
             AppActionRow(
-              icon: HugeIcons.strokeRoundedArrowDataTransferHorizontal,
+              icon: AppIcons.transfer,
               iconColor: AppColors.accentDark,
               label: 'انتقال به روز دیگر',
               showChevron: true,
@@ -71,7 +71,7 @@ class ProgramExerciseActionsSheet extends StatelessWidget {
           ],
           const SizedBox(height: 10),
           AppActionRow(
-            icon: HugeIcons.strokeRoundedDelete02,
+            icon: AppIcons.delete,
             iconColor: AppColors.rose,
             label: 'حذف تمرین',
             tone: AppActionRowTone.danger,
@@ -93,8 +93,8 @@ class _Header extends StatelessWidget {
     final exercise = details.programExercise;
     final isSuperset = exercise.trainingSystem == TrainingSystem.superSet;
     final title = details.items.map((i) => i.exercise.name).join('  +  ');
-    final summary = 'روز ${exercise.day}   •   ${exercise.sets} ست'
-        .persianNumber;
+    final summary =
+        'روز ${exercise.day}   •   ${exercise.sets} ست'.persianNumber;
 
     return Row(
       children: [

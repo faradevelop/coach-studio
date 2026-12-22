@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
@@ -35,8 +37,8 @@ class CustomSearchBar extends StatelessWidget {
           hintStyle: AppTextStyles.bodySmall,
           suffixIcon: Padding(
             padding: const EdgeInsets.only(left: 12),
-            child: const Icon(
-              Icons.search_rounded,
+            child: const AppIcon(
+              icon: AppIcons.search,
               color: AppColors.primary,
               size: 24,
             ),

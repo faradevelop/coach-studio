@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/localization/formatters/app_date_formatter.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
@@ -7,7 +9,6 @@ import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/features/athlete/domain/entities/athlete_program_assignment.dart';
 import 'package:coach_studio/features/athlete/presentation/pages/athlete_detail/widgets/athlete_section_card.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The athlete's running program: summary, assignment metadata and the
@@ -67,7 +68,11 @@ class _Empty extends StatelessWidget {
         const SizedBox(height: 12),
         _GradientActionButton(
           label: 'اختصاص برنامه',
-          icon: const Icon(Icons.add_rounded, size: 18, color: Colors.white),
+          icon: const AppIcon(
+            icon: AppIcons.addRounded,
+            size: 18,
+            color: Colors.white,
+          ),
           onTap: onAssign,
         ),
       ],
@@ -117,8 +122,8 @@ class _Content extends StatelessWidget {
                   children: [
                     _Pill(
                       text: program.goal.label,
-                      icon: HugeIcon(
-                        icon: HugeIcons.strokeRoundedTarget02,
+                      icon: AppIcon(
+                        icon: AppIcons.target,
                         size: 13,
                         color: AppColors.accentDark,
                         strokeWidth: 2,
@@ -126,8 +131,8 @@ class _Content extends StatelessWidget {
                     ),
                     _Pill(
                       text: program.level.label,
-                      icon: HugeIcon(
-                        icon: HugeIcons.strokeRoundedLowSignal,
+                      icon: AppIcon(
+                        icon: AppIcons.level,
                         size: 13,
                         color: AppColors.accentDark,
                         strokeWidth: 2,
@@ -135,8 +140,8 @@ class _Content extends StatelessWidget {
                     ),
                     _Pill(
                       text: '${program.daysPerWeek.persianNumber} روز در هفته',
-                      icon: HugeIcon(
-                        icon: HugeIcons.strokeRoundedCalendar03,
+                      icon: AppIcon(
+                        icon: AppIcons.calendar,
                         size: 13,
                         color: AppColors.accentDark,
                         strokeWidth: 2,
@@ -170,8 +175,8 @@ class _Content extends StatelessWidget {
             Expanded(
               child: _GradientActionButton(
                 label: 'مشاهده برنامه',
-                icon: HugeIcon(
-                  icon: HugeIcons.strokeRoundedView,
+                icon: AppIcon(
+                  icon: AppIcons.visibility,
                   size: 18,
                   color: Colors.white,
                   strokeWidth: 2.4,
@@ -183,8 +188,8 @@ class _Content extends StatelessWidget {
             Expanded(
               child: _OutlinedActionButton(
                 label: 'تغییر برنامه',
-                icon: const Icon(
-                  Icons.repeat_rounded,
+                icon: const AppIcon(
+                  icon: AppIcons.repeat,
                   size: 18,
                   color: AppColors.accentDark,
                 ),

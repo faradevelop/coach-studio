@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
@@ -9,7 +11,6 @@ import 'package:coach_studio/features/workout_programs/domain/entities/workout_p
 import 'package:coach_studio/features/workout_programs/domain/enums/training_system.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_wizard_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'training_system_ui.dart';
@@ -71,8 +72,8 @@ class WizardDaySystemStep extends StatelessWidget {
             text: 'تایید و مرحله بعد',
             variant: AppButtonVariant.dark,
             onPressed: cubit.goToSelectExercises,
-            leftIcon: HugeIcon(
-              icon: HugeIcons.strokeRoundedArrowLeft01,
+            leftIcon: AppIcon(
+              icon: AppIcons.arrowLeft,
               size: 20,
               color: AppColors.onPrimary,
               strokeWidth: 2.2,
@@ -220,7 +221,7 @@ class _SystemCard extends StatelessWidget {
                     color: isSelected ? style.iconTile : AppColors.surface,
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: HugeIcon(
+                  child: AppIcon(
                     icon: system.icon,
                     size: 20,
                     color: isSelected
@@ -231,8 +232,8 @@ class _SystemCard extends StatelessWidget {
                 ),
                 const Spacer(),
                 if (isSelected)
-                  Icon(
-                    Icons.check_circle_outline_rounded,
+                  AppIcon(
+                    icon: AppIcons.checkCircleOutline,
                     size: 22,
                     color: style.accent,
                   ),

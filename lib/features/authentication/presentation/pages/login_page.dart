@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
@@ -13,7 +15,6 @@ import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:coach_studio/features/authentication/presentation/cubit/auth_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hugeicons/hugeicons.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -120,8 +121,8 @@ class _LoginPageState extends State<LoginPage> {
                               borderRadius: BorderRadius.circular(AppRadius.md),
                               boxShadow: AppShadows.accentGlow,
                             ),
-                            child: HugeIcon(
-                              icon: HugeIcons.strokeRoundedDumbbell01,
+                            child: AppIcon(
+                              icon: AppIcons.dumbbell,
                               size: 32,
                               color: AppColors.onPrimary,
                               strokeWidth: 2,
@@ -192,8 +193,8 @@ class _LoginFormCard extends StatelessWidget {
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.username],
                 hint: 'نام کاربری یا ایمیل',
-                prefixIcn: HugeIcon(
-                  icon: HugeIcons.strokeRoundedUserIdVerification,
+                prefixIcn: AppIcon(
+                  icon: AppIcons.userId,
                   color: AppColors.textSecondary,
                   size: 22,
                 ),
@@ -215,8 +216,8 @@ class _LoginFormCard extends StatelessWidget {
                   if (!isSubmitting) onSubmit();
                 },
                 hint: 'رمز عبور',
-                prefixIcn: HugeIcon(
-                  icon: HugeIcons.strokeRoundedLockPassword,
+                prefixIcn: AppIcon(
+                  icon: AppIcons.lockPassword,
                   color: AppColors.textSecondary,
                   size: 22,
                 ),

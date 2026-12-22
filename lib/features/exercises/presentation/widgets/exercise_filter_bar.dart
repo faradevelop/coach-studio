@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/localization/formatters/app_number_formatter.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
@@ -17,7 +19,6 @@ import 'package:coach_studio/features/exercises/domain/enums/exercise_goal.dart'
 import 'package:coach_studio/features/exercises/presentation/cubit/exercise_filter_cubit.dart';
 import 'package:coach_studio/features/exercises/presentation/widgets/grouped_muscle_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum _FilterKind { muscle, equipment, difficulty, goal }
@@ -192,8 +193,8 @@ class _ClearAllButton extends StatelessWidget {
           ),
           child: Align(
             alignment: Alignment.center,
-            child: HugeIcon(
-              icon: HugeIcons.strokeRoundedFilterMailSquare,
+            child: AppIcon(
+              icon: AppIcons.filter,
               color: active ? AppColors.onSecondary : AppColors.textMuted,
               size: 20,
             ),
@@ -455,8 +456,8 @@ class _EquipmentTile extends StatelessWidget {
               ),
             ),
             if (isSelected)
-              const Icon(
-                Icons.check_rounded,
+              const AppIcon(
+                icon: AppIcons.check,
                 size: 18,
                 color: AppColors.accentDark,
               ),

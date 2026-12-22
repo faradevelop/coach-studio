@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'dart:async';
 
 import 'package:coach_studio/app/routing/app_route_names.dart';
@@ -21,7 +23,6 @@ import 'package:coach_studio/features/athlete/presentation/widgets/create_athlet
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class AthleteListPage extends StatefulWidget {
@@ -187,8 +188,8 @@ class _AddButton extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            HugeIcon(
-              icon: HugeIcons.strokeRoundedAdd01,
+            AppIcon(
+              icon: AppIcons.add,
               size: 20,
               color: AppColors.onPrimary,
               strokeWidth: 2.4,
@@ -228,8 +229,8 @@ class _EmptyAthletes extends StatelessWidget {
                 color: AppColors.primarySoft,
                 shape: BoxShape.circle,
               ),
-              child: HugeIcon(
-                icon: HugeIcons.strokeRoundedGymnastic,
+              child: AppIcon(
+                icon: AppIcons.gymnastic,
                 size: 40,
                 color: AppColors.primary,
               ),

@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
@@ -12,7 +14,6 @@ import 'package:coach_studio/features/workout_programs/domain/enums/program_goal
 import 'package:coach_studio/features/workout_programs/domain/enums/program_level.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "New training program" sheet; with [initialProgram] it becomes the
@@ -130,10 +131,8 @@ class _CreateProgramSheetState extends State<CreateProgramSheet> {
     return PopScope(
       canPop: !_isSubmitting,
       child: AppFormBottomSheet(
-        icon: HugeIcon(
-          icon: _isEdit
-              ? HugeIcons.strokeRoundedEdit02
-              : HugeIcons.strokeRoundedMagicWand01,
+        icon: AppIcon(
+          icon: _isEdit ? AppIcons.edit : AppIcons.magicWand,
           size: 24,
           color: AppColors.primary,
           strokeWidth: 1.8,

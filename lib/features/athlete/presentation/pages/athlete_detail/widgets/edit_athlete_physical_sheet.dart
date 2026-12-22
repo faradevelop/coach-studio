@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
@@ -133,8 +135,8 @@ class _EditAthletePhysicalSheetState extends State<EditAthletePhysicalSheet> {
       child: AppFormBottomSheet(
         hasHeighFactor: true,
         showCloseButton: true,
-        icon: const Icon(
-          Icons.monitor_heart_outlined,
+        icon: const AppIcon(
+          icon: AppIcons.heartMonitor,
           size: 24,
           color: AppColors.accentDark,
         ),

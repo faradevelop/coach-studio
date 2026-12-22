@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/localization/formatters/app_date_formatter.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
@@ -162,8 +164,8 @@ class _HistoryTile extends StatelessWidget {
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      const Icon(
-                        Icons.date_range_rounded,
+                      const AppIcon(
+                        icon: AppIcons.dateRange,
                         size: 13,
                         color: AppColors.accentDark,
                       ),
@@ -206,8 +208,8 @@ class _HistoryTile extends StatelessWidget {
                 color: AppColors.surface,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
-                Icons.chevron_right_rounded,
+              child: const AppIcon(
+                icon: AppIcons.chevronRight,
                 size: 20,
                 color: AppColors.textDisabled,
               ),
@@ -254,8 +256,8 @@ class _ToggleButton extends StatelessWidget {
             AnimatedRotation(
               turns: expanded ? 0.5 : 0,
               duration: const Duration(milliseconds: 200),
-              child: const Icon(
-                Icons.keyboard_arrow_down_rounded,
+              child: const AppIcon(
+                icon: AppIcons.chevronDown,
                 size: 20,
                 color: AppColors.accentDark,
               ),

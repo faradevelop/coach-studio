@@ -1,6 +1,7 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:persian_datetime_picker/persian_datetime_picker.dart';
 
 class AppPersianDatePicker extends StatelessWidget {
@@ -80,8 +81,8 @@ class AppPersianDatePicker extends StatelessWidget {
       onPressed: () {
         _showPicker(context);
       },
-      icon: HugeIcon(
-        icon: HugeIcons.strokeRoundedCalendar03,
+      icon: AppIcon(
+        icon: AppIcons.calendar,
         size: 22,
         color: AppColors.textSecondary,
         strokeWidth: 1.8,

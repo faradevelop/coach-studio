@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/buttons/app_circle_icon_button.dart';
@@ -60,8 +62,8 @@ class SettingsHeader extends StatelessWidget {
           const SizedBox(width: 12),
           const AppCircleIconButton(
             label: 'تغییر حالت نمایش',
-            child: Icon(
-              Icons.dark_mode_outlined,
+            child: AppIcon(
+              icon: AppIcons.darkMode,
               size: 18,
               color: AppColors.textPrimary,
             ),

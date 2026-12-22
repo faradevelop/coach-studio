@@ -1,8 +1,9 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/widgets/display/app_filter_chip.dart';
 import 'package:coach_studio/core/widgets/sheets/single_select_bottom_sheet.dart';
 import 'package:coach_studio/features/athlete/domain/entities/athlete_filter.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Status / program / order chips under the athlete search field.
@@ -96,8 +97,8 @@ class AthleteFilterBar extends StatelessWidget {
             activeLabel: filter.status.label,
             isActive: filter.status != AthleteStatus.all,
             showChevron: true,
-            icon: HugeIcon(
-              icon: HugeIcons.strokeRoundedSlidersHorizontal,
+            icon: AppIcon(
+              icon: AppIcons.tune,
               size: 16,
               color: filter.status != AthleteStatus.all
                   ? AppColors.accentDark
@@ -116,8 +117,8 @@ class AthleteFilterBar extends StatelessWidget {
                 : 'بدون برنامه',
             isActive: filter.hasProgram != null,
             showChevron: true,
-            icon: HugeIcon(
-              icon: HugeIcons.strokeRoundedTask01,
+            icon: AppIcon(
+              icon: AppIcons.programs,
               size: 16,
               color: filter.hasProgram != null
                   ? AppColors.accentDark
@@ -133,8 +134,8 @@ class AthleteFilterBar extends StatelessWidget {
             activeLabel: filter.order.label,
             isActive: filter.order != AthleteOrder.nameAsc,
             showChevron: true,
-            icon: HugeIcon(
-              icon: HugeIcons.strokeRoundedArrowUpDown,
+            icon: AppIcon(
+              icon: AppIcons.sort,
               size: 16,
               color: filter.order != AthleteOrder.nameAsc
                   ? AppColors.accentDark

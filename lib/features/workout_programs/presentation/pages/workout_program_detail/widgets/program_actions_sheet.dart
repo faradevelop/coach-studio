@@ -1,3 +1,4 @@
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
@@ -5,7 +6,6 @@ import 'package:coach_studio/core/widgets/display/app_status_chip.dart';
 import 'package:coach_studio/core/widgets/sheets/app_action_row.dart';
 import 'package:coach_studio/core/widgets/sheets/app_bottom_sheet_frame.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the user picked in [ProgramActionsSheet].
@@ -48,7 +48,7 @@ class ProgramActionsSheet extends StatelessWidget {
           const SizedBox(height: 18),
           if (_canAssign) ...[
             AppActionRow(
-              icon: HugeIcons.strokeRoundedUserAdd02,
+              icon: AppIcons.personAdd,
               iconColor: AppColors.accentDark,
               label: 'اختصاص به ورزشکار',
               showChevron: true,
@@ -57,7 +57,7 @@ class ProgramActionsSheet extends StatelessWidget {
             const SizedBox(height: 10),
           ],
           AppActionRow(
-            icon: HugeIcons.strokeRoundedEdit02,
+            icon: AppIcons.edit,
             iconColor: AppColors.accentDark,
             label: 'جزئیات و ویرایش برنامه',
             showChevron: true,
@@ -65,7 +65,7 @@ class ProgramActionsSheet extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           AppActionRow(
-            icon: HugeIcons.strokeRoundedCopy01,
+            icon: AppIcons.copy,
             iconColor: AppColors.accentDark,
             label: 'ساخت کپی از برنامه',
             showChevron: true,
@@ -74,7 +74,7 @@ class ProgramActionsSheet extends StatelessWidget {
           if (_canDelete) ...[
             const SizedBox(height: 10),
             AppActionRow(
-              icon: HugeIcons.strokeRoundedDelete02,
+              icon: AppIcons.delete,
               iconColor: AppColors.rose,
               label: 'حذف برنامه',
               tone: AppActionRowTone.danger,

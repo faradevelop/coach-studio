@@ -1,9 +1,10 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:hugeicons/hugeicons.dart';
 
 /// Shared text input. Borders, fill, label and focus colors come from
 /// `AppTheme.inputDecorationTheme`; only content-specific bits live here.
@@ -111,10 +112,10 @@ class _AppTextFieldState extends State<AppTextField> {
             suffixIcon: widget.obscureText
                 ? IconButton(
                     onPressed: () => setState(() => _isObscured = !_isObscured),
-                    icon: HugeIcon(
+                    icon: AppIcon(
                       icon: _isObscured
-                          ? HugeIcons.strokeRoundedView
-                          : HugeIcons.strokeRoundedViewOffSlash,
+                          ? AppIcons.visibility
+                          : AppIcons.visibilityOff,
                       color: AppColors.textSecondary,
                       size: 20,
                     ),

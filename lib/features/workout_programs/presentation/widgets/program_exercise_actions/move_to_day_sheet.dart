@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
@@ -5,7 +7,6 @@ import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/buttons/app_button.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
 import 'package:coach_studio/core/widgets/sheets/app_form_bottom_sheet.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Lets the user pick the target day of a move and confirm it.
@@ -56,8 +57,8 @@ class _MoveToDaySheetState extends State<MoveToDaySheet> {
     ];
 
     return AppFormBottomSheet(
-      icon: HugeIcon(
-        icon: HugeIcons.strokeRoundedArrowDataTransferHorizontal,
+      icon: AppIcon(
+        icon: AppIcons.transfer,
         size: 24,
         color: AppColors.primary,
         strokeWidth: 1.8,

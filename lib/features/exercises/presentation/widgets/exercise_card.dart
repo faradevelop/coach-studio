@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
@@ -6,7 +8,6 @@ import 'package:coach_studio/core/widgets/display/app_status_chip.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
 import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Exercise list card: icon tile (start) · name / equipment / body part ·
@@ -93,12 +94,12 @@ class _Info extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         _InfoRow(
-          icon: HugeIcons.strokeRoundedDumbbell01,
+          icon: AppIcons.dumbbell,
           text: exercise.equipment?.displayName ?? 'بدون وسیله',
         ),
         const SizedBox(height: 6),
         _InfoRow(
-          icon: HugeIcons.strokeRoundedWorkoutStretching,
+          icon: AppIcons.stretching,
           text: exercise.bodyPart?.label ?? '—',
         ),
       ],
@@ -107,7 +108,7 @@ class _Info extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  final List<List<dynamic>> icon;
+  final AppIconData icon;
   final String text;
 
   const _InfoRow({required this.icon, required this.text});
@@ -116,7 +117,7 @@ class _InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        HugeIcon(
+        AppIcon(
           icon: icon,
           size: 16,
           color: AppColors.accentDark,
@@ -150,8 +151,8 @@ class _IconTile extends StatelessWidget {
               shape: BoxShape.circle,
               color: AppColors.accent.withValues(alpha: 0.28),
             ),
-            child: HugeIcon(
-              icon: HugeIcons.strokeRoundedDumbbell01,
+            child: AppIcon(
+              icon: AppIcons.dumbbell,
               size: 28,
               color: AppColors.primary,
               strokeWidth: 2,
@@ -181,8 +182,8 @@ class _MenuButton extends StatelessWidget {
           color: AppColors.surfaceVariant,
           shape: BoxShape.circle,
         ),
-        child: HugeIcon(
-          icon: HugeIcons.strokeRoundedMoreHorizontal,
+        child: AppIcon(
+          icon: AppIcons.moreHorizontal,
           size: 18,
           color: AppColors.textSecondary,
           strokeWidth: 2,

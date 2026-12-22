@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_spacing.dart';
@@ -5,7 +7,6 @@ import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/buttons/app_button.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:hugeicons/hugeicons.dart';
 
 class AppErrorState extends StatelessWidget {
   final String title;
@@ -44,8 +45,8 @@ class AppErrorState extends StatelessWidget {
                       color: AppColors.primarySoft,
                       shape: BoxShape.circle,
                     ),
-                    child: HugeIcon(
-                      icon: HugeIcons.strokeRoundedAlert02,
+                    child: AppIcon(
+                      icon: AppIcons.alert,
                       size: 42,
                       color: AppColors.primary,
                     ),

@@ -1,10 +1,11 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/display/app_info_chip.dart';
 import 'package:coach_studio/features/exercises/domain/entities/exercise.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:hugeicons/hugeicons.dart';
 
 class ExerciseSelectTile extends StatelessWidget {
   final Exercise exercise;
@@ -60,7 +61,7 @@ class _SelectionIndicator extends StatelessWidget {
         ),
       ),
       child: isSelected
-          ? const Icon(Icons.check_rounded, size: 16, color: Colors.white)
+          ? const AppIcon(icon: AppIcons.check, size: 16, color: Colors.white)
           : null,
     );
   }
@@ -84,8 +85,8 @@ class _ExerciseInfo extends StatelessWidget {
         const SizedBox(height: 6),
         Row(
           children: [
-            HugeIcon(
-              icon: HugeIcons.strokeRoundedFire02,
+            AppIcon(
+              icon: AppIcons.fire,
               size: 14,
               color: AppColors.accentDark,
               strokeWidth: 2,

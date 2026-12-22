@@ -1,6 +1,7 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/features/workout_programs/domain/enums/training_system.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Colors of a training-system card.
@@ -28,9 +29,9 @@ class TrainingSystemStyle {
 /// and the wizard's system list (built from `TrainingSystem.values`) picks
 /// it up automatically.
 extension TrainingSystemUi on TrainingSystem {
-  List<List<dynamic>> get icon => switch (this) {
-    TrainingSystem.normal => HugeIcons.strokeRoundedLayers01,
-    TrainingSystem.superSet => HugeIcons.strokeRoundedFlash,
+  AppIconData get icon => switch (this) {
+    TrainingSystem.normal => AppIcons.layers,
+    TrainingSystem.superSet => AppIcons.flash,
   };
 
   String get description => switch (this) {

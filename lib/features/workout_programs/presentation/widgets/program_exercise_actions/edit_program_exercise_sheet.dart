@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
@@ -186,8 +188,8 @@ class _Header extends StatelessWidget {
                   color: AppColors.surfaceVariant,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
-                  Icons.close_rounded,
+                child: const AppIcon(
+                  icon: AppIcons.close,
                   size: 20,
                   color: AppColors.textPrimary,
                 ),

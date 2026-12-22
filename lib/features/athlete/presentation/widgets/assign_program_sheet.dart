@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
@@ -10,7 +12,6 @@ import 'package:coach_studio/core/widgets/inputs/app_text_field.dart';
 import 'package:coach_studio/core/widgets/inputs/custom_search_bar.dart';
 import 'package:coach_studio/core/widgets/sheets/app_form_bottom_sheet.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Two-step sheet that assigns a draft program to the athlete:
@@ -141,8 +142,8 @@ class _AssignProgramSheetState extends State<AssignProgramSheet> {
         if (!didPop && selected != null) _backToList();
       },
       child: AppFormBottomSheet(
-        icon: HugeIcon(
-          icon: HugeIcons.strokeRoundedUserAdd02,
+        icon: AppIcon(
+          icon: AppIcons.personAdd,
           size: 24,
           color: AppColors.primary,
           strokeWidth: 1.8,
@@ -280,8 +281,8 @@ class _Notice extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
-            Icons.info_outline_rounded,
+          const AppIcon(
+            icon: AppIcons.info,
             size: 16,
             color: AppColors.accentDark,
           ),
@@ -334,8 +335,8 @@ class _ProgramTile extends StatelessWidget {
               color: AppColors.primarySoft,
               borderRadius: BorderRadius.circular(AppRadius.md),
             ),
-            child: HugeIcon(
-              icon: HugeIcons.strokeRoundedTask01,
+            child: AppIcon(
+              icon: AppIcons.programs,
               size: 20,
               color: AppColors.primary,
               strokeWidth: 2,
@@ -370,8 +371,8 @@ class _ProgramTile extends StatelessWidget {
           ),
           if (showChevron) ...[
             const SizedBox(width: 8),
-            const Icon(
-              Icons.chevron_right_rounded,
+            const AppIcon(
+              icon: AppIcons.chevronRight,
               size: 22,
               color: AppColors.textDisabled,
             ),

@@ -1,9 +1,10 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/features/athlete/domain/entities/athlete.dart';
 import 'package:coach_studio/features/athlete/presentation/pages/athlete_detail/widgets/athlete_section_card.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Height / weight / goal / experience in a 2x2 grid, plus the free-text
@@ -28,8 +29,8 @@ class AthletePhysicalInfoCard extends StatelessWidget {
       (
         'آسیب‌دیدگی‌ها',
         a.injuries,
-        HugeIcon(
-          icon: HugeIcons.strokeRoundedUserWarning02,
+        AppIcon(
+          icon: AppIcons.userWarning,
           size: 15,
           color: AppColors.accentDark,
         ),
@@ -37,8 +38,8 @@ class AthletePhysicalInfoCard extends StatelessWidget {
       // (
       //   'محدودیت‌های جسمی',
       //   a.physicalLimitations,
-      //   HugeIcon(
-      //     icon: HugeIcons.strokeRoundedStickyNote01,
+      //   AppIcon(
+      //     icon: AppIcons.stickyNote,
       //     size: 15,
       //     color: AppColors.accentDark,
       //   ),
@@ -46,8 +47,8 @@ class AthletePhysicalInfoCard extends StatelessWidget {
       (
         'یادداشت مربی',
         a.coachNotes,
-        HugeIcon(
-          icon: HugeIcons.strokeRoundedStickyNote01,
+        AppIcon(
+          icon: AppIcons.stickyNote,
           size: 15,
           color: AppColors.accentDark,
         ),
@@ -74,8 +75,8 @@ class AthletePhysicalInfoCard extends StatelessWidget {
                   label: 'قد',
                   value: a.heightCm?.toString(),
                   unit: 'سانتی‌متر',
-                  icon: const Icon(
-                    Icons.straighten_rounded,
+                  icon: const AppIcon(
+                    icon: AppIcons.height,
                     size: 15,
                     color: AppColors.accentDark,
                   ),
@@ -88,8 +89,8 @@ class AthletePhysicalInfoCard extends StatelessWidget {
                   label: 'وزن',
                   value: a.weightKg == null ? null : _weight(a.weightKg!),
                   unit: 'کیلوگرم',
-                  icon: const Icon(
-                    Icons.monitor_weight_outlined,
+                  icon: const AppIcon(
+                    icon: AppIcons.weight,
                     size: 15,
                     color: AppColors.accentDark,
                   ),
@@ -106,8 +107,8 @@ class AthletePhysicalInfoCard extends StatelessWidget {
                 child: _MetricTile(
                   label: 'هدف',
                   value: a.fitnessGoal?.label,
-                  icon: HugeIcon(
-                    icon: HugeIcons.strokeRoundedTarget02,
+                  icon: AppIcon(
+                    icon: AppIcons.target,
                     size: 15,
                     color: AppColors.accentDark,
                     strokeWidth: 2,
@@ -120,8 +121,8 @@ class AthletePhysicalInfoCard extends StatelessWidget {
                 child: _MetricTile(
                   label: 'سطح تجربه',
                   value: a.experienceLevel?.label,
-                  icon: HugeIcon(
-                    icon: HugeIcons.strokeRoundedLowSignal,
+                  icon: AppIcon(
+                    icon: AppIcons.level,
                     size: 15,
                     color: AppColors.accentDark,
                     strokeWidth: 2,

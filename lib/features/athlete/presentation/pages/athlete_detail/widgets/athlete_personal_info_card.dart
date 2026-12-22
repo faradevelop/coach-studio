@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/localization/formatters/app_date_formatter.dart';
@@ -7,7 +9,6 @@ import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/display/copyable_value_chip.dart';
 import 'package:coach_studio/features/athlete/domain/entities/athlete.dart';
 import 'package:coach_studio/features/athlete/presentation/pages/athlete_detail/widgets/athlete_section_card.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Gender, birth date, phone and e-mail, with its own "edit" action.
@@ -44,14 +45,14 @@ class AthletePersonalInfoCard extends StatelessWidget {
         child: Column(
           children: [
             _InfoRow(
-              icon: HugeIcons.strokeRoundedUserAccount,
+              icon: AppIcons.account,
               iconColor: AppColors.primary,
               label: 'جنسیت',
               value: _Text(a.gender?.label),
             ),
             const _RowDivider(),
             _InfoRow(
-              icon: HugeIcons.strokeRoundedCalendar03,
+              icon: AppIcons.calendar,
               iconColor: AppColors.primary,
               label: 'تاریخ تولد',
               value: _Text(
@@ -67,7 +68,7 @@ class AthletePersonalInfoCard extends StatelessWidget {
             ),
             const _RowDivider(),
             _InfoRow(
-              icon: HugeIcons.strokeRoundedSmartphone,
+              icon: AppIcons.phone,
               iconColor: AppColors.primary,
               label: 'شماره تماس',
               value: phone.isEmpty
@@ -81,7 +82,7 @@ class AthletePersonalInfoCard extends StatelessWidget {
             ),
             const _RowDivider(),
             _InfoRow(
-              icon: HugeIcons.strokeRoundedMail01,
+              icon: AppIcons.mail,
               iconColor: AppColors.primary,
               label: 'ایمیل',
               value: email.isEmpty
@@ -101,7 +102,7 @@ class AthletePersonalInfoCard extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  final List<List<dynamic>> icon;
+  final AppIconData icon;
   final Color iconColor;
   final String label;
   final Widget value;
@@ -121,7 +122,7 @@ class _InfoRow extends StatelessWidget {
         children: [
           AthleteIconTile(
             background: AppColors.surface,
-            icon: HugeIcon(
+            icon: AppIcon(
               icon: icon,
               size: 16,
               color: iconColor,

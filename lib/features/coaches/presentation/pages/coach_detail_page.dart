@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
@@ -74,8 +76,8 @@ class _CoachDetailViewState extends State<_CoachDetailView> {
         builder: (_) => AppConfirmDialog(
           destructive: true,
           color: AppColors.error,
-          icon: const Icon(
-            Icons.person_off_rounded,
+          icon: const AppIcon(
+            icon: AppIcons.personOff,
             size: 22,
             color: AppColors.error,
           ),

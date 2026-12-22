@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
@@ -11,7 +13,6 @@ import 'package:coach_studio/features/workout_programs/presentation/widgets/prog
 import 'package:coach_studio/features/workout_programs/presentation/widgets/program_exercise_actions/move_to_day_sheet.dart';
 import 'package:coach_studio/features/workout_programs/presentation/widgets/program_exercise_actions/program_exercise_actions_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// User flows of one exercise block (menu → edit / move / delete).
@@ -94,8 +95,8 @@ abstract final class ProgramExerciseActions {
 
     final confirmed = await AppConfirmBottomSheet.show(
       context: context,
-      icon: HugeIcon(
-        icon: HugeIcons.strokeRoundedDelete02,
+      icon: AppIcon(
+        icon: AppIcons.delete,
         size: 28,
         color: AppColors.rose,
         strokeWidth: 2,

@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'dart:async';
 
 import 'package:coach_studio/core/localization/formatters/app_number_formatter.dart';
@@ -5,7 +7,6 @@ import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:flutter/services.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Numeric field that can be typed into AND stepped with − / +.
@@ -174,14 +175,14 @@ class _AppNumberInputState extends State<AppNumberInput> {
                   return Row(
                     children: [
                       _StepButton(
-                        icon: HugeIcons.strokeRoundedPlusSign,
+                        icon: AppIcons.increase,
                         semanticLabel: 'افزایش ${widget.label}',
                         enabled: canIncrease,
                         onStep: () => _step(field, 1),
                       ),
                       const SizedBox(width: 4),
                       _StepButton(
-                        icon: HugeIcons.strokeRoundedMinusSign,
+                        icon: AppIcons.decrease,
                         semanticLabel: 'کاهش ${widget.label}',
                         enabled: canDecrease,
                         onStep: () => _step(field, -1),
@@ -242,7 +243,7 @@ class _AppNumberInputState extends State<AppNumberInput> {
 /// Built on a raw [Listener] (no gesture arena), so a press, a long press and
 /// a text-field tap can never fight each other, and it never steals focus.
 class _StepButton extends StatefulWidget {
-  final List<List<dynamic>> icon;
+  final AppIconData icon;
   final String semanticLabel;
   final bool enabled;
   final VoidCallback onStep;
@@ -320,7 +321,7 @@ class _StepButtonState extends State<_StepButton> {
               color: widget.enabled ? AppColors.outline : Colors.transparent,
             ),
           ),
-          child: HugeIcon(
+          child: AppIcon(
             icon: widget.icon,
             size: 16,
             color: widget.enabled

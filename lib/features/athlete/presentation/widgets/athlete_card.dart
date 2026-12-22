@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
@@ -6,7 +8,6 @@ import 'package:coach_studio/core/widgets/display/app_status_chip.dart';
 import 'package:coach_studio/core/widgets/display/app_surface.dart';
 import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/features/athlete/domain/entities/athlete.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Athlete list card. The card itself is NOT tappable by design; the only
@@ -191,8 +192,8 @@ class _PhoneChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const HugeIcon(
-              icon: HugeIcons.strokeRoundedCall02,
+            const AppIcon(
+              icon: AppIcons.call,
               size: 14,
               color: AppColors.accentDark,
               strokeWidth: 2,
@@ -238,10 +239,8 @@ class _Footer extends StatelessWidget {
             color: hasProgram ? AppColors.successSoft : AppColors.primarySoft,
             borderRadius: BorderRadius.circular(AppRadius.md),
           ),
-          child: HugeIcon(
-            icon: hasProgram
-                ? HugeIcons.strokeRoundedNoteDone
-                : HugeIcons.strokeRoundedNoteRemove,
+          child: AppIcon(
+            icon: hasProgram ? AppIcons.noteDone : AppIcons.noteRemove,
             size: 16,
             color: hasProgram ? AppColors.successDark : AppColors.primary,
             strokeWidth: 2,
@@ -299,8 +298,8 @@ class _EditButton extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            HugeIcon(
-              icon: HugeIcons.strokeRoundedEdit02,
+            AppIcon(
+              icon: AppIcons.edit,
               size: 15,
               color: AppColors.accentDark,
               strokeWidth: 2,

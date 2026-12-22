@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'dart:async';
 
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
@@ -21,7 +23,6 @@ import 'package:coach_studio/features/workout_programs/presentation/widgets/prog
 import 'package:coach_studio/features/workout_programs/presentation/widgets/program_status_tabs.dart';
 import 'package:coach_studio/features/workout_programs/presentation/widgets/workout_program_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -186,8 +187,8 @@ class _WorkoutProgramListViewState extends State<_WorkoutProgramListView> {
                       ),
                       child: EmptyState(
                         isTransparent: programs.isNotEmpty,
-                        icon: HugeIcon(
-                          icon: HugeIcons.strokeRoundedNote,
+                        icon: AppIcon(
+                          icon: AppIcons.note,
                           size: 38,
                           color: AppColors.primary,
                         ),
@@ -259,8 +260,8 @@ class _CreateProgramButton extends StatelessWidget {
           gradient: AppColors.ctaGradient,
           boxShadow: AppShadows.orangeAura,
         ),
-        child: HugeIcon(
-          icon: HugeIcons.strokeRoundedAdd01,
+        child: AppIcon(
+          icon: AppIcons.add,
           size: 24,
           color: AppColors.onPrimary,
           strokeWidth: 2.6,

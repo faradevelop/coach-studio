@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'dart:math' as math;
 
 import 'package:coach_studio/core/di/injection_container.dart';
@@ -14,7 +16,6 @@ import 'package:coach_studio/features/workout_programs/presentation/pages/progra
 import 'package:coach_studio/features/workout_programs/presentation/pages/program_exercise_wizard/widgets/wizard_select_exercises_step.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/program_exercise_wizard/widgets/wizard_stepper.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The add-exercise wizard as a tall bottom sheet (3 steps: day + system,
@@ -154,8 +155,8 @@ class _WizardHeader extends StatelessWidget {
               onTap: null,
               child: Transform.rotate(
                 angle: -0.785,
-                child: HugeIcon(
-                  icon: HugeIcons.strokeRoundedDumbbell01,
+                child: AppIcon(
+                  icon: AppIcons.dumbbell,
                   size: 20,
                   color: AppColors.primary,
                   strokeWidth: 2,
@@ -167,8 +168,8 @@ class _WizardHeader extends StatelessWidget {
               color: AppColors.surfaceVariant,
               label: 'مرحله قبل',
               onTap: onBack,
-              child: const Icon(
-                Icons.chevron_left_rounded,
+              child: const AppIcon(
+                icon: AppIcons.chevronLeft,
                 size: 24,
                 color: AppColors.textPrimary,
               ),
@@ -199,8 +200,8 @@ class _WizardHeader extends StatelessWidget {
             color: AppColors.surfaceVariant,
             label: 'بستن',
             onTap: onClose,
-            child: const Icon(
-              Icons.close_rounded,
+            child: const AppIcon(
+              icon: AppIcons.close,
               size: 20,
               color: AppColors.textPrimary,
             ),

@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'dart:ui' show PointerDeviceKind;
 
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
@@ -9,7 +11,6 @@ import 'package:coach_studio/features/workout_programs/presentation/cubit/workou
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hugeicons/hugeicons.dart';
 
 /// Horizontal row of day tabs. Pure UI: every action is reported through
 /// callbacks; only the "a day operation is in flight" flag is read from
@@ -215,7 +216,11 @@ class _DeleteBadge extends StatelessWidget {
             ),
           ],
         ),
-        child: const Icon(Icons.close_rounded, size: 13, color: Colors.white),
+        child: const AppIcon(
+          icon: AppIcons.close,
+          size: 13,
+          color: Colors.white,
+        ),
       ),
     );
   }
@@ -267,12 +272,7 @@ class _AddDayButton extends StatelessWidget {
       ),
       child: Row(
         children: [
-          HugeIcon(
-            icon: HugeIcons.strokeRoundedAdd01,
-            size: 16,
-            color: color,
-            strokeWidth: 2,
-          ),
+          AppIcon(icon: AppIcons.add, size: 16, color: color, strokeWidth: 2),
           SizedBox(width: 4),
           Text(
             'روز جدید',
@@ -301,7 +301,7 @@ class _DoneManagingButton extends StatelessWidget {
         color: AppColors.accent,
         shape: BoxShape.circle,
       ),
-      child: const Icon(Icons.check_rounded, size: 18, color: Colors.white),
+      child: const AppIcon(icon: AppIcons.check, size: 18, color: Colors.white),
     );
   }
 }

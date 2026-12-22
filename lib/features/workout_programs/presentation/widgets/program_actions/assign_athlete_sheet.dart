@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/localization/formatters/app_number_formatter.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
@@ -13,7 +15,6 @@ import 'package:coach_studio/features/athlete/presentation/cubit/athlete_cubit.d
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -114,8 +115,8 @@ class _AssignAthleteSheetState extends State<AssignAthleteSheet> {
     return PopScope(
       canPop: !_isAssigning,
       child: AppFormBottomSheet(
-        icon: HugeIcon(
-          icon: HugeIcons.strokeRoundedUserAdd02,
+        icon: AppIcon(
+          icon: AppIcons.personAdd,
           size: 24,
           color: AppColors.primary,
           strokeWidth: 1.8,
@@ -225,8 +226,8 @@ class _AthleteTile extends StatelessWidget {
                       color: AppColors.primary,
                       size: 22,
                     )
-                  : const Icon(
-                      Icons.chevron_right_rounded,
+                  : const AppIcon(
+                      icon: AppIcons.chevronRight,
                       size: 22,
                       color: AppColors.textDisabled,
                     ),

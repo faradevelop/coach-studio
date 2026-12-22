@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'dart:async';
 
 import 'package:coach_studio/core/di/injection_container.dart';
@@ -18,7 +20,6 @@ import 'package:coach_studio/features/exercises/presentation/cubit/exercise_filt
 import 'package:coach_studio/features/exercises/presentation/widgets/exercise_search_section.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_wizard_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_wizard_state.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -195,8 +196,8 @@ class _WizardSelectExercisesStepState extends State<WizardSelectExercisesStep> {
                   onPressed: wizardState.canProceedToConfigure
                       ? wizardCubit.goToConfigure
                       : null,
-                  leftIcon: HugeIcon(
-                    icon: HugeIcons.strokeRoundedArrowLeft01,
+                  leftIcon: AppIcon(
+                    icon: AppIcons.arrowLeft,
                     size: 20,
                     color: wizardState.canProceedToConfigure
                         ? AppColors.onPrimary
@@ -375,8 +376,8 @@ class _WizardSelectExercisesStepState extends State<WizardSelectExercisesStep> {
                       color: AppColors.accentDark,
                       borderRadius: BorderRadius.circular(50),
                     ),
-                    child: Icon(
-                      Icons.close_rounded,
+                    child: AppIcon(
+                      icon: AppIcons.close,
                       size: 10,
                       color: AppColors.onSecondary,
                     ),

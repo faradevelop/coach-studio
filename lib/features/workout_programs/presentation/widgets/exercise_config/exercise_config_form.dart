@@ -1,4 +1,6 @@
 // lib/features/workout_programs/presentation/widgets/exercise_config/exercise_config_form.dart
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
@@ -13,7 +15,6 @@ import 'package:coach_studio/core/widgets/inputs/app_stepper.dart';
 import 'package:coach_studio/core/widgets/inputs/app_text_field.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/program_exercise_wizard/widgets/training_system_ui.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'exercise_config_common_widgets.dart';
@@ -189,7 +190,7 @@ class _ExerciseConfigFormState extends State<ExerciseConfigForm> {
           text: input.trainingSystem.label,
           textColor: input.trainingSystem.style.iconTile,
           backgroundColor: input.trainingSystem.style.soft,
-          icon: HugeIcon(
+          icon: AppIcon(
             color: input.trainingSystem.style.iconTile,
             icon: input.trainingSystem.icon,
             size: 14,
@@ -201,9 +202,9 @@ class _ExerciseConfigFormState extends State<ExerciseConfigForm> {
           text: 'روز  ${input.day.persianNumber}',
           backgroundColor: AppColors.accentSoft,
           textColor: AppColors.textPrimary,
-          icon: HugeIcon(
+          icon: AppIcon(
             color: AppColors.textPrimary,
-            icon: HugeIcons.strokeRoundedCalendar05,
+            icon: AppIcons.calendarDay,
             size: 14,
             strokeWidth: 2,
           ),

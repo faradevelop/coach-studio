@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
@@ -117,8 +119,8 @@ class _Avatar extends StatelessWidget {
                   color: AppColors.primarySoft,
                   borderRadius: BorderRadius.circular(22),
                 ),
-                child: const Icon(
-                  Icons.person_outline_rounded,
+                child: const AppIcon(
+                  icon: AppIcons.personOutline,
                   size: 30,
                   color: AppColors.primary,
                 ),

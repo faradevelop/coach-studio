@@ -1,8 +1,9 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:hugeicons/hugeicons.dart';
 
 class AppStepper extends StatelessWidget {
   final String? label;
@@ -68,7 +69,7 @@ class AppStepper extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _StepperButton(
-                icon: HugeIcons.strokeRoundedPlusSign,
+                icon: AppIcons.increase,
                 enabled: canIncrement,
                 onTap: _increment,
               ),
@@ -87,7 +88,7 @@ class AppStepper extends StatelessWidget {
               ),
               Spacer(),
               _StepperButton(
-                icon: HugeIcons.strokeRoundedMinusSign,
+                icon: AppIcons.decrease,
                 enabled: canDecrement,
                 onTap: _decrement,
               ),
@@ -128,7 +129,7 @@ class _StepperButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
           ),
           child: Center(
-            child: HugeIcon(
+            child: AppIcon(
               icon: icon,
               size: 16,
               strokeWidth: 2,

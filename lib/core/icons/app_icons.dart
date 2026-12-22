@@ -38,6 +38,7 @@ abstract final class AppIcons {
 
   // ── Actions ─────────────────────────────────────────────
   static const AppIconData add = AppIconData.huge(HugeIcons.strokeRoundedAdd01);
+  static const AppIconData addRounded = AppIconData.material(Icons.add_rounded);
   static const AppIconData addCircle = AppIconData.material(
     Icons.add_circle_outline,
   );
@@ -52,6 +53,9 @@ abstract final class AppIcons {
   );
   static const AppIconData delete = AppIconData.huge(
     HugeIcons.strokeRoundedDelete02,
+  );
+  static const AppIconData deleteAlternate = AppIconData.huge(
+    HugeIcons.strokeRoundedDelete03,
   );
   static const AppIconData copy = AppIconData.huge(
     HugeIcons.strokeRoundedCopy01,
@@ -86,6 +90,12 @@ abstract final class AppIcons {
   );
   static const AppIconData unarchive = AppIconData.huge(
     HugeIcons.strokeRoundedArchiveArrowUp,
+  );
+  static const AppIconData archiveOutlined = AppIconData.material(
+    Icons.archive_outlined,
+  );
+  static const AppIconData unarchiveOutlined = AppIconData.material(
+    Icons.unarchive_outlined,
   );
   static const AppIconData repeat = AppIconData.material(Icons.repeat_rounded);
   static const AppIconData transfer = AppIconData.huge(
@@ -143,6 +153,9 @@ abstract final class AppIcons {
 
   // ── People / contact / security ─────────────────────────
   static const AppIconData person = AppIconData.material(Icons.person_rounded);
+  static const AppIconData personOutline = AppIconData.material(
+    Icons.person_outline_rounded,
+  );
   static const AppIconData personOff = AppIconData.material(
     Icons.person_off_rounded,
   );
@@ -221,6 +234,10 @@ abstract final class AppIcons {
   static const AppIconData gymnastic = AppIconData.huge(
     HugeIcons.strokeRoundedGymnastic,
   );
+  static const AppIconData fitnessCenter = AppIconData.material(
+    Icons.fitness_center_rounded,
+  );
+  static const AppIconData circle = AppIconData.material(Icons.circle);
   static const AppIconData magicWand = AppIconData.huge(
     HugeIcons.strokeRoundedMagicWand01,
   );

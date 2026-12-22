@@ -1,9 +1,10 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/display/pressable_scale.dart';
 import 'package:coach_studio/core/widgets/sheets/app_bottom_sheet_frame.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Bottom sheet for picking exactly ONE value from a short list.
@@ -20,7 +21,7 @@ class SingleSelectBottomSheet<T> extends StatelessWidget {
   final List<T> options;
   final T? selected;
   final String Function(T) labelBuilder;
-  final List<List<dynamic>> Function(T)? iconBuilder;
+  final AppIconData Function(T)? iconBuilder;
 
   const SingleSelectBottomSheet({
     super.key,
@@ -37,7 +38,7 @@ class SingleSelectBottomSheet<T> extends StatelessWidget {
     required List<T> options,
     required String Function(T) labelBuilder,
     T? selected,
-    List<List<dynamic>> Function(T)? iconBuilder,
+    AppIconData Function(T)? iconBuilder,
   }) {
     return AppBottomSheetFrame.show<T>(
       context: context,
@@ -82,7 +83,7 @@ class SingleSelectBottomSheet<T> extends StatelessWidget {
 }
 
 class _OptionRow extends StatelessWidget {
-  final List<List<dynamic>>? icon;
+  final AppIconData? icon;
   final String label;
   final bool isSelected;
   final VoidCallback onTap;
@@ -115,7 +116,7 @@ class _OptionRow extends StatelessWidget {
         child: Row(
           children: [
             if (icon != null) ...[
-              HugeIcon(
+              AppIcon(
                 icon: icon!,
                 size: 20,
                 color: AppColors.accentDark,
@@ -138,8 +139,8 @@ class _OptionRow extends StatelessWidget {
               ),
             ),
             if (isSelected)
-              const Icon(
-                Icons.check_rounded,
+              const AppIcon(
+                icon: AppIcons.check,
                 size: 20,
                 color: AppColors.accentDark,
               ),

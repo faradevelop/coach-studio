@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/localization/extensions/number_extensions.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
@@ -118,8 +120,8 @@ class ExerciseInfoSection extends StatelessWidget {
                       children: [
                         const Padding(
                           padding: EdgeInsets.only(top: 6),
-                          child: Icon(
-                            Icons.circle,
+                          child: AppIcon(
+                            icon: AppIcons.circle,
                             size: 5,
                             color: AppColors.accentDark,
                           ),

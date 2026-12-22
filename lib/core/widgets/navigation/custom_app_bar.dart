@@ -1,10 +1,11 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:coach_studio/core/widgets/buttons/app_circle_icon_button.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hugeicons/hugeicons.dart';
 
 class CustomAppBar extends StatelessWidget {
   final VoidCallback onPressed;
@@ -69,8 +70,8 @@ class CustomAppBar extends StatelessWidget {
                   onTap: onPressed,
                   borderRadius: BorderRadius.circular(30),
                   child: Center(
-                    child: HugeIcon(
-                      icon: HugeIcons.strokeRoundedAdd01,
+                    child: AppIcon(
+                      icon: AppIcons.add,
                       size: 28,
                       color: AppColors.onPrimary,
                     ),
@@ -135,8 +136,8 @@ class InnerPagesAppBar extends StatelessWidget {
               AppCircleIconButton(
                 label: 'بازگشت',
                 onTap: () => context.pop(),
-                child: Icon(
-                  Icons.chevron_right_rounded,
+                child: AppIcon(
+                  icon: AppIcons.chevronRight,
                   size: 26,
                   color: AppColors.textPrimary,
                 ),

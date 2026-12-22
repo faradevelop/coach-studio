@@ -1,3 +1,5 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
@@ -99,8 +101,8 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
     return PopScope(
       canPop: !_isSubmitting,
       child: AppFormBottomSheet(
-        icon: const Icon(
-          Icons.verified_user_outlined,
+        icon: const AppIcon(
+          icon: AppIcons.verifiedUser,
           size: 24,
           color: AppColors.accentDark,
         ),

@@ -1,9 +1,10 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
 import 'package:coach_studio/core/theme/app_radius.dart';
 import 'package:coach_studio/core/theme/app_shadows.dart';
 import 'package:coach_studio/core/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:hugeicons/hugeicons.dart';
 
 class PdfActionButton extends StatelessWidget {
   final bool enabled;
@@ -33,8 +34,8 @@ class PdfActionButton extends StatelessWidget {
           ),
           child: Row(
             children: [
-              HugeIcon(
-                icon: HugeIcons.strokeRoundedPdf02,
+              AppIcon(
+                icon: AppIcons.pdf,
                 size: 16,
                 color: AppColors.primary,
                 strokeWidth: 2,

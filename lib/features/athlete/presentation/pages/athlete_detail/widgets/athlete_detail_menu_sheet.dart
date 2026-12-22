@@ -1,5 +1,6 @@
+import 'package:coach_studio/core/icons/app_icon.dart';
+import 'package:coach_studio/core/icons/app_icons.dart';
 import 'package:coach_studio/core/widgets/sheets/single_select_bottom_sheet.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the user can pick from the header menu.
@@ -16,11 +17,11 @@ enum AthleteDetailAction {
     AthleteDetailAction.restore => 'بازگردانی ورزشکار',
   };
 
-  List<List<dynamic>> get icon => switch (this) {
-    AthleteDetailAction.editPersonal => HugeIcons.strokeRoundedEdit02,
-    AthleteDetailAction.editPhysical => HugeIcons.strokeRoundedEdit02,
-    AthleteDetailAction.archive => HugeIcons.strokeRoundedArchiveArrowDown,
-    AthleteDetailAction.restore => HugeIcons.strokeRoundedArchiveArrowUp,
+  AppIconData get icon => switch (this) {
+    AthleteDetailAction.editPersonal => AppIcons.edit,
+    AthleteDetailAction.editPhysical => AppIcons.edit,
+    AthleteDetailAction.archive => AppIcons.archive,
+    AthleteDetailAction.restore => AppIcons.unarchive,
   };
 }
 
