@@ -1,6 +1,5 @@
 import 'package:coach_studio/app/routing/app_route_names.dart';
 import 'package:coach_studio/core/di/injection_container.dart';
-import 'package:coach_studio/core/logger/app_logger.dart';
 import 'package:coach_studio/core/notifications/domain/app_notification.dart';
 import 'package:coach_studio/core/theme/app_breakpoints.dart';
 import 'package:coach_studio/core/theme/app_colors.dart';
@@ -9,26 +8,23 @@ import 'package:coach_studio/core/widgets/feedback/app_error_state.dart';
 import 'package:coach_studio/core/widgets/feedback/app_loading_indicator.dart';
 import 'package:coach_studio/core/widgets/navigation/custom_app_bar.dart';
 import 'package:coach_studio/core/widgets/responsive/max_width_box.dart';
-import 'package:coach_studio/features/workout_programs/domain/entities/athlete_info.dart';
-import 'package:coach_studio/features/workout_programs/domain/entities/program_exercise_details.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program_details.dart';
-import 'package:coach_studio/features/workout_programs/domain/services/workout_program_pdf_service.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_state.dart';
+import 'package:coach_studio/features/workout_programs/presentation/cubit/program_pdf_cubit.dart';
+import 'package:coach_studio/features/workout_programs/presentation/cubit/program_pdf_state.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_state.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/program_exercise_wizard/program_exercise_wizard_sheet.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/workout_program_detail/widgets/exercises_section_header.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/workout_program_detail/widgets/pdf_action_button.dart';
-import 'package:coach_studio/features/workout_programs/presentation/pages/workout_program_detail/widgets/pdf_loading_dialog.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/workout_program_detail/widgets/program_exercises_view.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/workout_program_detail/widgets/program_info_card.dart';
-import 'package:coach_studio/features/workout_programs/presentation/widgets/athlete_info_form_dialog.dart';
+import 'package:coach_studio/features/workout_programs/presentation/widgets/program_pdf/program_pdf_flow.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:printing/printing.dart';
 
 /// Resolves the program (list state first, then [seedProgram]) and loads
 /// its exercises. Rendering lives in [_WorkoutProgramDetailView].
@@ -65,21 +61,28 @@ class _WorkoutProgramDetailPageState extends State<WorkoutProgramDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<WorkoutProgramCubit, WorkoutProgramState>(
-      builder: (context, state) {
-        final program = _resolveProgram(state);
+    return BlocProvider(
+      create: (_) => sl<ProgramPdfCubit>(),
+      child: BlocBuilder<WorkoutProgramCubit, WorkoutProgramState>(
+        builder: (context, state) {
+          final program = _resolveProgram(state);
 
-        if (program != null) return _WorkoutProgramDetailView(program: program);
+          if (program != null) {
+            return _WorkoutProgramDetailView(program: program);
+          }
 
-        // Distinguish "list still loading" from "genuinely not found"
-        // (e.g. deleted elsewhere, or a stale bookmark).
-        if (state is WorkoutProgramLoaded) return const _ProgramNotFoundState();
+          // Distinguish "list still loading" from "genuinely not found"
+          // (e.g. deleted elsewhere, or a stale bookmark).
+          if (state is WorkoutProgramLoaded) {
+            return const _ProgramNotFoundState();
+          }
 
-        return const Scaffold(
-          backgroundColor: AppColors.background,
-          body: Center(child: AppLoadingIndicator()),
-        );
-      },
+          return const Scaffold(
+            backgroundColor: AppColors.background,
+            body: Center(child: AppLoadingIndicator()),
+          );
+        },
+      ),
     );
   }
 }
@@ -114,7 +117,6 @@ class _WorkoutProgramDetailView extends StatefulWidget {
 }
 
 class _WorkoutProgramDetailViewState extends State<_WorkoutProgramDetailView> {
-  bool _isGeneratingPdf = false;
   int _selectedDay = 1;
 
   final _scrollController = ScrollController();
@@ -146,7 +148,7 @@ class _WorkoutProgramDetailViewState extends State<_WorkoutProgramDetailView> {
     setState(() => _selectedDay = day);
   }
 
-  Future<void> _generatePdf() async {
+  void _generatePdf() {
     final state = context.read<ProgramExerciseCubit>().state;
 
     if (state is! ProgramExerciseLoaded || state.exercises.isEmpty) {
@@ -154,61 +156,12 @@ class _WorkoutProgramDetailViewState extends State<_WorkoutProgramDetailView> {
       return;
     }
 
-    final athlete = await showDialog<AthleteInfo>(
-      context: context,
-      builder: (_) => const AthleteInfoFormDialog(),
-    );
-
-    if (athlete == null || !mounted) return;
-
-    setState(() => _isGeneratingPdf = true);
-
-    final rootNavigator = Navigator.of(context, rootNavigator: true);
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      barrierColor: Colors.black54,
-      builder: (_) => const PdfLoadingDialog(),
-    );
-
-    var succeeded = false;
-    try {
-      await _buildAndSharePdf(state.exercises, athlete);
-      succeeded = true;
-    } catch (e, st) {
-      sl<AppLogger>().error('PDF generation failed', error: e, stackTrace: st);
-    }
-
-    // Closes ONLY the loading dialog (never the page behind it).
-    rootNavigator.pop();
-
-    if (mounted) {
-      setState(() => _isGeneratingPdf = false);
-      if (succeeded) {
-        sl<AppNotification>().success('PDF برنامه ایجاد شد!');
-      } else {
-        sl<AppNotification>().error('ساخت PDF با خطا مواجه شد');
-      }
-    }
-  }
-
-  Future<void> _buildAndSharePdf(
-    List<ProgramExerciseDetails> exercises,
-    AthleteInfo athlete,
-  ) async {
-    final details = WorkoutProgramDetails(
-      program: widget.program,
-      exercises: exercises,
-    );
-
-    final bytes = await sl<WorkoutProgramPdfService>().generate(
-      details: details,
-      athlete: athlete,
-    );
-
-    await Printing.sharePdf(
-      bytes: bytes,
-      filename: '${widget.program.title}.pdf',
+    ProgramPdfFlow.start(
+      context,
+      WorkoutProgramDetails(
+        program: widget.program,
+        exercises: state.exercises,
+      ),
     );
   }
 
@@ -222,9 +175,11 @@ class _WorkoutProgramDetailViewState extends State<_WorkoutProgramDetailView> {
             MaxWidthBox(
               maxWidth: AppContentWidth.detail,
               child: InnerPagesAppBar(
-                rightButton: PdfActionButton(
-                  enabled: !_isGeneratingPdf,
-                  onTap: _generatePdf,
+                rightButton: BlocBuilder<ProgramPdfCubit, ProgramPdfState>(
+                  builder: (context, state) => PdfActionButton(
+                    enabled: state is! ProgramPdfGenerating,
+                    onTap: _generatePdf,
+                  ),
                 ),
                 title: 'جزئیات برنامه',
               ),

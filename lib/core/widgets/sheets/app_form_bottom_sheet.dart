@@ -22,6 +22,7 @@ class AppFormBottomSheet extends StatelessWidget {
   final Color iconBackground;
   final String title;
   final String subtitle;
+  final String? caption;
   final Widget child;
   final bool showCloseButton;
   final bool hasHeighFactor;
@@ -31,6 +32,7 @@ class AppFormBottomSheet extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.subtitle,
+    this.caption,
     required this.child,
     this.iconBackground = AppColors.primarySoft,
     this.showCloseButton = false,
@@ -54,6 +56,7 @@ class AppFormBottomSheet extends StatelessWidget {
             iconBackground: iconBackground,
             title: title,
             subtitle: subtitle,
+            caption: caption,
             showCloseButton: showCloseButton,
           ),
           const SizedBox(height: 20),
@@ -69,6 +72,7 @@ class _Header extends StatelessWidget {
   final Color iconBackground;
   final String title;
   final String subtitle;
+  final String? caption;
   final bool showCloseButton;
 
   const _Header({
@@ -77,60 +81,76 @@ class _Header extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.showCloseButton,
+    this.caption,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Column(
       children: [
-        Container(
-          width: 48,
-          height: 48,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: iconBackground,
-            borderRadius: BorderRadius.circular(AppRadius.button),
-          ),
-          child: icon,
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: AppTextStyles.titleMedium.copyWith(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: iconBackground,
+                borderRadius: BorderRadius.circular(AppRadius.button),
+              ),
+              child: icon,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: AppTextStyles.titleMedium.copyWith(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    style: AppTextStyles.subtitle.copyWith(fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+            if (showCloseButton) ...[
+              const SizedBox(width: 8),
+              PressableScale(
+                onTap: () => Navigator.of(context).maybePop(),
+                semanticLabel: 'بستن',
+                child: Container(
+                  width: 40,
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(
+                    color: AppColors.surfaceVariant,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const AppIcon(
+                    icon: AppIcons.close,
+                    size: 20,
+                    color: AppColors.textPrimary,
+                  ),
                 ),
               ),
-              const SizedBox(height: 2),
-              Text(
-                subtitle,
-                style: AppTextStyles.subtitle.copyWith(fontSize: 12),
-              ),
             ],
-          ),
+          ],
         ),
-        if (showCloseButton) ...[
-          const SizedBox(width: 8),
-          PressableScale(
-            onTap: () => Navigator.of(context).maybePop(),
-            semanticLabel: 'بستن',
-            child: Container(
-              width: 40,
-              height: 40,
-              alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceVariant,
-                shape: BoxShape.circle,
-              ),
-              child: const AppIcon(
-                icon: AppIcons.close,
-                size: 20,
-                color: AppColors.textPrimary,
-              ),
+        if (caption != null) ...[
+          const SizedBox(height: 6),
+          Align(
+            alignment: AlignmentGeometry.centerRight,
+            child: Text(
+              caption!,
+              style: AppTextStyles.subtitle.copyWith(fontSize: 12),
             ),
           ),
         ],

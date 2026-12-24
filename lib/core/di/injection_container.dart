@@ -26,8 +26,11 @@ import 'package:coach_studio/features/workout_programs/data/repositories/workout
 import 'package:coach_studio/features/workout_programs/data/services/workout_program_pdf_generator.dart';
 import 'package:coach_studio/features/workout_programs/domain/repositories/program_exercise_repository.dart';
 import 'package:coach_studio/features/workout_programs/domain/repositories/workout_program_repository.dart';
+import 'package:coach_studio/features/workout_programs/domain/services/pdf_file_sharing_service.dart';
+import 'package:coach_studio/features/workout_programs/domain/services/platform_pdf_sharing_service.dart';
 import 'package:coach_studio/features/workout_programs/domain/services/workout_program_pdf_service.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_cubit.dart';
+import 'package:coach_studio/features/workout_programs/presentation/cubit/program_pdf_cubit.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/workout_program_cubit.dart';
 import 'package:coach_studio/features/authentication/domain/enums/user_role.dart';
 import 'package:coach_studio/features/coaches/data/datasources/coach_api_datasource.dart';
@@ -122,6 +125,10 @@ Future<void> initDependencies({
     () => WorkoutProgramPdfGenerator(),
   );
 
+  sl.registerLazySingleton<PdfFileSharingService>(
+    () => PlatformPdfSharingService(logger: sl()),
+  );
+
   // Bloc / Cubit
   //
   sl.registerLazySingleton(
@@ -149,6 +156,15 @@ Future<void> initDependencies({
   // flow, disposed on exit — no cross-tab persistence required.
   sl.registerFactory(
     () => ProgramExerciseCubit(repository: sl(), logger: sl()),
+  );
+
+  sl.registerFactory(
+    () => ProgramPdfCubit(
+      pdfService: sl(),
+      sharing: sl(),
+      athletes: sl(),
+      logger: sl(),
+    ),
   );
 
   sl.registerLazySingleton(() => CoachCubit(repository: sl(), logger: sl()));
