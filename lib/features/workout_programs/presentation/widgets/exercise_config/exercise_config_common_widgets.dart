@@ -44,37 +44,3 @@ class ExerciseConfigSectionLabel extends StatelessWidget {
     );
   }
 }
-
-/// Small rounded pill (training system, day, ...).
-/// (Formerly `WizardMetaChip`.)
-class ExerciseConfigMetaChip extends StatelessWidget {
-  final String label;
-  final Color color;
-  final Color softColor;
-
-  const ExerciseConfigMetaChip({
-    super.key,
-    required this.label,
-    required this.color,
-    required this.softColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: softColor,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: color,
-          fontWeight: FontWeight.w600,
-          fontSize: 12.5,
-        ),
-      ),
-    );
-  }
-}
