@@ -21,15 +21,7 @@ abstract final class AppRouteNames {
 
   static const workoutProgramsList = 'workoutProgramsList';
 
-  static const createWorkoutProgram = 'createWorkoutProgram';
-
   static const workoutProgramDetail = 'workoutProgramDetail';
-
-  // Program Exercises
-
-  static const createProgramExercise = 'createProgramExercise';
-
-  static const editProgramExercise = 'editProgramExercise';
 
   // Exercises
 

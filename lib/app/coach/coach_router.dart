@@ -20,12 +20,8 @@ import 'package:coach_studio/features/settings/presentation/pages/settings_page.
 import 'package:coach_studio/features/authentication/presentation/pages/splash_page.dart';
 import 'package:coach_studio/features/dashboard/presentation/pages/dashboard_page.dart';
 import 'package:coach_studio/features/exercises/presentation/pages/exercise_list_page.dart';
-import 'package:coach_studio/features/workout_programs/domain/entities/program_exercise_details.dart';
 import 'package:coach_studio/features/workout_programs/domain/entities/workout_program.dart';
 import 'package:coach_studio/features/workout_programs/presentation/cubit/program_exercise_cubit.dart';
-import 'package:coach_studio/features/workout_programs/presentation/pages/create_workout_program_page.dart';
-import 'package:coach_studio/features/workout_programs/presentation/pages/exercise_configuration_page.dart';
-import 'package:coach_studio/features/workout_programs/presentation/pages/program_exercise_wizard/program_exercise_wizard_page.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/workout_program_detail/workout_program_detail_page.dart';
 import 'package:coach_studio/features/workout_programs/presentation/pages/workout_program_list_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -229,22 +225,6 @@ class AppRouter {
       ),
 
       GoRoute(
-        path: AppRoutes.createWorkoutProgram,
-        name: AppRouteNames.createWorkoutProgram,
-        parentNavigatorKey: navigatorKey,
-        builder: (_, state) {
-          // Edit mode is signalled by ?programId=... (URL-derivable),
-          // not by extra.
-          final programId = state.uri.queryParameters['programId'];
-          final seed = state.extra;
-          return CreateWorkoutProgramPage(
-            programId: programId,
-            seedProgram: seed is WorkoutProgram ? seed : null,
-          );
-        },
-      ),
-
-      GoRoute(
         path: AppRoutes.createAthlete,
         name: AppRouteNames.createAthlete,
         parentNavigatorKey: navigatorKey,
@@ -293,45 +273,6 @@ class AppRouter {
                 seedProgram: seed is WorkoutProgram ? seed : null,
               );
             },
-            routes: [
-              // Editing an EXISTING program exercise — single step,
-              // keyed entirely by programExerciseId.
-              GoRoute(
-                path: 'program-exercises/:programExerciseId/edit',
-                name: AppRouteNames.editProgramExercise,
-                builder: (_, state) {
-                  final programExerciseId =
-                      state.pathParameters['programExerciseId']!;
-                  final seed = state.extra;
-                  return ExerciseConfigurationPage(
-                    programExerciseId: programExerciseId,
-                    seedDetails: seed is ProgramExerciseDetails ? seed : null,
-                  );
-                },
-              ),
-
-              // The ENTIRE add-exercise wizard lives behind this ONE
-              // route/ONE URL. There is deliberately no nested GoRoute
-              // per step — see ProgramExerciseWizardCubit for step
-              // transitions — so there's nothing left for browser/system
-              // Back to desynchronize from.
-              GoRoute(
-                path: 'program-exercises/create',
-                name: AppRouteNames.createProgramExercise,
-                builder: (_, state) {
-                  final programId = state.pathParameters['programId']!;
-                  final day = int.tryParse(
-                    state.uri.queryParameters['day'] ?? '',
-                  );
-                  final seed = state.extra;
-                  return ProgramExerciseWizardPage(
-                    programId: programId,
-                    seedProgram: seed is WorkoutProgram ? seed : null,
-                    day: day,
-                  );
-                },
-              ),
-            ],
           ),
         ],
       ),

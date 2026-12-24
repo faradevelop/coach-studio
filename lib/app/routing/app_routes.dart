@@ -21,8 +21,6 @@ abstract final class AppRoutes {
 
   static const workoutProgramsList = '/programs';
 
-  static const createWorkoutProgram = '/programs/create';
-
   static const workoutProgramDetail = '/programs/:programId';
 
   // Exercises
