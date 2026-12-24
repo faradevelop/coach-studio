@@ -18,7 +18,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: "3.47.8"   # Local version of flutter must pin
+          flutter-version: "3.50.0"   # Local version of flutter must pin
           cache: true
 
       - run: flutter pub get
@@ -27,6 +27,7 @@ jobs:
 
       # Both web entry points must keep compiling in release mode.
       - name: Build coach web
-        run: flutter build web --release --dart-define=APP_ENV=production
+        run: flutter build web --release -t lib/coach_main.dart --dart-define=APP_ENV=production
+
       - name: Build admin web
         run: flutter build web --release -t lib/admin_main.dart --dart-define=APP_ENV=production
