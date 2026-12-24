@@ -17,7 +17,7 @@ import 'package:material_ui/material_ui.dart';
 /// "more" menu button ([onMenuTap]) and the "ویرایش" button ([onEditTap]).
 class WorkoutProgramCard extends StatelessWidget {
   /// Fixed height the list grid should reserve for one card.
-  static const double extent = 216;
+  static const double extent = 180;
 
   static const int _weekDays = 7;
 
@@ -43,11 +43,14 @@ class WorkoutProgramCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(22, 16, 16, 16),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _Header(program: program, onMenuTap: onMenuTap),
+                Spacer(),
                 _WeeklyRhythm(daysPerWeek: program.daysPerWeek),
+                SizedBox(height: 14),
                 _Footer(program: program, onEditTap: onEditTap),
               ],
             ),
@@ -104,12 +107,12 @@ class _Header extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.titleMedium.copyWith(
-                    fontSize: 16,
+                    fontSize: 14.5,
                     fontWeight: FontWeight.w700,
                     height: 1.25,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 8),
                 _StatusRow(program: program),
               ],
             ),
@@ -148,20 +151,6 @@ class _StatusRow extends StatelessWidget {
                 )
               : null,
         ),
-        // if (athleteName != null && athleteName.trim().isNotEmpty) ...[
-        //   const SizedBox(width: 6),
-        //   Flexible(
-        //     child: AppStatusChip(
-        //       label: athleteName.trim(),
-        //       type: AppStatusType.info,
-        //       icon: AppIcon(icon:
-        //         AppIcons.person,
-        //         size: 11,
-        //         color: AppColors.accent,
-        //       ),
-        //     ),
-        //   ),
-        // ],
       ],
     );
   }
@@ -178,8 +167,8 @@ class _MenuButton extends StatelessWidget {
       onTap: onTap,
       semanticLabel: 'گزینه‌های برنامه',
       child: Container(
-        width: 36,
-        height: 36,
+        width: 32,
+        height: 32,
         alignment: Alignment.center,
         decoration: const BoxDecoration(
           color: AppColors.surfaceVariant,
@@ -268,48 +257,23 @@ class _Footer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Row(
       children: [
-        const Divider(height: 1),
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: _MetaChip(
-                        icon: AppIcons.target,
-                        iconColor: AppColors.accentDark,
-                        background: AppColors.accentSoft.withValues(
-                          alpha: 0.85,
-                        ),
-                        label: program.goal.label,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: _MetaChip(
-                        icon: AppIcons.level,
-                        iconColor: AppColors.accentDark,
-                        background: AppColors.accentSoft.withValues(
-                          alpha: 0.85,
-                        ),
-                        label: program.level.label,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            _EditButton(onTap: onEditTap),
-          ],
+        _MetaChip(
+          icon: AppIcons.target,
+          iconColor: AppColors.accentDark,
+          background: AppColors.accentSoft.withValues(alpha: 0.85),
+          label: program.goal.label,
         ),
+        const SizedBox(width: 8),
+        _MetaChip(
+          icon: AppIcons.level,
+          iconColor: AppColors.accentDark,
+          background: AppColors.accentSoft.withValues(alpha: 0.85),
+          label: program.level.label,
+        ),
+        Spacer(),
+        _EditButton(onTap: onEditTap),
       ],
     );
   }
@@ -371,7 +335,7 @@ class _EditButton extends StatelessWidget {
       onTap: onTap,
       semanticLabel: 'ویرایش',
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
           color: AppColors.accentSoft,
           borderRadius: BorderRadius.circular(AppRadius.md),
@@ -381,15 +345,15 @@ class _EditButton extends StatelessWidget {
           children: [
             AppIcon(
               icon: AppIcons.edit,
-              size: 15,
+              size: 13,
               color: AppColors.accentDark,
-              strokeWidth: 2,
+              strokeWidth: 2.2,
             ),
             const SizedBox(width: 6),
             Text(
               'ویرایش',
               style: AppTextStyles.body.copyWith(
-                fontSize: 12.5,
+                fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: AppColors.accentDark,
               ),
