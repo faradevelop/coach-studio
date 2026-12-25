@@ -48,15 +48,15 @@ const _light = PdfColor.fromInt(0xFFfef4ea);
 const _grey = PdfColor.fromInt(0xFFE8E8E8);
 const _darkGrey = PdfColors.grey300;
 
-const _edge = pw.BorderSide(color: _darkGrey, width: 0.5);
+const double _rowSeparator = 0.5; // Shared by row borders and pagination.
+const _edge = pw.BorderSide(color: _darkGrey, width: _rowSeparator);
 
 // Minimum row heights (rows grow with their content beyond these).
 const double _rowMinHeight = 36.0;
 const double _subRowMinHeight = 32.0;
 const double _tableHeaderHeight = 28.0;
 
-// Thin separators.
-const double _rowSeparator = 0.5; // between exercise rows
+// Thin separator within the two lines of a superset.
 const double _lineGap = 0.3; // between the two lines of a superset
 
 // Card corner radius.
@@ -332,7 +332,7 @@ _Cell _numberCell(int number, _Fonts f) => _Cell(
 
 pw.Widget _setsText(String sets, _Fonts f) => pw.Text(
   sets.persianNumber,
-  style: pw.TextStyle(font: f.bold, fontSize: 10),
+  style: pw.TextStyle(font: f.regular, fontSize: 10),
 );
 
 pw.Widget _smallText(String text, _Fonts f) => pw.Text(
@@ -357,13 +357,13 @@ pw.Widget _nameText(
             text: '+  ',
             style: pw.TextStyle(
               font: f.bold,
-              fontSize: 9,
+              fontSize: 8,
               color: PdfColors.grey600,
             ),
           ),
         pw.TextSpan(
           text: details.exercise.name,
-          style: pw.TextStyle(font: f.bold, fontSize: 9, color: _black),
+          style: pw.TextStyle(font: f.bold, fontSize: 8, color: _black),
         ),
         if (description != null && description.isNotEmpty)
           pw.TextSpan(
@@ -585,9 +585,7 @@ pw.Widget _buildDayCard(int day, List<_RowSpec> rows, _Fonts f) {
           _buildDayBanner(day, f),
           _buildTableHeaderRow(f),
           for (var i = 0; i < rows.length; i++) ...[
-            _renderRow(rows[i], f),
-            if (i < rows.length - 1)
-              pw.Container(height: _rowSeparator, color: _darkGrey),
+            _renderRow(rows[i], f, drawBottomBorder: i < rows.length - 1),
           ],
         ],
       ),
@@ -603,7 +601,7 @@ pw.Widget _buildDayBanner(int day, _Fonts f) {
     alignment: pw.Alignment.center,
     child: pw.Text(
       'شماره روز  :  ${day.persianNumber}',
-      style: pw.TextStyle(font: f.regular, color: _black, fontSize: 8),
+      style: pw.TextStyle(font: f.bold, color: _black, fontSize: 8),
     ),
   );
 }
@@ -666,73 +664,85 @@ pw.Widget _renderCells(List<_Cell> cells, double height) {
   );
 }
 
-pw.Widget _renderRow(_RowSpec spec, _Fonts f) {
+pw.Widget _renderRow(
+  _RowSpec spec,
+  _Fonts f, {
+  required bool drawBottomBorder,
+}) {
   final lines = _linesOf(spec, f);
 
+  late final pw.Widget row;
   if (!spec.isSuperSet) {
-    return _renderCells(lines.first.cells, spec.height);
+    row = _renderCells(lines.first.cells, spec.height);
+  } else {
+    final pe = spec.block.programExercise;
+    final total = spec.height;
+
+    // Any extra height (long name/description) is shared by the two
+    // reps lines so the thin divider stays centered.
+    final extra = total - (spec.heights[1] + spec.heights[2] + _lineGap);
+    final line1 = spec.heights[1] + extra / 2;
+    final line2 = spec.heights[2] + extra / 2;
+
+    row = pw.SizedBox(
+      height: total,
+      child: pw.Row(
+        crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+        children: [
+          pw.Expanded(
+            flex: _numberFlex,
+            child: _boxed(_numberCell(spec.number, f)),
+          ),
+          pw.Expanded(flex: _nameFlex, child: _boxed(lines[0].cells.first)),
+          pw.Expanded(
+            flex: _setsFlex,
+            child: _boxed(_Cell(_setsFlex, _setsText(pe.sets, f))),
+          ),
+          pw.Expanded(
+            flex: _repsFlex + _tempoFlex,
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+              children: [
+                _renderCells(lines[1].cells, line1),
+                pw.Container(height: _lineGap, color: _darkGrey),
+                _renderCells(lines[2].cells, line2),
+              ],
+            ),
+          ),
+          pw.Expanded(
+            flex: _restFlex,
+            child: _boxed(
+              _Cell(
+                _restFlex,
+                pw.Text(
+                  pe.rest.persianNumber,
+                  style: pw.TextStyle(font: f.regular, fontSize: 9),
+                ),
+              ),
+            ),
+          ),
+          pw.Expanded(
+            flex: _systemFlex,
+            child: _boxed(
+              _Cell(
+                _systemFlex,
+                pw.Text(
+                  'سوپرست',
+                  style: pw.TextStyle(font: f.regular, fontSize: 9),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
-  final pe = spec.block.programExercise;
-  final total = spec.height;
-
-  // Any extra height (long name/description) is shared by the two
-  // reps lines so the thin divider stays centered.
-  final extra = total - (spec.heights[1] + spec.heights[2] + _lineGap);
-  final line1 = spec.heights[1] + extra / 2;
-  final line2 = spec.heights[2] + extra / 2;
-
-  return pw.SizedBox(
-    height: total,
-    child: pw.Row(
-      crossAxisAlignment: pw.CrossAxisAlignment.stretch,
-      children: [
-        pw.Expanded(
-          flex: _numberFlex,
-          child: _boxed(_numberCell(spec.number, f)),
-        ),
-        pw.Expanded(flex: _nameFlex, child: _boxed(lines[0].cells.first)),
-        pw.Expanded(
-          flex: _setsFlex,
-          child: _boxed(_Cell(_setsFlex, _setsText(pe.sets, f))),
-        ),
-        pw.Expanded(
-          flex: _repsFlex + _tempoFlex,
-          child: pw.Column(
-            crossAxisAlignment: pw.CrossAxisAlignment.stretch,
-            children: [
-              _renderCells(lines[1].cells, line1),
-              pw.Container(height: _lineGap, color: _darkGrey),
-              _renderCells(lines[2].cells, line2),
-            ],
-          ),
-        ),
-        pw.Expanded(
-          flex: _restFlex,
-          child: _boxed(
-            _Cell(
-              _restFlex,
-              pw.Text(
-                pe.rest.persianNumber,
-                style: pw.TextStyle(font: f.regular, fontSize: 9),
-              ),
-            ),
-          ),
-        ),
-        pw.Expanded(
-          flex: _systemFlex,
-          child: _boxed(
-            _Cell(
-              _systemFlex,
-              pw.Text(
-                'سوپرست',
-                style: pw.TextStyle(font: f.regular, fontSize: 9),
-              ),
-            ),
-          ),
-        ),
-      ],
-    ),
+  if (!drawBottomBorder) return row;
+  return pw.Container(
+    height: spec.height,
+    decoration: const pw.BoxDecoration(border: pw.Border(bottom: _edge)),
+    child: row,
   );
 }
 
