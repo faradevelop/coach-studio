@@ -33,7 +33,7 @@ dependencies:
   shared_preferences: ^2.3.3
 
   # ─────────────── PDF & Printing ───────────────
-  pdf: ^3.13.0
+  pdf: ^3.14.0
   printing: ^5.15.0
 
   # ─────────────── Sharing ───────────────
@@ -74,12 +74,18 @@ dev_dependencies:
     sdk: flutter
 
   flutter_lints: ^5.0.0
+
+dependency_overrides:
+  # pdf's 2.x range misses paired-bracket handling required by mixed RTL/LTR text.
+  bidi: 3.0.1
+
 flutter:
   uses-material-design: true
 
   # ─────────────── Assets ───────────────
   assets:
     - assets/images/
+    - assets/fonts/pdf/
 
   # ─────────────── Fonts ───────────────
   fonts:

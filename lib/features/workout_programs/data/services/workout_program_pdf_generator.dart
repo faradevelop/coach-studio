@@ -26,10 +26,13 @@ class WorkoutProgramPdfGenerator implements WorkoutProgramPdfService {
     required WorkoutProgramDetails details,
     required AthleteInfo athlete,
   }) async {
+    // The PDF-specific copies keep Estedad's appearance but blank the ZWNJ outline.
     final regularFontData = await rootBundle.load(
-      'assets/fonts/Estedad_Regular.ttf',
+      'assets/fonts/pdf/Estedad_Regular.ttf',
     );
-    final boldFontData = await rootBundle.load('assets/fonts/Estedad_Bold.ttf');
+    final boldFontData = await rootBundle.load(
+      'assets/fonts/pdf/Estedad_Bold.ttf',
+    );
     final logoData = await rootBundle.load(ClubInfo.logoAsset);
     final instagramData = await rootBundle.load(ClubInfo.instagramAsset);
     final phoneData = await rootBundle.load(ClubInfo.phoneAsset);
